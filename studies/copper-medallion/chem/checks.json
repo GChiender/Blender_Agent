@@ -1,0 +1,143 @@
+{
+  "passed": true,
+  "python": "3.12.16",
+  "phreeqc_package": "1.1.1",
+  "solver": "3.8.6-17100",
+  "rows": {
+    "inputs": 24,
+    "results": 24,
+    "states": 48,
+    "phases": 432,
+    "species": 768
+  },
+  "scaled_replays": 48,
+  "eq_assemblages": {
+    "Tenorite": 9,
+    "Atacamite": 2,
+    "Tenorite+Atacamite": 2,
+    "none": 4,
+    "Malachite": 6,
+    "Malachite+Atacamite": 1
+  },
+  "checks": {
+    "input_mol_kgw_relative": {
+      "max_abs": 2.220446049250313e-16,
+      "tolerance": 1e-12
+    },
+    "input_ug_cm2": {
+      "max_abs": 3.552713678800501e-15,
+      "tolerance": 1e-11
+    },
+    "scale_pH": {
+      "max_abs": 2.2035706592760107e-12,
+      "tolerance": 1e-08
+    },
+    "scale_aqueous_Cu_relative": {
+      "max_abs": 1.0377698700381188e-11,
+      "tolerance": 1e-08
+    },
+    "charge_eq_per_initial_kgw": {
+      "max_abs": 5.90384570913968e-14,
+      "tolerance": 1e-10
+    },
+    "gas_log10_atm": {
+      "max_abs": 1.8207657603852567e-14,
+      "tolerance": 1e-08
+    },
+    "recomputed_SI": {
+      "max_abs": 1.2434497875801753e-14,
+      "tolerance": 1e-08
+    },
+    "species_Cu_percent": {
+      "max_abs": 1.4210854715202004e-14,
+      "tolerance": 1e-08
+    },
+    "species_sum_per_dissolved_Cu": {
+      "max_abs": 6.252647964551102e-16,
+      "tolerance": 1e-09
+    },
+    "valence_sum_per_dissolved_Cu": {
+      "max_abs": 6.661338147750939e-16,
+      "tolerance": 1e-09
+    },
+    "scale_mineral_per_feed": {
+      "max_abs": 1.7289643329761526e-13,
+      "tolerance": 1e-08
+    },
+    "phase_Cu_ug_cm2": {
+      "max_abs": 3.552713678800501e-15,
+      "tolerance": 1e-10
+    },
+    "phase_mass_ug_cm2": {
+      "max_abs": 0.0,
+      "tolerance": 1e-10
+    },
+    "phase_Cu_percent": {
+      "max_abs": 2.842170943040401e-14,
+      "tolerance": 1e-08
+    },
+    "Na_mol_per_initial_kgw": {
+      "max_abs": 1.1837753000065732e-14,
+      "tolerance": 1e-10
+    },
+    "Cl_mol_per_initial_kgw": {
+      "max_abs": 7.085998454670062e-14,
+      "tolerance": 1e-10
+    },
+    "C_mol_per_initial_kgw": {
+      "max_abs": 4.121811399138142e-15,
+      "tolerance": 1e-10
+    },
+    "redox_O2_mol_per_initial_kgw": {
+      "max_abs": 5.3570429342508774e-15,
+      "tolerance": 1e-10
+    },
+    "all_Cu_balance_relative": {
+      "max_abs": 8.058220757334311e-12,
+      "tolerance": 1e-08
+    },
+    "positive_equilibrium_SI": {
+      "max_abs": 5.329070518200751e-15,
+      "tolerance": 1e-08
+    },
+    "precipitate_SI": {
+      "max_abs": 5.329070518200751e-15,
+      "tolerance": 1e-08
+    },
+    "aqueous_Cu_ug_cm2": {
+      "max_abs": 1.1102230246251565e-16,
+      "tolerance": 1e-10
+    },
+    "solid_Cu_ug_cm2": {
+      "max_abs": 3.552713678800501e-15,
+      "tolerance": 1e-10
+    },
+    "solid_Cu_percent": {
+      "max_abs": 2.842170943040401e-14,
+      "tolerance": 1e-08
+    },
+    "reconstructed_balance_ug_cm2": {
+      "max_abs": 3.918046442841217e-15,
+      "tolerance": 1e-10
+    },
+    "eq_Cu_balance_ug_cm2": {
+      "max_abs": 7.027464547781914e-13,
+      "tolerance": 1e-08
+    },
+    "eq_Cu_balance_relative": {
+      "max_abs": 2.4699490471087895e-13,
+      "tolerance": 1e-08
+    }
+  },
+  "sha256": {
+    "wateq4f.dat": "7816c92eadd28f7e4703efa467a038a197748cd38f410d81aa7909fde1c8912f",
+    "requirements.txt": "fc146915c811f730d72dbdeedf8765b381c1fbed036cb41e8d6c714ca4942321",
+    "run.py": "a26ea75fa0e207ccba3eea0feacd6f273b316eba020704ffc80e86e519838207",
+    "verify.py": "2ad6c14bef8d622773660887ef729d9eabad516c688fd3455ca6ad61098a933f",
+    "inputs.csv": "fae51ecac724374ceba38a3a87389d8f8cc026405a9e9aa2c022466bd5d6052a",
+    "phases.csv": "b963891305155033f429db887d3e04e50867223e830236df05fb2f301a2208ab",
+    "results.csv": "755e1c111d10cdcdd0b6643ce1dba245b4886f414068af2fac958825418566d3",
+    "species.csv": "d74fbf7d0bedcdde298afa9dfdf23c2ad74ca8fea12b18689056ac41a9eabd44",
+    "states.csv": "eb0b67b716538fbd275e84df6594b289bb3f4daf744cfae680c5a61628df89c8"
+  }
+}

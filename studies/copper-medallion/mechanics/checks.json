@@ -1,0 +1,24 @@
+{
+  "patch_error_N": 9.992007221626409e-16,
+  "plate_center_difference_pct": [
+    -7.73126594157355,
+    -1.37447819633697,
+    -0.29390218171498894
+  ],
+  "case_geometry_difference_pct": 0.14969369791728582,
+  "center_change_from_medium_pct": 0.8541196855828881,
+  "peak_change_from_medium_pct": 10.097133107428524,
+  "v99_change_from_medium_pct": 0.2641414187535496,
+  "max_reaction_gap_N": 1.6722356832588048e-10,
+  "max_relative_residual": 1.2561768338348927e-10,
+  "max_element_center_xyz_mm": [
+    -7.25,
+    -5.25,
+    7.020361845798911
+  ],
+  "base_w_change_pct": 0.0,
+  "day_w_change_pct": 0.0010568333699723098,
+  "charge_w_change_pct": 0.38690582440787935,
+  "medium_charge_w_change_pct": 0.3860090644212111,
+  "passed": true
+}

@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="page-type" content="software"><meta name="site-kind" content="software">
+<title>铜章的腐蚀与力学 · 日轮纹铜章</title>
+<meta name="description" content="切换 24 组含铜水层平衡工况，对照 100 N 中心加载下三种减薄条件的有限元结果。">
+<style>
+:root{--ink:#183d3a;--deep:#113e3b;--muted:#526662;--paper:#f6f4ed;--card:#fffef9;--hair:#cfd6cd;--cu:#90472d;--aqua:#407a91;--solid:#ad6641;--num:'DejaVu Sans Mono',Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.65 system-ui,'PingFang SC','Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(1120px,92%);margin:auto}
+a{color:inherit;text-decoration:underline;text-decoration-color:#879d92;text-underline-offset:5px}a:hover{color:var(--cu);text-decoration-color:currentColor}
+header,nav,.line,.barhead,.head,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid var(--hair);padding:12px 0}header strong{letter-spacing:.08em}
+nav{gap:clamp(14px,3vw,38px);font-size:14px}nav a,footer a,.links a{display:inline-flex;align-items:center;min-height:44px}
+main{padding:clamp(26px,4vw,54px) 0 0}section{scroll-margin:15px;margin-bottom:clamp(36px,5vw,68px)}
+h1,h2,h3,p,dl,dd{margin:0}h1,h2{font-family:'Songti SC','Noto Serif CJK SC','SimSun',serif;line-height:1.24}
+h1{font-size:clamp(28px,4.2vw,48px);letter-spacing:.025em}h2{font-size:clamp(23px,3vw,32px)}
+h3{font-size:17px}.intro{color:var(--muted);margin:10px 0 30px;max-width:46em}
+.head{justify-content:flex-start;margin-bottom:16px}.index{font:600 16px var(--num);color:var(--cu);border-top:2px solid;padding-top:4px}
+.box{background:var(--card);border:1px solid var(--hair);border-radius:12px;overflow:hidden}
+.grid{display:grid;grid-template-columns:minmax(325px,37%) minmax(0,1fr)}
+form,.reading,.terms{padding:clamp(18px,2.6vw,32px)}form{border-right:1px solid var(--hair)}
+button,summary,label{cursor:pointer}button{font:inherit;font-size:14px;background:none;color:var(--cu);padding:0 6px;min-height:44px;border:none;text-decoration:underline;text-underline-offset:4px}button:hover{background:#f4ede2}button:active{transform:translateY(1px)}
+fieldset{border:none;min-width:0;margin:14px 0 0;padding:0}legend{padding:0;font-size:15px;font-weight:600}legend small{font-weight:400}
+.choices{display:flex;gap:5px;margin-top:7px}.choices label{flex:1;position:relative}.choices span{border:1px solid var(--hair);display:grid;place-items:center;font:15px var(--num);border-radius:6px;min-height:44px}
+.choices input{position:absolute;opacity:0;inset:0;cursor:pointer;width:100%;height:100%;margin:0}
+.choices input:hover+span{border-color:var(--cu)}.choices input:checked+span{background:var(--deep);color:white;border-color:var(--deep)}
+:focus-visible,.choices input:focus-visible+span{outline:3px solid #c67e39;outline-offset:2px}
+small,.note,.facts,.fine,footer{color:var(--muted);font-size:14px}.facts{margin-top:20px;border-top:1px solid var(--hair);padding-top:14px}.note{margin-top:8px}
+.preview{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}.preview button{padding-inline:2px}
+.reading{background:var(--deep);color:#fffef7}.reading small{color:#c0d7d0}.reading .line{flex-wrap:wrap}
+code{font:12px var(--num);color:#c0d7d0}
+.lead{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:15px 0 10px}
+.lead strong{display:block;font:600 clamp(27px,3.4vw,39px)/1.45 'Songti SC','Noto Serif CJK SC',serif}
+.lead #ph{font-family:var(--num);font-weight:400}.lead #primary{color:#f7c596}
+.reading p{font-size:14px;color:#d4e4df}
+.sheet{padding:18px clamp(18px,2.6vw,32px) 22px}
+.barhead{font-size:14px;flex-wrap:wrap;gap:4px}
+.barhead b::before,.barhead span::before{display:inline-block;content:'';width:9px;height:9px;background:var(--solid);margin-right:6px}.barhead span::before{background:var(--aqua)}
+.strip{background:var(--aqua);height:12px;margin:8px 0 14px;border-radius:2px;overflow:hidden}.strip i{display:block;background:var(--solid);height:100%;transition:width .2s ease}
+dl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}dt{font-size:14px;color:var(--muted)}
+dd{font:clamp(16px,2.1vw,22px)/1.55 var(--num)}.unit{font-size:13px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;text-align:right;line-height:1.45;font-size:15px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--hair)}th{font-weight:500}
+th:first-child{text-align:left;padding-left:0}td:last-child,th:last-child{padding-right:0}td{font-family:var(--num)}
+thead th{font-size:14px;color:var(--muted)}.sheet table{margin-top:6px}.sheet th small{display:block;font-size:12px}
+#phases th{font-weight:600}#phases th small{font-weight:400}
+#phases .none{text-align:left;font-family:inherit;font-size:14px;line-height:1.6;color:var(--muted)}
+.bridge{border-left:3px solid var(--cu);margin-top:19px;padding-left:16px;max-width:66em;font-size:15px}
+.bridge b,.terms strong{white-space:nowrap;color:var(--cu)}.mechanical .terms{background:#e6ebe4;display:grid;grid-template-columns:minmax(260px,.9fr) 1fr;gap:32px;align-items:center}
+.terms p{margin-top:6px;font-size:15px}.terms strong{color:var(--cu);font-size:22px}
+.result{padding:clamp(16px,2.6vw,32px)}.result table{margin-top:12px;table-layout:fixed}.result table th:first-child{width:32%}
+.result thead th{background:#f1f2eb;color:var(--ink);padding:10px 12px}.result th,.result td{padding:10px 12px}.result table th:first-child{text-align:left}
+.result .key{font-weight:600;color:var(--cu)}.result tr:last-child>*{border-bottom:none}
+.result .note{margin-top:16px}details{margin-top:12px}summary{font-size:15px;color:var(--cu);min-height:44px;display:list-item;padding-block:9px}
+.map{display:block;border-top:1px solid var(--hair);padding:12px}.map[hidden]{display:none}.map img{width:100%;height:auto;display:block}
+.links{display:flex;flex-wrap:wrap;gap:4px 30px}.links a{font-weight:500}
+footer{border-top:1px solid var(--hair);padding:14px 0 26px;flex-wrap:wrap}.skip{position:absolute;left:12px;top:-100px}.skip:focus{top:10px;background:white;padding:10px;z-index:2}
+@media(max-width:830px){
+.grid{grid-template-columns:1fr}form{border:none;border-bottom:1px solid var(--hair)}
+.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mechanical .terms{grid-template-columns:1fr;gap:10px}
+}
+@media(max-width:690px){
+.controls{display:block}.facts{margin-top:16px}header{padding:8px 0}header strong{font-size:14px}nav{font-size:13px;gap:12px}
+.result table{font-size:13px}.result th,.result td,.result thead th{padding:9px 4px}.result table th:first-child{width:26%}
+.result thead th{font-size:13px}.line{gap:8px}.intro{font-size:15px}.lead{margin-top:12px}
+.links{gap:4px 19px}.result h3{font-size:16px}
+}
+@media(max-width:510px){
+main,header,footer{width:93%}.result{padding:16px 11px}.result th,.result td,.result thead th{padding:10px 2px}.result table th:first-child{width:25%}.result th,.result thead th{font-size:12px}
+.result td{font-size:clamp(11px,3.3vw,13px)}.sheet table{font-size:13px}.sheet th,.sheet td{padding:9px 3px}.sheet thead th{font-size:12px}
+dl{gap:6px}dt,.barhead{font-size:13px}dd{font-size:clamp(14px,4.1vw,17px)}.sheet,.reading,form{padding:15px}
+nav{gap:10px}header strong{letter-spacing:0}.reading .line{gap:4px}.lead{grid-template-columns:1.2fr 1fr}.note,.facts,.fine{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.strip i{transition:none}}
+@media print{body{background:white;font-size:11pt}main,header,footer{width:100%}nav,button,.preview,.skip,footer{display:none}section{break-inside:avoid;margin-bottom:22px}*{print-color-adjust:exact}section.mechanical{break-before:page}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#chem">跳至化学工况</a>
+<header><strong>日轮纹铜章</strong><nav aria-label="页内导航"><a href="#chem">化学平衡</a><a href="#mech">加载示例</a><a href="#files">文件</a></nav></header>
+<main>
+<h1>铜章的腐蚀与力学</h1>
+<p class="intro">先看给定剂量的铜在水层和固相之间如何分配，再比较铜章减薄前后承受同一载荷时的变形。以下为原创模型的离线计算结果。</p>
+<noscript>请启用 JavaScript 查看本地计算结果，或直接查阅页末的两份 CSV。</noscript>
+<section id="chem" aria-labelledby="chem-title">
+<div class="head"><span class="index">01</span><h2 id="chem-title">水层中的铜去了哪里？</h2></div>
+<div class="box grid">
+<form id="settings" autocomplete="off">
+<div class="line"><h3>输入假设</h3><button type="button" id="reset">恢复默认值</button></div>
+<div class="controls">
+<fieldset><legend>电流密度 j　<small>µA/cm²</small></legend><div class="choices" id="j"></div></fieldset>
+<fieldset><legend>NaCl　<small>mmol/kg 水</small></legend><div class="choices" id="salt"></div></fieldset>
+<fieldset><legend>CO₂ 等效分压　<small>ppm</small></legend><div class="choices" id="gas"></div></fieldset>
+</div>
+<p class="facts">25 °C，面积 1 cm²，水层厚 1 mm。O₂ 分压为 0.20946 atm，CO₂ 按总压 1 atm 折算。</p>
+<p class="note">假设每个铜原子转移两个电子，按给定电流密度累计 24 h 的电荷换算铜入料。24 h 仅用于设定剂量，达到平衡所需时间未知。</p>
+<div class="preview"><button type="button" id="mixed">查看两种固相共存</button><button type="button" id="clear">查看无沉淀工况</button></div>
+</form>
+<div id="output" aria-live="polite" aria-atomic="true">
+<div class="reading">
+<div class="line"><h3>平衡结果</h3><code id="case"></code></div>
+<div class="lead"><div><small>主要固相 · 按含铜量</small><strong id="primary"></strong></div><div><small>水层 pH</small><strong id="ph"></strong></div></div>
+<p>总溶解铜 <b id="total"></b> µmol/kg 水，其中游离 Cu²⁺ 为 <b id="free"></b> µmol/kg 水。</p>
+</div>
+<div class="sheet">
+<div class="barhead"><b id="solidShare"></b><span id="aqShare"></span></div>
+<div class="strip" aria-hidden="true"><i id="solidbar"></i></div>
+<dl><div><dt>铜入料</dt><dd id="feed"></dd></div><div><dt>固相中的铜</dt><dd id="solid"></dd></div><div><dt>水中溶解铜</dt><dd id="aq"></dd></div></dl>
+<p class="unit">这三项均按铜元素质量计，单位为 µg/cm²。</p>
+<table aria-label="平衡固相分配">
+<thead><tr><th>析出固相</th><th>含铜量<small>µg/cm²</small></th><th>矿物总质量<small>µg/cm²</small></th><th>占入料铜</th></tr></thead>
+<tbody id="phases"></tbody>
+</table>
+<p class="note">矿物总质量包含氧、氯等其他元素。分配条只表示铜的质量占比，无法据此判断表面颜色、覆盖面积或锈层纹理。</p>
+</div>
+</div>
+</div>
+<p class="bridge">按纯铜密度 8.94 g/cm³，把溶解铜和固相中的铜合计，当前入料对应正面均匀减薄 <b id="loss"></b>。电流密度由人工设定，平衡计算不预测实际腐蚀速率。</p>
+</section>
+<section id="mech" class="mechanical" aria-labelledby="mech-title">
+<div class="head"><span class="index">02</span><h2 id="mech-title">100 N 中心加载示例</h2></div>
+<div class="box">
+<div class="terms">
+<div><h3>载荷与约束</h3><p>夹紧铜章外圆侧壁，在正面中心半径 5 mm 的区域内施加向下分布载荷，合力 <strong>100 N</strong>。等效材料为 C11000 铜，弹性模量 115 GPa，泊松比 0.34。</p></div>
+<div><h3>三组固定输入</h3><p>基准为未减薄铜章。取 1 µA/cm² 累计 24 h 的电荷为 Q，再用 365 Q 比较更大剂量。仅沿正面投影均匀扣除金属，不从纹饰推算坑深。</p><p>切换上方水层条件不会改变下表。365 倍电荷仅用于敏感性比较，不能换算成使用寿命。</p></div>
+</div>
+<div class="result">
+<h3>三维线弹性计算结果</h3>
+<table aria-label="三种减薄条件的位移、应力与反力">
+<thead><tr><th>工况</th><th>基准</th><th>Q</th><th>365 Q</th></tr></thead>
+<tbody id="forces"></tbody></table>
+<p class="note">下挠以向下为正。等效应力取各单元中心的 von Mises 应力，P99 为按体积加权的第 99 百分位。小数位用于比较数值差异，实际精度受网格与边界假设限制。</p>
+<p class="note">中网格加密至细网格后，中心下移变化 0.85%，局部应力峰值变化 10.10%。Q 对应的下挠增幅仅 0.00106%。这些结果适合比较整体变形、定位凸钮根部的高应力区，不能据此判断实物寿命或开裂。</p>
+<details><summary>查看网格与求解残差</summary><table aria-label="求解检查"><thead><tr><th>工况</th><th>基准</th><th>Q</th><th>365 Q</th></tr></thead><tbody id="checks"></tbody></table></details>
+</div>
+<a class="map" id="map" href="mechanics/力学云图.png" target="_blank" rel="noopener"><img id="plot" alt="铜章有限元结果云图，打开原始 PNG"></a>
+</div>
+</section>
+<section id="files" aria-labelledby="files-title">
+<div class="head"><span class="index">03</span><h2 id="files-title">原始数据与工程文件</h2></div>
+<div class="links">
+<a href="./工程说明.md">工程说明</a><a href="chem/README.md">化学模型说明</a>
+<a href="chem/results.csv">化学结果 CSV</a><a href="mechanics/summary.csv">力学结果 CSV</a>
+<a href="mechanics/力学云图.png" target="_blank" rel="noopener">力学云图 PNG</a><a href="力学结果.blend">力学结果 Blender 工程</a>
+</div>
+<p class="fine">本页内嵌 24 组化学工况和 3 组加载结果。切换时直接读取对应数据，不做插值或在线求解。</p>
+</section>
+</main>
+<footer><span>日轮纹铜章 · 原创练习模型</span><a href="#top">返回页首 ↑</a></footer>
+<script>
+'use strict';
+const data={"chem":[{"id":"C00420_Cl0001_J001","j":0.01,"salt":0.1,"gas":420,"ph":6.384224399211882,"feed":0.2845186039771932,"aq":0.055116262562560796,"solid":0.22940234141462773,"pct":80.62823949221136,"total":8.673444657661419,"free":7.4766572439081775,"loss_nm":0.31825347201027804,"phases":[{"name":"黑铜矿","formula":"CuO","mass":0.28715905403686404,"cu":0.22940234141462773}]},{"id":"C00420_Cl0001_J010","j":0.1,"salt":0.1,"gas":420,"ph":6.384224399211887,"feed":2.845186039771932,"aq":0.055116262562559616,"solid":2.79006977720937,"pct":98.06282394922125,"total":8.673444657661232,"free":7.476657243907995,"loss_nm":3.18253472010283,"phases":[{"name":"黑铜矿","formula":"CuO","mass":3.4925266803279413,"cu":2.79006977720937}]},{"id":"C00420_Cl0001_J100","j":1.0,"salt":0.1,"gas":420,"ph":6.384224399212416,"feed":28.451860397719322,"aq":0.05511626256244197,"solid":28.396744135156695,"pct":99.80628239492188,"total":8.673444657642717,"free":7.4766572438898296,"loss_nm":31.825347201028123,"phases":[{"name":"黑铜矿","formula":"CuO","mass":35.54620294323858,"cu":28.396744135156688}]},{"id":"C00420_Cl0010_J001","j":0.01,"salt":1.0,"gas":420,"ph":6.393971261919722,"feed":0.2845186039771932,"aq":0.05744276427007777,"solid":0.22707583970711576,"pct":79.81054192340899,"total":9.039557781581703,"free":7.825094140180118,"loss_nm":0.3182534720102836,"phases":[{"name":"黑铜矿","formula":"CuO","mass":0.2842468081311573,"cu":0.22707583970711578}]},{"id":"C00420_Cl0010_J010","j":0.1,"salt":1.0,"gas":420,"ph":6.39397126191972,"feed":2.845186039771932,"aq":0.05744276427007809,"solid":2.7877432755018536,"pct":97.98105419234088,"total":9.039557781581752,"free":7.825094140180166,"loss_nm":3.182534720102832,"phases":[{"name":"黑铜矿","formula":"CuO","mass":3.4896144344222293,"cu":2.787743275501854}]},{"id":"C00420_Cl0010_J100","j":1.0,"salt":1.0,"gas":420,"ph":6.3939712619197255,"feed":28.451860397719322,"aq":0.05744276427007682,"solid":28.394417633449237,"pct":99.79810541923406,"total":9.039557781581555,"free":7.825094140179974,"loss_nm":31.82534720102832,"phases":[{"name":"黑铜矿","formula":"CuO","mass":35.54329069733295,"cu":28.394417633449237}]},{"id":"C00420_Cl0100_J001","j":0.01,"salt":10.0,"gas":420,"ph":6.422064517107095,"feed":0.2845186039771932,"aq":0.06484175907291717,"solid":0.21967684490427547,"pct":77.21001081598328,"total":10.203910752247376,"free":8.843741686830452,"loss_nm":0.3182534720102826,"phases":[{"name":"黑铜矿","formula":"CuO","mass":0.2749849656612626,"cu":0.2196768449042755}]},{"id":"C00420_Cl0100_J010","j":0.1,"salt":10.0,"gas":420,"ph":6.4220645171071,"feed":2.845186039771932,"aq":0.06484175907291599,"solid":2.7803442806990137,"pct":97.72100108159832,"total":10.20391075224719,"free":8.84374168683027,"loss_nm":3.18253472010283,"phases":[{"name":"黑铜矿","formula":"CuO","mass":3.480352591952335,"cu":2.780344280699014}]},{"id":"C00420_Cl0100_J100","j":1.0,"salt":10.0,"gas":420,"ph":6.4220645171071,"feed":28.451860397719322,"aq":0.06484175907291587,"solid":28.387018638646406,"pct":99.77210010815983,"total":10.203910752247172,"free":8.843741686830253,"loss_nm":31.825347201028325,"phases":[{"name":"黑铜矿","formula":"CuO","mass":35.53402885486307,"cu":28.387018638646406}]},{"id":"C00420_Cl1000_J001","j":0.01,"salt":100.0,"gas":420,"ph":6.582560290563291,"feed":0.2845186039771932,"aq":0.04573897213218281,"solid":0.2387796318450109,"pct":83.924083876129,"total":7.197779423689413,"free":5.6789622720219946,"loss_nm":0.31825347201028376,"phases":[{"name":"氯铜矿","formula":"Cu₂(OH)₃Cl","mass":0.40124079025993814,"cu":0.2387796318450109}]},{"id":"C00420_Cl1000_J010","j":0.1,"salt":100.0,"gas":420,"ph":6.781544214881182,"feed":2.845186039771932,"aq":0.02677872526661049,"solid":2.81840731450532,"pct":99.05880582526832,"total":4.214076341193336,"free":2.856490916665528,"loss_nm":3.182534720102831,"phases":[{"name":"黑铜矿","formula":"CuO","mass":2.8316024797871306,"cu":2.262078209573864},{"name":"氯铜矿","formula":"Cu₂(OH)₃Cl","mass":0.9348449362389181,"cu":0.5563291049314562}]},{"id":"C00420_Cl1000_J100","j":1.0,"salt":100.0,"gas":420,"ph":6.781544214881182,"feed":28.451860397719322,"aq":0.02677872526661049,"solid":28.425081672452713,"pct":99.90588058252685,"total":4.214076341193336,"free":2.856490916665528,"loss_nm":31.825347201028325,"phases":[{"name":"黑铜矿","formula":"CuO","mass":34.88527874269759,"cu":27.868752567521035},{"name":"氯铜矿","formula":"Cu₂(OH)₃Cl","mass":0.9348449362392816,"cu":0.5563291049316725}]},{"id":"C10000_Cl0001_J001","j":0.01,"salt":0.1,"gas":10000,"ph":5.755840926365311,"feed":0.2845186039771932,"aq":0.2845186039771933,"solid":0.0,"pct":0.0,"total":44.773681995585996,"free":42.01154482051433,"loss_nm":0.31825347201028337,"phases":[]},{"id":"C10000_Cl0001_J010","j":0.1,"salt":0.1,"gas":10000,"ph":5.8830194269490566,"feed":2.845186039771932,"aq":0.39341057204883756,"solid":2.4517754677230954,"pct":86.1727645732308,"total":61.90985720743101,"free":56.441669394163874,"loss_nm":3.1825347201028333,"phases":[{"name":"孔雀石","formula":"Cu₂(OH)₂CO₃","mass":4.265586195591576,"cu":2.4517754677230954}]},{"id":"C10000_Cl0001_J100","j":1.0,"salt":0.1,"gas":10000,"ph":5.883019479395478,"feed":28.451860397719322,"aq":0.39339638374293834,"solid":28.058464013976387,"pct":98.61732632508463,"total":61.909871704383555,"free":56.441683331876916,"loss_nm":31.825347201028332,"phases":[{"name":"孔雀石","formula":"Cu₂(OH)₂CO₃","mass":48.81596962819354,"cu":28.05846401397638}]},{"id":"C10000_Cl0010_J001","j":0.01,"salt":1.0,"gas":10000,"ph":5.748768323580398,"feed":0.2845186039771932,"aq":0.2845186039771938,"solid":0.0,"pct":0.0,"total":44.77368208538197,"free":42.14164672576949,"loss_nm":0.3182534720102839,"phases":[]},{"id":"C10000_Cl0010_J010","j":0.1,"salt":1.0,"gas":10000,"ph":5.891236476279113,"feed":2.845186039771932,"aq":0.40814386308242856,"solid":2.4370421766895025,"pct":85.65493231805868,"total":64.22839294300735,"free":58.63043330759004,"loss_nm":3.1825347201028316,"phases":[{"name":"孔雀石","formula":"Cu₂(OH)₂CO₃","mass":4.239953292548097,"cu":2.4370421766895025}]},{"id":"C10000_Cl0010_J100","j":1.0,"salt":1.0,"gas":10000,"ph":5.89123671533039,"feed":28.451860397719322,"aq":0.4081294853811825,"solid":28.043730912338138,"pct":98.56554376523688,"total":64.228461797944,"free":58.63049714276265,"loss_nm":31.825347201028325,"phases":[{"name":"孔雀石","formula":"Cu₂(OH)₂CO₃","mass":48.790337054659105,"cu":28.043730912338138}]},{"id":"C10000_Cl0100_J001","j":0.01,"salt":10.0,"gas":10000,"ph":5.7247609925495135,"feed":0.2845186039771932,"aq":0.2845186039771936,"solid":0.0,"pct":0.0,"total":44.773682359992975,"free":42.074765313980315,"loss_nm":0.3182534720102837,"phases":[]},{"id":"C10000_Cl0100_J010","j":0.1,"salt":10.0,"gas":10000,"ph":5.918650087929519,"feed":2.845186039771932,"aq":0.46206343532888916,"solid":2.3831226044437455,"pct":83.75981644542213,"total":72.71356213251758,"free":66.02283966505176,"loss_nm":3.1825347201036185,"phases":[{"name":"孔雀石","formula":"Cu₂(OH)₂CO₃","mass":4.146144301442846,"cu":2.383122604443745}]},{"id":"C10000_Cl0100_J100","j":1.0,"salt":10.0,"gas":10000,"ph":5.9186507635239725,"feed":28.451860397719322,"aq":0.46204809048295814,"solid":27.989812307236367,"pct":98.37603557720257,"total":72.71378679979304,"free":66.02302365732282,"loss_nm":31.825347201028332,"phases":[{"name":"孔雀石","formula":"Cu₂(OH)₂CO₃","mass":48.696529746185924,"cu":27.989812307236363}]},{"id":"C10000_Cl1000_J001","j":0.01,"salt":100.0,"gas":10000,"ph":5.662360087095628,"feed":0.2845186039771932,"aq":0.28451860397719303,"solid":0.0,"pct":0.0,"total":44.773682951222156,"free":39.4235175380104,"loss_nm":0.31825347201028303,"phases":[]},{"id":"C10000_Cl1000_J010","j":0.1,"salt":100.0,"gas":10000,"ph":6.133957570432109,"feed":2.845186039771932,"aq":0.20660093511561212,"solid":2.638585104656319,"pct":92.73857905150646,"total":32.51229055170816,"free":26.771839878665155,"loss_nm":3.1825347201028316,"phases":[{"name":"氯铜矿","formula":"Cu₂(OH)₃Cl","mass":4.433828649369886,"cu":2.6385851046563196}]},{"id":"C10000_Cl1000_J100","j":1.0,"salt":100.0,"gas":10000,"ph":6.510320492537918,"feed":28.451860397719322,"aq":0.06949419416654291,"solid":28.382366203552774,"pct":99.7557481542679,"total":10.93661028894489,"free":7.310167393261341,"loss_nm":31.82534720102832,"phases":[{"name":"孔雀石","formula":"Cu₂(OH)₂CO₃","mass":35.58242512940262,"cu":20.45208161647855},{"name":"氯铜矿","formula":"Cu₂(OH)₃Cl","mass":13.325900664631382,"cu":7.93028458707422}]}],"mech":[{"elements":245760.0,"dofs":803751.0,"loss_um":0.0,"load_N":100.00000000000001,"reaction_N":99.99999999999072,"free_residual":1.3553123098710388e-12,"top_center_um":1.097354977841953,"bottom_center_um":1.0084681979957069,"max_vm_MPa":1.92940597301302,"v99_vm_MPa":1.2139751461696284},{"elements":245760.0,"dofs":803751.0,"loss_um":0.03182534720102833,"load_N":100.00000000000001,"reaction_N":100.00000000002002,"free_residual":1.3547437426801223e-12,"top_center_um":1.097366575055546,"bottom_center_um":1.0084800251749373,"max_vm_MPa":1.9294220679356666,"v99_vm_MPa":1.2139825933812693},{"elements":245760.0,"dofs":803751.0,"loss_um":11.616251728375342,"load_N":100.00000000000001,"reaction_N":99.99999999999878,"free_residual":1.3571661868347e-12,"top_center_um":1.1016007081656531,"bottom_center_um":1.0127979408067802,"max_vm_MPa":1.9352944722676142,"v99_vm_MPa":1.2162649476587186}]};
+const $=id=>document.getElementById(id);
+const set=(id,value)=>{$(id).textContent=value};
+const fields=['j','salt','gas'];
+const defaults=[0.1,1,420];
+for (const key of fields){
+  const options=[...new Set(data.chem.map(x=>x[key]))].sort((a,b)=>a-b);
+  for (const value of options) {
+    const label=document.createElement('label'),item=document.createElement('input'),caption=document.createElement('span');
+    item.type='radio';item.name=key;item.value=value;caption.textContent=String(value);
+    label.append(item,caption);$(key).append(label);
+  }
+}
+function addRow(body,title,values,extra='',highlight=false) {
+  const tr=$(body).insertRow(),th=document.createElement('th');
+  th.scope='row';th.textContent=title;tr.append(th);
+  if(extra){const small=document.createElement('small');small.textContent=extra;th.append(small)}
+  if(highlight)tr.className='key';
+  for(const value of values)tr.insertCell().textContent=value;
+}
+function update() {
+  const settings=$('settings').elements;
+  const c=data.chem.find(x=>fields.every(key=>x[key]===Number(settings[key].value)));
+  set('case',c.id);set('primary',c.phases.length?c.phases[0].name:'无沉淀');
+  set('ph',c.ph.toFixed(3));set('total',c.total.toFixed(3));set('free',c.free.toFixed(3));
+  for(const key of ['feed','solid','aq']) set(key,c[key].toFixed(4));
+  set('solidShare','固相铜 '+c.pct.toFixed(2)+'%');
+  set('aqShare','溶解铜 '+(100-c.pct).toFixed(2)+'%');
+  $('solidbar').style.width=c.pct+'%';
+  $('phases').replaceChildren();
+  for(const p of c.phases) addRow('phases',p.name,[p.cu.toFixed(4),p.mass.toFixed(4),(p.cu/c.feed*100).toFixed(2)+'%'],p.formula);
+  if(!c.phases.length){
+    const cell=$('phases').insertRow().insertCell();cell.colSpan=4;cell.className='none';
+    cell.textContent='在本组平衡条件下，全部入料铜留在水中。';
+  }
+  set('loss',c.loss_nm.toFixed(3)+' nm');
+}
+function choose(values) {
+  fields.forEach((k,i)=>{$('settings').elements[k].value=String(values[i])});update();
+}
+$('settings').addEventListener('change',update);
+$('reset').onclick=()=>choose(defaults);
+$('mixed').onclick=()=>choose([0.1,100,420]);
+$('clear').onclick=()=>choose([0.01,1,10000]);
+choose(defaults);
+for(const [key,label,precision] of [
+ ['loss_um','均匀减薄量',6],['top_center_um','正面中心下挠',6],['bottom_center_um','背面中心下挠',6],
+ ['v99_vm_MPa','等效应力 P99',6],['max_vm_MPa','最大等效应力',6],['reaction_N','竖向支反力',4]]){
+  const unit=key.endsWith('_um')?'µm':key.endsWith('_N')?'N':'MPa';
+  addRow('forces',label+' ('+unit+')',data.mech.map(x=>x[key].toFixed(precision)),'',key==='top_center_um');
+}
+for(const [key,label] of [['elements','六面体单元'],['dofs','自由度'],['free_residual','未约束自由度相对残差']]){
+  addRow('checks',label,data.mech.map(x=>key==='free_residual'?x[key].toExponential(2):x[key].toLocaleString('zh-CN')));
+}
+$('plot').onerror=()=>{$('map').hidden=true};$('plot').src=$('map').getAttribute('href');
+</script>
+</body>
+</html>

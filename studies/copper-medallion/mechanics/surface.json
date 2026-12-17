@@ -1,0 +1,14 @@
+{
+  "source": "日轮纹铜章·实物研究.blend",
+  "sha256": "545bb8f5dac4bad809395efc6bf60c97754e30a5cbbcde59675355581b3bdd24",
+  "blender": "4.5.18 LTS",
+  "samples": [
+    512,
+    2304
+  ],
+  "face_z_range_mm": [
+    6.886396408081055,
+    11.872918128967285
+  ],
+  "units": "mm"
+}

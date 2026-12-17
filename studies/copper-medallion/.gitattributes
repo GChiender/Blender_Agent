@@ -1,0 +1,8 @@
+# Preserve the exact bytes checked by the chemistry scripts across platforms.
+chem/*.csv -text
+chem/*.py -text
+chem/requirements.txt -text
+chem/wateq4f.dat -text
+chem/USGS-NOTICE.txt -text
+*.npz binary
+*.blend binary

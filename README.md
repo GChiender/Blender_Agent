@@ -12,6 +12,12 @@ P30W 展厅用 Blender Cycles 渲染了 768 × 576 的测试帧。ComfyUI 依次
 
 **当前版本用于验证图片往返和交付。** 测试帧使用 8 个采样，有可见颗粒。整个流程无需模型权重，未执行生成式修复、图片转三维或材质烘焙。预览文件里只有图片，原始机器人网格和源场景未随示例发布。
 
+## 铜章腐蚀与三维力学仿真
+
+[查看图表与复算说明](studies/copper-medallion/) · [力学云图](studies/copper-medallion/mechanics/力学云图.png) · [Blender 结果工程](studies/copper-medallion/力学结果.blend)
+
+独立算例包含 24 组 PHREEQC 化学平衡计算、铜损失换算和三维有限元受压分析。克隆后可直接用浏览器打开 `studies/copper-medallion/仿真结果.html`，无需启动 ComfyUI。材料、载荷和腐蚀电流为假设工况。
+
 ## 快速开始
 
 只检查仓库里的示例时，使用 Python 3.11 即可。

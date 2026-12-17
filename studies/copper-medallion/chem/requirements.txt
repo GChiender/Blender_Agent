@@ -1,0 +1,2 @@
+# CPython 3.12, Linux x86_64, manylinux. Wheel contains the IPhreeqc 3.8.6-17100 library.
+phreeqc==1.1.1 --hash=sha256:5066d6f0632b722081bd9874d021d1593c9b53cab09e775909d5a2f4da55a0f8
