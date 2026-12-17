@@ -1,0 +1,56 @@
+{
+  "status": "passed",
+  "ai_inference": false,
+  "elapsed_s": 14.948,
+  "files": {
+    "source.png": "a317d21a511b27975440c3abd14174760cea39c36bea73d85df189f903913f56",
+    "returned.png": "13af672cf094d40c357155c9628f209243b86f0644d88387f279af369e57c9f1",
+    "workflow.json": "5d5ad01aa82f4fd7e5fee5b70e77e2bb143465ba55f4758f8a5ebecc0ca52925",
+    "preview.blend": "9c8a24dcf1997274b675ee528096c0007f1fd30618a99ded941a9e689c65de12"
+  },
+  "area_scale_max_error": 1.0,
+  "source_unchanged": true,
+  "server": {
+    "version": "0.49.0",
+    "device": "cpu",
+    "offline": true,
+    "stopped": true,
+    "port_released": true,
+    "temporary_directory_removed": true,
+    "custom_nodes_disabled": true,
+    "partner_nodes_disabled": true,
+    "port_owner_verified": true
+  },
+  "render": {
+    "blender": "4.5.18 LTS",
+    "engine": "CYCLES",
+    "device": "CPU",
+    "samples": 8,
+    "denoising": false,
+    "size": [
+      768,
+      576
+    ]
+  },
+  "comfy": {
+    "status": "success",
+    "uploaded_sha256": "a317d21a511b27975440c3abd14174760cea39c36bea73d85df189f903913f56",
+    "downloaded_sha256": "13af672cf094d40c357155c9628f209243b86f0644d88387f279af369e57c9f1",
+    "nodes": [
+      "LoadImage",
+      "ImageScale",
+      "SaveImage"
+    ]
+  },
+  "preview": {
+    "blender": "4.5.18 LTS",
+    "packed_sha256": "13af672cf094d40c357155c9628f209243b86f0644d88387f279af369e57c9f1",
+    "size": [
+      384,
+      288
+    ],
+    "reopened_without_png": true,
+    "image_editor": true,
+    "scene_objects": 0
+  }
+}

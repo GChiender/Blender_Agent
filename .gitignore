@@ -1,0 +1,15 @@
+# Local execution only. Publish reviewed exports under examples/ instead.
+/checks/
+/.session-*/
+/.venv/
+/ComfyUI/
+__pycache__/
+*.blend[0-9]*
+*.log
+*.env
+.env*
+*.gguf
+*.safetensors
+*.pt
+*.ckpt
+*.pem
