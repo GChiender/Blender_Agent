@@ -1,0 +1,79 @@
+{
+  "object": {
+    "name": "Northern Song brown-glazed ewer",
+    "catalog_number": "49208",
+    "url": "https://www.metmuseum.org/art/collection/search/49208"
+  },
+  "catalog_dimensions_mm": {
+    "height": 171.0,
+    "body_diameter": 114.0,
+    "opening_diameter": 66.675,
+    "foot_diameter": 60.325
+  },
+  "source_images": [
+    "25_219_1_O.jpg",
+    "25_219_1_TQ.jpg",
+    "25_219_1_Bm.jpg"
+  ],
+  "observations": "The handle stops at the shoulder, the folded spout is open and hollow, and the foot is exposed coarse brown clay.",
+  "inferred": "The catalogue width is treated as belly diameter; the handle and spout span are fitted separately from the views.",
+  "method": "Smooth lathe profile with an independent flattened handle and an open tapered hollow spout, normalized to the stated height.",
+  "editable": {
+    "size_mm": [
+      123.77,
+      112.75,
+      172.42
+    ],
+    "artifact_objects": 5
+  },
+  "glb": {
+    "size_mm": [
+      123.77,
+      112.75,
+      172.42
+    ],
+    "mesh_objects": 5,
+    "uv_meshes": 5
+  },
+  "files": {
+    "hero.png": "64ff8d8d0ba64f4e9f158234229804d2b77bb5f7ef18f82bba986c5e65b9c5db",
+    "detail.png": "d752cebfaa75a42ab7afb7cac21b762ec296633b9d4998f4459c8e9e3eeaaa0a",
+    "section.json": "b02e4308a1808ecb169ae65aff659ee0f95ce5b4d2a6836e10b4ec2630da2866",
+    "model.glb": "cb662fd599b1b526ba5676b9d3600934dba65c582d17f3a0a85b4fb35ced5432",
+    "model.blend": "3c71183fa6bd38a0a9a8af09be0be313bc6134381b186322f7ce61c978ef4f80"
+  },
+  "reopen": {
+    "item": "ewer",
+    "blend_reopened": true,
+    "glb_imported": true,
+    "errors": [],
+    "blend_artifact_objects": 5,
+    "blend_object_types": {
+      "CURVE": 2,
+      "MESH": 3
+    },
+    "blend_dimensions_mm": [
+      123.77,
+      112.75,
+      172.42
+    ],
+    "blend_has_floor": false,
+    "blend_has_camera": false,
+    "blend_has_light": false,
+    "glb_mesh_objects": 5,
+    "glb_non_mesh_types": [],
+    "glb_uv_meshes": 5,
+    "glb_dimensions_mm": [
+      123.77,
+      112.75,
+      172.42
+    ],
+    "glb_images": 0,
+    "glb_materials": 2,
+    "glb_textured_materials": 0,
+    "glb_has_camera": false,
+    "glb_has_light": false,
+    "glb_has_floor": false,
+    "files_under_32MiB": true
+  }
+}

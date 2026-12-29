@@ -1,0 +1,18 @@
+{
+  "id": "jar",
+  "title": "Ming dynasty covered jar",
+  "catalog_number": "48726",
+  "source_images": [
+    "29_100_270_a_b_O1.jpg",
+    "29_100_270_a_b_O2.jpg"
+  ],
+  "catalog_dimensions_mm": {
+    "body_height": 233.0,
+    "body_diameter": 279.0,
+    "mouth_diameter": 156.0,
+    "foot_diameter": 216.0,
+    "lid_height": 35.0,
+    "lid_diameter": 159.0
+  },
+  "official_page": "https://www.metmuseum.org/art/collection/search/48726"
+}

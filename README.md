@@ -2,11 +2,11 @@
 
 ## 馆藏器物图录
 
-从馆藏照片和毫米尺寸重建五件器物，另附一件原创青釉瓶。每件都有可编辑的 Blender 场景、独立 GLB 模型和渲染图。图录把照片能支持的细节与建模时的推定分开列出。
+从馆藏照片和毫米尺寸重建九件器物，另附一件原创青釉瓶。每件都有可编辑的 Blender 场景、独立 GLB 模型和渲染图。图录把照片能支持的细节与建模时的推定分开列出。
 
 **[下载完整项目 ZIP](https://github.com/GChiender/Blender_Agent/archive/refs/heads/main.zip)**　解压后双击 [gallery/index.html](gallery/index.html)。保留整个 `gallery` 目录即可离线浏览，无需安装 Blender。GitHub 文件页显示 HTML 源码，交互功能在本地浏览器运行。
 
-[![器物图录的桌面界面，展示铜红釉瓶、实物依据、建模方法和六件展品的切换入口](gallery/preview.png)](gallery/README.md)
+[![器物图录的桌面界面，展示铜红釉瓶、实物依据、建模方法和十件展品的切换入口](gallery/preview.png)](gallery/README.md)
 
 在「原图对照」里可放大馆方照片和渲染图。在「三维模型」里拖动旋转、滚轮缩放，或切换线框看器形。网页光照独立于 Blender，细部反射与表面凹凸以渲染图为准。
 
@@ -18,8 +18,12 @@
 | [天蓝釉小梅瓶](gallery/assets/vase/hero.png) | `vase` | 小口、肩腹转折与双面卷纹 | [工程](gallery/assets/vase/model.blend) · [模型](gallery/assets/vase/model.glb) |
 | [建窑兔毫盏](gallery/assets/bowl/hero.png) | `bowl` | 口沿、放射状釉纹和圈足 | [工程](gallery/assets/bowl/model.blend) · [模型](gallery/assets/bowl/model.glb) |
 | [青铜觚](gallery/assets/gu/hero.png) | `gu` | 喇叭口、扉棱、浅浮雕与铜绿 | [工程](gallery/assets/gu/model.blend) · [模型](gallery/assets/gu/model.glb) |
+| [良渚玉璧](gallery/assets/jade/hero.png) | `jade` | 正反面黄褐斑、偏心通孔 | [工程](gallery/assets/jade/model.blend) · [模型](gallery/assets/jade/model.glb) |
+| [褐釉执壶](gallery/assets/ewer/hero.png) | `ewer` | 肩部转折、壶柄与中空壶嘴 | [工程](gallery/assets/ewer/model.blend) · [模型](gallery/assets/ewer/model.glb) |
+| [带盖罐](gallery/assets/jar/hero.png) | `jar` | 腹部细棱、盖钮和开盖视角 | [工程](gallery/assets/jar/model.blend) · [模型](gallery/assets/jar/model.glb) |
+| [竹节壶](gallery/assets/bamboo/hero.png) | `bamboo` | 束竹凹槽、两面彩绘与枝形钮 | [工程](gallery/assets/bamboo/model.blend) · [模型](gallery/assets/bamboo/model.glb) |
 
-### 一条命令复建
+### 复建前六件
 
 需要 Python 3.10 或更高版本，以及能在命令行调用的 Blender。已在 Blender 4.5.18 LTS 测试。照片拟合的 `red` 和 `cup` 另需在运行命令的 Python 中安装 NumPy 和 Pillow。其余四件使用 Blender 自带的 NumPy。以下命令从仓库根目录运行。
 
@@ -27,12 +31,30 @@
 python3 -B rebuild_study.py gu work/bronze
 ```
 
-将 `gu` 换成表中任一代号，每次指定新目录。快速试跑可追加 `--resolution 256 --samples 2`。完整结果位于 `work/bronze/finished/`。程序会在新进程重开工程，再导入 GLB 核对尺寸。报告为 `report.json` 或 `reopen.json`。
+将 `gu` 换成表中前六件的任一代号，每次指定新目录。快速试跑可追加 `--resolution 256 --samples 2`。完整结果位于 `work/bronze/finished/`。程序会在新进程重开工程，再导入 GLB 核对尺寸。报告为 `report.json` 或 `reopen.json`。
 
 - [换一张照片](photo_examples/README.md)需要标出参考行和近似半径，用已知尺寸标定轮廓。
 - [输入毫米截面](modeling/README.md)可修改器壁厚度、足和口沿，再用回转修改器生成器身。
 - [校正器形和装饰](calibration/README.md)从空场景建立器身、贴饰或浮雕，生成独立场景和近景。
-- [图录说明与馆藏来源](gallery/README.md)包含五张公有领域照片的出处和本地验证命令。
+- [图录说明与馆藏来源](gallery/README.md)列出馆藏照片的出处和本地验证命令。
+
+### 复建玉璧、执壶、带盖罐和竹节壶
+
+[建模脚本](edition03/build_edition03.py)与 [14 张馆藏照片](edition03/references/)随仓库提供。已在 Windows 的 Blender 5.3.1 上逐件测试。每次运行选择一个代号 `jade`、`ewer`、`jar` 或 `bamboo`，并给出一个新的绝对输出路径。以下命令从仓库根目录运行。
+
+Windows PowerShell
+
+```powershell
+& "$Env:ProgramFiles\Blender Foundation\Blender 5.3\blender.exe" --background --factory-startup --disable-autoexec --offline-mode --python-exit-code 1 --python edition03/build_edition03.py -- (Join-Path $PWD 'work\jade') jade
+```
+
+Bash（已将 Blender 加入 PATH）
+
+```bash
+blender --background --factory-startup --disable-autoexec --offline-mode --python-exit-code 1 --python edition03/build_edition03.py -- "$PWD/work/jade" jade
+```
+
+打开输出目录里的 `model.blend` 可编辑器物。`model.glb` 用于三维预览，`hero.png`、`detail.png` 和第三张视角图用于对照。脚本输出的 `report.json` 记录本次建模参数和外包尺寸。图录中的发布报告另含重开工程和导入 GLB 的测量结果及文件摘要。若要分享自己的工程，请先检查文件路径和元数据。
 
 模型供外观研究和讲解使用。尺寸检查比较建模输入和输出网格。单张照片无法确定内腔、背面和真实材料成分，程序釉面与锈层也不代表对原器的材料检测。
 

@@ -1,0 +1,77 @@
+{
+  "object": {
+    "name": "Qing dynasty bamboo-section ewer",
+    "catalog_number": "52898",
+    "url": "https://www.metmuseum.org/art/collection/search/52898"
+  },
+  "catalog_dimensions_mm": {
+    "height": 113.0,
+    "width": 146.0,
+    "depth": 83.0
+  },
+  "source_images": [
+    "24_80_255ab_S1_sf.jpg",
+    "24_80_255ab_S3_sf.jpg"
+  ],
+  "observations": "Seven views show a twelve-lobe body, offset bamboo joints, pale segmented handle and upturned spout.",
+  "inferred": "S1 and S3 painted branches are sampled into a packed two-panel body texture; detached relief geometry was removed after review.",
+  "method": "Compact hollow twelve-lobed body with radial grooves, packed S1/S3 baseColorTexture, and editable handle/spout/knob curves.",
+  "editable": {
+    "size_mm": [
+      146.0,
+      83.0,
+      113.021
+    ],
+    "artifact_objects": 5
+  },
+  "glb": {
+    "size_mm": [
+      146.0,
+      83.0,
+      113.021
+    ],
+    "mesh_objects": 5,
+    "uv_meshes": 5
+  },
+  "files": {
+    "hero.png": "2b5d63beda3359fc67d88665f13f5808ebe297ea8cf6d25127200bca69f8b276",
+    "detail.png": "6a49588b18cf596bf582821d07cf1bf223941772fc5b000bf5ec6a328dd3a6fb",
+    "section.json": "1a8b2b6f8e50b0cec131873b64f3c7554db2bdfdb73c07bf92dae56f7dc68c59",
+    "model.glb": "80271dade28b048f46c43f27917f2d09cb67653fa7fbc6ef9e0ad17b7195650e",
+    "model.blend": "81864b9a4391cbc0610f17fc2f13262e88a4d7796395c5d28a4ed8b6181d957f"
+  },
+  "reopen": {
+    "item": "bamboo",
+    "blend_reopened": true,
+    "glb_imported": true,
+    "errors": [],
+    "blend_artifact_objects": 5,
+    "blend_object_types": {
+      "CURVE": 3,
+      "MESH": 2
+    },
+    "blend_dimensions_mm": [
+      146.0,
+      83.0,
+      113.021
+    ],
+    "blend_has_floor": false,
+    "blend_has_camera": false,
+    "blend_has_light": false,
+    "glb_mesh_objects": 5,
+    "glb_non_mesh_types": [],
+    "glb_uv_meshes": 5,
+    "glb_dimensions_mm": [
+      146.0,
+      83.0,
+      113.021
+    ],
+    "glb_images": 1,
+    "glb_materials": 3,
+    "glb_textured_materials": 1,
+    "glb_has_camera": false,
+    "glb_has_light": false,
+    "glb_has_floor": false,
+    "files_under_32MiB": true
+  }
+}

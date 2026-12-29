@@ -1,0 +1,14 @@
+{
+  "id": "jade",
+  "title": "Liangzhu jade bi",
+  "catalog_number": "42749",
+  "source_images": [
+    "DP-45472-001.jpg",
+    "DP-45472-002.jpg"
+  ],
+  "catalog_dimensions_mm": {
+    "diameter": 152.0,
+    "thickness": 5.0
+  },
+  "official_page": "https://www.metmuseum.org/art/collection/search/42749"
+}

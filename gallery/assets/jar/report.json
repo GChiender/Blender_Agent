@@ -1,0 +1,79 @@
+{
+  "object": {
+    "name": "Ming dynasty covered jar",
+    "catalog_number": "48726",
+    "url": "https://www.metmuseum.org/art/collection/search/48726"
+  },
+  "catalog_dimensions_mm": {
+    "body_height": 233.0,
+    "body_diameter": 279.0,
+    "mouth_diameter": 156.0,
+    "foot_diameter": 216.0,
+    "lid_height": 35.0,
+    "lid_diameter": 159.0
+  },
+  "source_images": [
+    "29_100_270_a_b_O1.jpg",
+    "29_100_270_a_b_O2.jpg"
+  ],
+  "observations": "The body has a smooth flattened belly with continuous fine ribs, a dark foot and a separate low-petaled lid.",
+  "inferred": "Ninety-six rib cycles are integrated into the body surface rather than floating lines; the lid overlaps the mouth by about 11 mm.",
+  "method": "Continuous radial relief on a closed smooth shell, independent lid assembly with 16 petals and low knob, plus a separate open-lid view.",
+  "editable": {
+    "size_mm": [
+      277.866,
+      277.866,
+      259.0
+    ],
+    "artifact_objects": 21
+  },
+  "glb": {
+    "size_mm": [
+      277.866,
+      277.866,
+      259.0
+    ],
+    "mesh_objects": 21,
+    "uv_meshes": 21
+  },
+  "files": {
+    "hero.png": "9f3b3e07068b1149e5e4c78b242875d162233deb1b488746f5cf268024aa9783",
+    "detail.png": "aa11336772f7ef4a75c1b3db7e56492d5304b5604ff38f493941e360d177d808",
+    "section.json": "9cde18dba58d8f2abb3b8acc681874ee572aae02c6365200519dd8639fdf2bf4",
+    "model.glb": "d9d1d84e60ff1bcdffecb5008dfad987309477cb3e662b5f257bcdfabaad6b63",
+    "model.blend": "e65c005ab859a34a121c71dbdb214c39e68afad6e98b4076d97970fafbee00ec"
+  },
+  "reopen": {
+    "item": "jar",
+    "blend_reopened": true,
+    "glb_imported": true,
+    "errors": [],
+    "blend_artifact_objects": 21,
+    "blend_object_types": {
+      "MESH": 21
+    },
+    "blend_dimensions_mm": [
+      277.866,
+      277.866,
+      259.0
+    ],
+    "blend_has_floor": false,
+    "blend_has_camera": false,
+    "blend_has_light": false,
+    "glb_mesh_objects": 21,
+    "glb_non_mesh_types": [],
+    "glb_uv_meshes": 21,
+    "glb_dimensions_mm": [
+      277.866,
+      277.866,
+      259.0
+    ],
+    "glb_images": 0,
+    "glb_materials": 2,
+    "glb_textured_materials": 0,
+    "glb_has_camera": false,
+    "glb_has_light": false,
+    "glb_has_floor": false,
+    "files_under_32MiB": true
+  }
+}

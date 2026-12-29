@@ -1,0 +1,75 @@
+{
+  "object": {
+    "name": "Liangzhu jade bi",
+    "catalog_number": "42749",
+    "url": "https://www.metmuseum.org/art/collection/search/42749"
+  },
+  "catalog_dimensions_mm": {
+    "diameter": 152.0,
+    "thickness": 5.0
+  },
+  "source_images": [
+    "DP-45472-001.jpg",
+    "DP-45472-002.jpg"
+  ],
+  "observations": "Both views show a true eccentric through-hole and different yellow-brown staining.",
+  "inferred": "Outer and hole ellipse ratios use the supplied pixel measurements; hole center offset is about -0.35 mm.",
+  "method": "Packed face samples from both public views are mapped to the two annular faces; edge and hole use a neighboring-color material.",
+  "editable": {
+    "size_mm": [
+      152.0,
+      5.0,
+      148.2
+    ],
+    "artifact_objects": 1
+  },
+  "glb": {
+    "size_mm": [
+      152.0,
+      5.0,
+      148.2
+    ],
+    "mesh_objects": 1,
+    "uv_meshes": 1
+  },
+  "files": {
+    "hero.png": "2070fe5300577f08f8b8d40a8b909688103b01ff4b72cc5b385a13c0db70b998",
+    "detail.png": "6462c2ef187406c0365cdeaf62b04ac9ae15b4773a20297f24789ce98668cf4d",
+    "section.json": "d99f00a2863437bda7ef47b218aa574aecac19f189ce4aeccd453312565d0518",
+    "model.glb": "261335b996a8c70c832a1cbf0c6d099d6cc6780401c64243f9158c763583d474",
+    "model.blend": "18772dfdb458345fb64b6ca228df9c21348b4e2cf5b0645a1f9d00112bbbe8c4"
+  },
+  "reopen": {
+    "item": "jade",
+    "blend_reopened": true,
+    "glb_imported": true,
+    "errors": [],
+    "blend_artifact_objects": 1,
+    "blend_object_types": {
+      "MESH": 1
+    },
+    "blend_dimensions_mm": [
+      152.0,
+      5.0,
+      148.2
+    ],
+    "blend_has_floor": false,
+    "blend_has_camera": false,
+    "blend_has_light": false,
+    "glb_mesh_objects": 1,
+    "glb_non_mesh_types": [],
+    "glb_uv_meshes": 1,
+    "glb_dimensions_mm": [
+      152.0,
+      5.0,
+      148.2
+    ],
+    "glb_images": 2,
+    "glb_materials": 3,
+    "glb_textured_materials": 2,
+    "glb_has_camera": false,
+    "glb_has_light": false,
+    "glb_has_floor": false,
+    "files_under_32MiB": true
+  }
+}

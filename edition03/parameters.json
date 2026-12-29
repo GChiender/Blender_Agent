@@ -1,0 +1,12 @@
+{
+  "blender": "5.3",
+  "items": [
+    "jade",
+    "ewer",
+    "jar",
+    "bamboo"
+  ],
+  "units": "millimetres",
+  "command": "blender --background --factory-startup --python edition03/build_edition03.py -- <empty-output-dir> <jade|ewer|jar|bamboo>",
+  "references": "edition03/references"
+}

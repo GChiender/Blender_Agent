@@ -20,6 +20,12 @@ python3 -m http.server --bind 127.0.0.1 8000
 | [建窑兔毫盏](assets/bowl/reference.jpg) | [48112](https://www.metmuseum.org/art/collection/search/48112) | [重开](assets/bowl/report.json) |
 | [青铜觚](assets/gu/reference.jpg) | [42173](https://www.metmuseum.org/art/collection/search/42173) | [重开](assets/gu/report.json) |
 | [青釉双弦纹瓶](assets/celadon/profile.png) | 原创设计 | [截面](assets/celadon/design.json) · [重开](assets/celadon/reopen.json) |
+| [良渚玉璧](assets/jade/reference.jpg) | [42749](https://www.metmuseum.org/art/collection/search/42749) | [参数](assets/jade/section.json) · [重开](assets/jade/report.json) |
+| [褐釉执壶](assets/ewer/reference.jpg) | [49208](https://www.metmuseum.org/art/collection/search/49208) | [参数](assets/ewer/section.json) · [重开](assets/ewer/report.json) |
+| [带盖罐](assets/jar/reference.jpg) | [48726](https://www.metmuseum.org/art/collection/search/48726) | [参数](assets/jar/section.json) · [重开](assets/jar/report.json) |
+| [竹节壶](assets/bamboo/reference.jpg) | [52898](https://www.metmuseum.org/art/collection/search/52898) | [参数](assets/bamboo/section.json) · [重开](assets/bamboo/report.json) |
+
+[多视角参考照片](../edition03/references/)包括玉璧正反面、执壶三个角度、带盖罐开合和竹节壶七个角度。模型把玉璧两面及竹节壶的正反面照片用于贴图。其余照片供造型与颜色对照。展签列出馆方尺寸，报告分别给出可编辑工程和 GLB 的外包尺寸。褐釉执壶的馆录宽、径均为 114 mm，模型用该值约束腹部，计入柄和嘴后的总宽为 123.77 mm。带盖罐的馆录罐身高与模型合盖高也须分开比较。
 
 ## 文件结构与验证
 
