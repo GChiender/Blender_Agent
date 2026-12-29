@@ -21,7 +21,11 @@ window.COLLECTION = [
         "src": "assets/red/detail.png"
       }
     ],
-    "embed": "assets/red/model.js"
+    "embed": "assets/red/model.js",
+    "sha256": {
+      "glb": "e6a0547916ff752d47c6ba840739d1a321438a1460f8e907cf25162cdeb95e2d",
+      "blend": "02edf32f8464f1aa1c6dc826028f80ee10823460f1c936f99969e980f2054fd6"
+    }
   },
   {
     "id": "cup",
@@ -45,7 +49,11 @@ window.COLLECTION = [
         "src": "assets/cup/detail.png"
       }
     ],
-    "embed": "assets/cup/model.js"
+    "embed": "assets/cup/model.js",
+    "sha256": {
+      "glb": "8e0646d5dcf842f87bda09b2f222fc8ca7bdd4fa8b037a17593202e3389f85bc",
+      "blend": "d5c6cdf5a99880c9e38df74135ef3bee7f6e4746a2fb87ca2d60bde5efd3f6df"
+    }
   },
   {
     "id": "celadon",
@@ -60,7 +68,11 @@ window.COLLECTION = [
     "blend": "assets/celadon/profile.blend",
     "glb": "assets/celadon/profile.glb",
     "render": "assets/celadon/profile.png",
-    "embed": "assets/celadon/model.js"
+    "embed": "assets/celadon/model.js",
+    "sha256": {
+      "glb": "4c25ea07d3892c8d2ae0b5fd941979254ab41afb5e95113e1be07cba971bbf07",
+      "blend": "a70f3985abad4155734bb3d8a9536cca77ad6ef145985d0e83742aacd5e6c5fe"
+    }
   },
   {
     "id": "vase",
@@ -84,7 +96,11 @@ window.COLLECTION = [
       }
     ],
     "reference": "assets/vase/reference.jpg",
-    "embed": "assets/vase/model.js"
+    "embed": "assets/vase/model.js",
+    "sha256": {
+      "glb": "c0004b75fa5a4c91a6c5356e1ee56fd955adf9d6f302c49dcb68e320473a1f2b",
+      "blend": "bc56495df9f4d332898e7c07596ecf674f571a91a766a06b4db3db94c0348aaa"
+    }
   },
   {
     "id": "bowl",
@@ -108,7 +124,11 @@ window.COLLECTION = [
       }
     ],
     "reference": "assets/bowl/reference.jpg",
-    "embed": "assets/bowl/model.js"
+    "embed": "assets/bowl/model.js",
+    "sha256": {
+      "glb": "e8d7f1cd9be230c599916501d93b9050c1da41698335d76aac6a42151158435f",
+      "blend": "c02d81ab45171e0dc649a8e63b2ebab9033c008130d8323bafd74d63b7fd8f77"
+    }
   },
   {
     "id": "gu",
@@ -133,6 +153,10 @@ window.COLLECTION = [
       }
     ],
     "reference": "assets/gu/reference.jpg",
-    "embed": "assets/gu/model.js"
+    "embed": "assets/gu/model.js",
+    "sha256": {
+      "glb": "6f66a99704f29dfc19d37e7a64d0491704b2306f730a3b12bc7dbcdd46d9f553",
+      "blend": "5fb49dcb3158a1021348eb7177dbb63e82d9b332aa22591a3dafeaf97c7ffad1"
+    }
   }
 ];

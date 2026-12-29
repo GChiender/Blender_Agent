@@ -25,4 +25,6 @@ python3 -m http.server --bind 127.0.0.1 8000
 
 [collection.js](collection.js) 列出展品与文件路径。通过 HTTP 浏览时直接读取 GLB。双击打开时按需加载同目录 `model.js` 中的同一份 GLB 数据，这样无需额外服务器或网络访问。[Three.js](https://github.com/mrdoob/three.js/tree/r180) r180 和所用组件的 MIT 许可保留在 [浏览器脚本](vendor/three-viewer.js) 头部。外部链接仅用于主动查阅馆藏来源。
 
+离线文件缺失时会提示重新解压，避免误选同名模型。在提供 Web Crypto 的浏览器环境中，预览还会核对模型数据与图录内记录的 SHA-256 摘要。
+
 维护者可在仓库根运行 `python3 -B -m unittest -v gallery.test_assets`，验证下载文件、贴图、离线副本和报告的对应关系。此项检查用到命令行 `zstd` 解压检查 Blender 文件。全套测试用 `python3 -B -m unittest discover -v`，还需 Blender、NumPy 和 Pillow。单独浏览图录无需这些依赖。

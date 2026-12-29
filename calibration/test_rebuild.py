@@ -23,6 +23,14 @@ def create(name, dest):
     return run_blender("--python-exit-code", 1, "-P", HERE / "finish.py", "--", name, dest, 160, 2)
 
 
+def tiny_image():
+    import zlib
+    from calibration.test_png import chunk, SIGNATURE
+
+    ihdr = chunk(b"IHDR", struct.pack(">IIBBBBB", 1, 1, 8, 2, 0, 0, 0))
+    return SIGNATURE + ihdr + chunk(b"IDAT", zlib.compress(bytes(4))) + chunk(b"IEND", b"")
+
+
 class Rebuild(unittest.TestCase):
     def test_closed_solid_and_portable_dimensions(self):
         for kind, d, h, foot, count in (
@@ -113,6 +121,26 @@ print('CLEAR_PANELS', all(r<22.8 for a,r in ring if abs(math.cos(a*2))<.2))
             self.assertEqual(measured.returncode, 0, measured.stdout[-670:])
             self.assertIn("FLANGES 4", measured.stdout)
             self.assertIn("CLEAR_PANELS True", measured.stdout)
+
+    def test_corrupt_or_wrong_size_render_cannot_get_a_report(self):
+        with tempfile.TemporaryDirectory() as td:
+            dest = Path(td) / "renders"
+            result = create("bowl", dest)
+            self.assertEqual(result.returncode, 0, result.stdout[-640:])
+            for name, data in (("detail.png", b"not a PNG"), ("hero.png", tiny_image())):
+                with self.subTest(name=name):
+                    path = dest / name
+                    old = path.read_bytes()
+                    path.write_bytes(data)
+                    result = run_blender(
+                        dest / "model.blend", "--python-exit-code", 1, "-P", HERE / "check.py"
+                    )
+                    try:
+                        self.assertNotEqual(result.returncode, 0)
+                        self.assertFalse((dest / "report.json").exists())
+                    finally:
+                        path.write_bytes(old)
+                        (dest / "report.json").unlink(missing_ok=True)
 
     def test_preserve_previous_work(self):
         with tempfile.TemporaryDirectory() as td:

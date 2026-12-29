@@ -81,6 +81,14 @@ class Gallery(unittest.TestCase):
                 self.assertIsNone(private.search(raw), item["blend"])
                 self.assertIsNone(private.search((ROOT / item["glb"]).read_bytes()), item["glb"])
 
+    def test_released_model_identities(self):
+        for item in read_records():
+            for key in ("glb", "blend"):
+                with self.subTest(study=item["id"], kind=key):
+                    source = ROOT / item[key]
+                    digest = hashlib.sha256(source.read_bytes()).hexdigest()
+                    self.assertEqual(item.get("sha256", {}).get(key), digest)
+
     def test_reports_match_released_artifacts(self):
         for item in read_records():
             with self.subTest(study=item["id"]):

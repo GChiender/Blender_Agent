@@ -1,3 +1,10 @@
 # Keep generated offline payloads and the original third-party bundle byte-exact.
 gallery/assets/*/model.js -diff -text linguist-generated
 gallery/vendor/three-viewer.js -diff -text linguist-vendored
+# Keep the same bytes on Windows as those recorded by the gallery checks.
+gallery/assets/*/section.json text eol=lf
+gallery/assets/*/*.blend -text
+gallery/assets/*/*.glb -text
+gallery/assets/*/*.png -text
+gallery/assets/*/*.jpg -text
+photo_examples/rebuild.sh text eol=lf

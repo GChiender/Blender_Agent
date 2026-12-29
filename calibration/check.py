@@ -1,7 +1,11 @@
 """Measure the reopened native objects and reimport their glTF counterparts."""
 
-import bpy, bmesh, json, hashlib
+import bpy, bmesh, json, hashlib, sys
+import numpy as np
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from png_clean import clean_bytes
 
 assert bpy.app.background
 d = Path(bpy.data.filepath).parent
@@ -56,6 +60,30 @@ def measure():
     )
 
 
+def check_renders():
+    settings = bpy.context.scene.render
+    size = [
+        v * settings.resolution_percentage // 100 for v in (settings.resolution_x, settings.resolution_y)
+    ]
+    for name in ("hero.png", "detail.png"):
+        path = d / name
+        clean_bytes(path.read_bytes(), keep_profile=True)
+        image = bpy.data.images.load(str(path), check_existing=False)
+        try:
+            if list(image.size) != size:
+                raise ValueError(f"{name} should match the scene resolution {size}")
+            pixels = np.empty(len(image.pixels), dtype=np.float32)
+            image.pixels.foreach_get(pixels)
+            if (
+                not np.isfinite(pixels).all()
+                or np.ptp(pixels.reshape(-1, 4)[:, :3], axis=0).max() <= 0.01
+            ):
+                raise ValueError(f"Empty or invalid render: {name}")
+        finally:
+            bpy.data.images.remove(image)
+
+
+check_renders()
 native = measure()
 assert not bpy.utils.blend_paths(absolute=True, packed=False), bpy.utils.blend_paths(
     absolute=True, packed=False

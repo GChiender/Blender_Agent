@@ -160,13 +160,14 @@
   const embedded = new Map()
   window.GALLERY_GLB = (id,data) => embedded.get(id)?.(data)
 
+  class ModelFileError extends Error {}
+
   async function bytes(item,signal) {
+    let buffer
     if (location.protocol !== "file:") {
       const response = await fetch(item.glb,{signal})
-      if (!response.ok) throw new Error("GLB 文件未载入")
-      return response.arrayBuffer()
-    }
-    if (item.embed) {
+      if (response.ok) buffer = await response.arrayBuffer()
+    } else if (item.embed) {
       let encoded
       const accept = data => { encoded = data }
       embedded.set(item.id,accept)
@@ -176,7 +177,7 @@
           const raw = atob(encoded)
           const result = new Uint8Array(raw.length)
           for (let i=0;i<raw.length;i++) result[i] = raw.charCodeAt(i)
-          return result.buffer
+          buffer = result.buffer
         }
       } catch (e) {
         console.warn(e.message)
@@ -185,25 +186,16 @@
       }
     }
     if (signal.aborted) return
-    return new Promise((resolve,reject) => {
-      const name = item.glb.split("/").pop()
-      const field = make("label", "当前为离线浏览，请选择本地模型 " + name, "empty")
-      const picker = make("input")
-      picker.type = "file"
-      picker.accept = ".glb"
-      picker.onchange = () => {
-        const file = picker.files[0]
-        if (!file) return
-        if (file.name !== name) {
-          field.firstChild.textContent = "文件名不符，请选择 " + name
-          return
-        }
-        resolve(file.arrayBuffer())
+    if (!buffer) throw new ModelFileError("缺少三维文件。请完整解压图录，或切换至渲染图。")
+    // Filenames repeat across exhibits. Never substitute a file by name alone.
+    if (item.sha256?.glb && globalThis.crypto?.subtle) {
+      const digest = await crypto.subtle.digest("SHA-256",buffer)
+      const hex = Array.from(new Uint8Array(digest),b => b.toString(16).padStart(2,"0")).join("")
+      if (hex !== item.sha256.glb) {
+        throw new ModelFileError("三维文件与当前展品不符。请重新解压图录，或切换至渲染图。")
       }
-      signal.addEventListener("abort", () => reject(signal.reason),{once:true})
-      field.append(picker)
-      stage.replaceChildren(field)
-    })
+    }
+    return buffer
   }
 
   function releaseMeshes(root) {
@@ -353,7 +345,9 @@
     } catch (e) {
       dispose()
       if (signal.aborted) return
-      stage.replaceChildren(make("p","三维视图未能打开。请切换至渲染图，或下载模型在 Blender 中查看。","empty"))
+      const message = e instanceof ModelFileError ? e.message :
+        "三维视图未能打开。请切换至渲染图，或下载模型在 Blender 中查看。"
+      stage.replaceChildren(make("p",message,"empty"))
       console.warn(e.message)
     }
   }
