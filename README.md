@@ -50,6 +50,10 @@ P30W 展厅用 Blender Cycles 渲染了 768 × 576 的测试帧。ComfyUI 依次
 
 **P30W 示例用于验证图片往返和交付。** 测试帧使用 8 个采样，有可见颗粒。这个示例无需模型权重，未执行生成式修复、图片转三维或材质烘焙。预览文件里只有图片，原始机器人网格和源场景未随示例发布。
 
+## 雨后菊花一元
+
+[建模与复核脚本](studies/coin-rain/)使用已有的菊花一元场景创建静帧副本，保留币体网格，为浮雕贴合水珠、调整分区微凹凸与边铭反射，新增两个微距视图。原始工程与渲染图留在本机。
+
 ## 铜章腐蚀与三维力学仿真
 
 [查看图表与复算说明](studies/copper-medallion/) · [力学云图](studies/copper-medallion/mechanics/力学云图.png) · [Blender 结果工程](studies/copper-medallion/力学结果.blend)
