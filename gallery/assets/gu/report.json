@@ -1,0 +1,48 @@
+{
+  "id": "gu",
+  "blender": "4.5.18 LTS",
+  "object": {
+    "met_id": "42173",
+    "title": "Western Zhou bronze ritual wine beaker (gu)",
+    "images": [
+      "DP-16137-001.jpg",
+      "DP-16137-002.jpg"
+    ],
+    "height_mm": 210.0,
+    "diameter_mm": 127.0,
+    "foot_mm": 71.0,
+    "url": "https://www.metmuseum.org/art/collection/search/42173"
+  },
+  "measured_scene_bounds_mm": {
+    "size_mm": [
+      127.00000762939453,
+      127.00000762939453,
+      210.0
+    ],
+    "foot_mm": 71.00000385667227,
+    "mesh_count": 1,
+    "body_volume_mm3": 113251.39710803296,
+    "body_open_or_inconsistent_edges": 0,
+    "packed_base_colour": true
+  },
+  "glb": {
+    "size_mm": [
+      127.00000762939453,
+      127.00000762939453,
+      210.0
+    ],
+    "foot_mm": 71.00000385667227,
+    "mesh_count": 1,
+    "body_volume_mm3": 113251.39710802876,
+    "body_open_or_inconsistent_edges": 0,
+    "packed_base_colour": true
+  },
+  "estimate": "Manual profiles from Met photographs. Inner volume, patina, glaze and ornament relief interpreted.",
+  "files": {
+    "model.glb": "6f66a99704f29dfc19d37e7a64d0491704b2306f730a3b12bc7dbcdd46d9f553",
+    "model.blend": "5fb49dcb3158a1021348eb7177dbb63e82d9b332aa22591a3dafeaf97c7ffad1",
+    "hero.png": "c2b886fd7123afb68df6150d35df16c546aeb540b703ae3a37fde221d9f85c08",
+    "detail.png": "ee52651353d843ced5cd6b99d4b27009d83c949bd9616ed916501ea6ee31f508",
+    "section.json": "c931acea75fd37193f6c64a91bc5acaccc7aa28bbbf18cf27ae1b31c801ca8ad"
+  }
+}

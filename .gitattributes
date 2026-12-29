@@ -1,0 +1,3 @@
+# Keep generated offline payloads and the original third-party bundle byte-exact.
+gallery/assets/*/model.js -diff -text linguist-generated
+gallery/vendor/three-viewer.js -diff -text linguist-vendored

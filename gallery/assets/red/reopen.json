@@ -1,0 +1,39 @@
+{
+  "blender": "4.5.18 LTS",
+  "active_screw": true,
+  "editable": {
+    "faces": 62208,
+    "vertices": 62018,
+    "watertight": true,
+    "components": 1,
+    "genus": 0,
+    "volume_mm3": 336520.9262359819,
+    "size_mm": [
+      165.0,
+      165.0,
+      235.00001525878906
+    ],
+    "meridians_checked": 4,
+    "max_section_error_mm": 2.148069958771316e-05
+  },
+  "glb": {
+    "faces": 124032,
+    "vertices": 62018,
+    "watertight": true,
+    "components": 1,
+    "genus": 0,
+    "volume_mm3": 336520.92623630963,
+    "size_mm": [
+      165.0,
+      165.0,
+      235.00001525878906
+    ],
+    "meridians_checked": 4,
+    "max_section_error_mm": 2.148069958771316e-05
+  },
+  "edit_delta_mm": 1.6499972343444824,
+  "resolution": [
+    1440,
+    1440
+  ]
+}

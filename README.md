@@ -1,16 +1,54 @@
 # Blender Agent
 
+## 馆藏器物图录
+
+从馆藏照片和毫米尺寸重建五件器物，另附一件原创青釉瓶。每件都有可编辑的 Blender 场景、独立 GLB 模型和渲染图。图录把照片能支持的细节与建模时的推定分开列出。
+
+**[下载完整项目 ZIP](https://github.com/GChiender/Blender_Agent/archive/refs/heads/main.zip)**　解压后双击 [gallery/index.html](gallery/index.html)。保留整个 `gallery` 目录即可离线浏览，无需安装 Blender。GitHub 文件页显示 HTML 源码，交互功能在本地浏览器运行。
+
+[![器物图录的桌面界面，展示铜红釉瓶、实物依据、建模方法和六件展品的切换入口](gallery/preview.png)](gallery/README.md)
+
+在「原图对照」里可放大馆方照片和渲染图。在「三维模型」里拖动旋转、滚轮缩放，或切换线框看器形。网页光照独立于 Blender，细部反射与表面凹凸以渲染图为准。
+
+| 器物 | 复建代号 | 观察重点 | 文件 |
+| --- | --- | --- | --- |
+| [铜红釉瓶](gallery/assets/red/profile.png) | `red` | 口沿渐白、瓶颈与肩腹交界 | [工程](gallery/assets/red/profile.blend) · [模型](gallery/assets/red/profile.glb) |
+| [黑釉高足杯](gallery/assets/cup/profile.png) | `cup` | 微撇口、内外釉色、高足 | [工程](gallery/assets/cup/profile.blend) · [模型](gallery/assets/cup/profile.glb) |
+| [青釉双弦纹瓶](gallery/assets/celadon/profile.png) | `celadon` | 可编辑的双弦纹、开片和露胎 | [工程](gallery/assets/celadon/profile.blend) · [模型](gallery/assets/celadon/profile.glb) |
+| [天蓝釉小梅瓶](gallery/assets/vase/hero.png) | `vase` | 小口、肩腹转折与双面卷纹 | [工程](gallery/assets/vase/model.blend) · [模型](gallery/assets/vase/model.glb) |
+| [建窑兔毫盏](gallery/assets/bowl/hero.png) | `bowl` | 口沿、放射状釉纹和圈足 | [工程](gallery/assets/bowl/model.blend) · [模型](gallery/assets/bowl/model.glb) |
+| [青铜觚](gallery/assets/gu/hero.png) | `gu` | 喇叭口、扉棱、浅浮雕与铜绿 | [工程](gallery/assets/gu/model.blend) · [模型](gallery/assets/gu/model.glb) |
+
+### 一条命令复建
+
+需要 Python 3.10 或更高版本，以及能在命令行调用的 Blender。已在 Blender 4.5.18 LTS 测试。照片拟合的 `red` 和 `cup` 另需在运行命令的 Python 中安装 NumPy 和 Pillow。其余四件使用 Blender 自带的 NumPy。以下命令从仓库根目录运行。
+
+```bash
+python3 -B rebuild_study.py gu work/bronze
+```
+
+将 `gu` 换成表中任一代号，每次指定新目录。快速试跑可追加 `--resolution 256 --samples 2`。完整结果位于 `work/bronze/finished/`。程序会在新进程重开工程，再导入 GLB 核对尺寸。报告为 `report.json` 或 `reopen.json`。
+
+- [换一张照片](photo_examples/README.md)需要标出参考行和近似半径，用已知尺寸标定轮廓。
+- [输入毫米截面](modeling/README.md)可修改器壁厚度、足和口沿，再用回转修改器生成器身。
+- [校正器形和装饰](calibration/README.md)从空场景建立器身、贴饰或浮雕，生成独立场景和近景。
+- [图录说明与馆藏来源](gallery/README.md)包含五张公有领域照片的出处和本地验证命令。
+
+模型供外观研究和讲解使用。尺寸检查比较建模输入和输出网格。单张照片无法确定内腔、背面和真实材料成分，程序釉面与锈层也不代表对原器的材料检测。
+
+## Blender 与 ComfyUI 图片往返
+
 把 Blender 的相机画面交给本机 ComfyUI 处理，再将返回的 PNG 打包进可以独立打开的 Blender 预览工程。也可以直接从一张 PNG 开始。默认在 CPU 上离线运行。
 
 [查看原始渲染](examples/p30w/source.png) · [回传图](examples/p30w/returned.png) · [下载独立预览工程](examples/p30w/preview.blend) · [API 工作流](examples/p30w/workflow.json) · [验收记录](examples/p30w/result.json)
 
 ![P30W 展厅的 Blender 渲染图](examples/p30w/source.png)
 
-## 这个示例做了什么
+### 这个示例做了什么
 
 P30W 展厅用 Blender Cycles 渲染了 768 × 576 的测试帧。ComfyUI 依次执行 `LoadImage → ImageScale → SaveImage`，面积缩放后得到 384 × 288 的回传图。脚本检查所有像素，RGB 各通道与 2 × 2 像素均值的偏差最多为 1 个色阶，再移走外部 PNG，启动另一个 Blender 进程回读内嵌图片。
 
-**当前版本用于验证图片往返和交付。** 测试帧使用 8 个采样，有可见颗粒。整个流程无需模型权重，未执行生成式修复、图片转三维或材质烘焙。预览文件里只有图片，原始机器人网格和源场景未随示例发布。
+**P30W 示例用于验证图片往返和交付。** 测试帧使用 8 个采样，有可见颗粒。这个示例无需模型权重，未执行生成式修复、图片转三维或材质烘焙。预览文件里只有图片，原始机器人网格和源场景未随示例发布。
 
 ## 铜章腐蚀与三维力学仿真
 
@@ -18,7 +56,7 @@ P30W 展厅用 Blender Cycles 渲染了 768 × 576 的测试帧。ComfyUI 依次
 
 独立算例包含 24 组 PHREEQC 化学平衡计算、铜损失换算和三维有限元受压分析。克隆后可直接用浏览器打开 `studies/copper-medallion/仿真结果.html`，无需启动 ComfyUI。材料、载荷和腐蚀电流为假设工况。
 
-## 快速开始
+## 运行 ComfyUI 示例
 
 只检查仓库里的示例时，使用 Python 3.11 即可。
 
@@ -46,7 +84,7 @@ python3 -B verify.py
 
 脚本使用独立临时目录，只监听本机回环的动态端口，关闭第三方节点、付费节点和自动启动浏览器。通过[本机 API](https://docs.comfy.org/development/comfyui-server/comms_routes)传图、排队、查任务并回收图片。执行结束会停止临时服务。每次成功运行刷新 `checks/`，失败时请先查看退出状态，防止取到上一次的结果。
 
-## 交给 Agent 发布
+## 导出与发布 ComfyUI 示例
 
 `./run.sh` 只在本地运行。发布前先检查 `checks/source.png` 与 `checks/returned.png` 的画面，确认两张图片都允许公开。PNG 文本清理不会遮挡画面中的文字或标识。
 

@@ -602,10 +602,23 @@ for ob in works[1:]:
         face.use_smooth = True
 for ob in scene.objects:
     ob.select_set(ob.type == "MESH" and ob != floor)
-if bpy.ops.export_scene.gltf(
-    filepath=str(out / "model.glb"), export_format="GLB", use_selection=True, export_apply=True
-) != {"FINISHED"}:
-    raise RuntimeError("glTF export did not finish")
+# A Blender height field is not a tangent-space normal map. Export only the
+# patina colour and real relief, then restore the native micro-bump for Cycles.
+if gu:
+    tree = clay.node_tree
+    shader = next(n for n in tree.nodes if n.type == "BSDF_PRINCIPLED")
+    normal = shader.inputs["Normal"]
+    height_source = normal.links[0].from_socket
+    tree.links.remove(normal.links[0])
+try:
+    status = bpy.ops.export_scene.gltf(
+        filepath=str(out / "model.glb"), export_format="GLB", use_selection=True, export_apply=True
+    )
+    if status != {"FINISHED"}:
+        raise RuntimeError("glTF export did not finish")
+finally:
+    if gu:
+        tree.links.new(height_source, normal)
 bpy.context.view_layer.objects.active = main
 main.select_set(True)
 prepare_workspace(scene, Vector((0, 0, height * 0.0005)), scale)

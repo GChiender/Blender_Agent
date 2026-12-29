@@ -76,6 +76,21 @@ print('VESSEL_FRAMED', any(.21 < v.view_distance < .6 and
             self.assertIn("BROWSER_SAFE True", result.stdout)
             self.assertIn("VESSEL_FRAMED True", result.stdout)
 
+    def test_bronze_color_is_not_interpreted_as_a_tangent_normal(self):
+        with tempfile.TemporaryDirectory() as td:
+            dest = Path(td) / "patina"
+            proc = create("gu", dest)
+            self.assertEqual(proc.returncode, 0, proc.stdout[-670:])
+            raw = (dest / "model.glb").read_bytes()
+            (count,) = struct.unpack_from("<I", raw, 12)
+            glb = json.loads(raw[20 : 20 + count])
+            mat = glb["materials"][0]
+            color = mat["pbrMetallicRoughness"]["baseColorTexture"]["index"]
+            self.assertTrue(glb["images"])
+            if "normalTexture" in mat:
+                normal = mat["normalTexture"]["index"]
+                self.assertNotEqual(glb["textures"][color]["source"], glb["textures"][normal]["source"])
+
     def test_bronze_has_four_distinct_narrow_flange_runs(self):
         # The two opposite views show one front flange and the two side edges.
         # A 45-degree repeat adds prominent fins across both visible panels.

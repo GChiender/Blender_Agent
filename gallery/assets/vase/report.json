@@ -1,0 +1,49 @@
+{
+  "id": "vase",
+  "blender": "4.5.18 LTS",
+  "object": {
+    "met_id": "52916",
+    "title": "Kangxi light-blue-glazed meiping vase",
+    "images": [
+      "DP-46472-001.jpg",
+      "DP-46472-002.jpg",
+      "DP-46472-003.jpg"
+    ],
+    "height_mm": 211.0,
+    "diameter_mm": 106.0,
+    "foot_mm": null,
+    "url": "https://www.metmuseum.org/art/collection/search/52916"
+  },
+  "measured_scene_bounds_mm": {
+    "size_mm": [
+      106.0,
+      106.0,
+      211.0
+    ],
+    "foot_mm": 58.00000420932097,
+    "mesh_count": 3,
+    "body_volume_mm3": 197045.17632418056,
+    "body_open_or_inconsistent_edges": 0,
+    "packed_base_colour": true
+  },
+  "glb": {
+    "size_mm": [
+      106.0,
+      106.0,
+      211.0
+    ],
+    "foot_mm": 58.00000420932097,
+    "mesh_count": 3,
+    "body_volume_mm3": 197045.17632419572,
+    "body_open_or_inconsistent_edges": 0,
+    "packed_base_colour": true
+  },
+  "estimate": "Manual profiles from Met photographs. Inner volume, patina, glaze and ornament relief interpreted.",
+  "files": {
+    "model.glb": "c0004b75fa5a4c91a6c5356e1ee56fd955adf9d6f302c49dcb68e320473a1f2b",
+    "model.blend": "bc56495df9f4d332898e7c07596ecf674f571a91a766a06b4db3db94c0348aaa",
+    "hero.png": "e48268f5c84bb2046a04b65b4bf21eaeeae8ec96548c80dda4c550bec895264b",
+    "detail.png": "4df70c5d197c944ec0771f970a588b6cc232809daf91aaf0bb8f5c7ab5ba910a",
+    "section.json": "03c2fa5464d7b7bbf56fac5a2141be5ce86d7b60853c88b82f8d20cc8ea3dfaa"
+  }
+}

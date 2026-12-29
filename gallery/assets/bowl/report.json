@@ -1,0 +1,47 @@
+{
+  "id": "bowl",
+  "blender": "4.5.18 LTS",
+  "object": {
+    "met_id": "48112",
+    "title": "Song Jian ware hare-fur teabowl",
+    "images": [
+      "DP-15452-025.jpg"
+    ],
+    "height_mm": 75.0,
+    "diameter_mm": 124.0,
+    "foot_mm": 41.0,
+    "url": "https://www.metmuseum.org/art/collection/search/48112"
+  },
+  "measured_scene_bounds_mm": {
+    "size_mm": [
+      124.0,
+      124.0,
+      75.0
+    ],
+    "foot_mm": 41.00000186082789,
+    "mesh_count": 1,
+    "body_volume_mm3": 117140.27953540241,
+    "body_open_or_inconsistent_edges": 0,
+    "packed_base_colour": true
+  },
+  "glb": {
+    "size_mm": [
+      124.0,
+      124.0,
+      75.0
+    ],
+    "foot_mm": 41.00000186082789,
+    "mesh_count": 1,
+    "body_volume_mm3": 117140.27953540732,
+    "body_open_or_inconsistent_edges": 0,
+    "packed_base_colour": true
+  },
+  "estimate": "Manual profiles from Met photographs. Inner volume, patina, glaze and ornament relief interpreted.",
+  "files": {
+    "model.glb": "e8d7f1cd9be230c599916501d93b9050c1da41698335d76aac6a42151158435f",
+    "model.blend": "c02d81ab45171e0dc649a8e63b2ebab9033c008130d8323bafd74d63b7fd8f77",
+    "hero.png": "62b3a71280ed705192b32041bbd6bda8ceaa35fef5ce2fe10aeafbc793097bb5",
+    "detail.png": "038a881d1d5b7a8027c1206c239065de9a52a04b2f1e9d08af22ac6ec9392d0c",
+    "section.json": "cd70e388d46c1a78848a2dc25245cc98d5b7fd9568a012e9bccd1fb92e0059ab"
+  }
+}

@@ -1,0 +1,28 @@
+# 离线器物图录
+
+完整下载并解压，再用浏览器打开 [index.html](index.html)。单击底部缩略图或右上角箭头换展品。对照图可以同时放大原图和渲染。三维模式需要 WebGL 2，可用鼠标、触屏或方向键转动，按 Home 复位。无法运行 WebGL 时仍可看图片和下载文件。
+
+也可从仓库根目录运行以下命令，再访问 [本机图录](http://127.0.0.1:8000/gallery/)。用 Ctrl+C 结束服务。
+
+```bash
+python3 -m http.server --bind 127.0.0.1 8000
+```
+
+## 作品和依据
+
+馆藏图像来自纽约大都会艺术博物馆（The Metropolitan Museum of Art），各件页面标注 Public Domain。图像与馆方记录通过以下链接对应。数字模型和渲染为独立习作。原创青釉双弦纹瓶没有馆藏原型。公开展示副本从生成脚本重建，未附工作原稿。
+
+| 原图 | 大都会艺术博物馆藏品页 | 复核记录 |
+| --- | --- | --- |
+| [铜红釉瓶](assets/red/reference.jpg) | [51003](https://www.metmuseum.org/art/collection/search/51003) | [截面](assets/red/section.json) · [重开](assets/red/reopen.json) |
+| [黑釉高足杯](assets/cup/reference.jpg) | [52940](https://www.metmuseum.org/art/collection/search/52940) | [截面](assets/cup/section.json) · [重开](assets/cup/reopen.json) |
+| [天蓝釉小梅瓶](assets/vase/reference.jpg) | [52916](https://www.metmuseum.org/art/collection/search/52916) | [重开](assets/vase/report.json) |
+| [建窑兔毫盏](assets/bowl/reference.jpg) | [48112](https://www.metmuseum.org/art/collection/search/48112) | [重开](assets/bowl/report.json) |
+| [青铜觚](assets/gu/reference.jpg) | [42173](https://www.metmuseum.org/art/collection/search/42173) | [重开](assets/gu/report.json) |
+| [青釉双弦纹瓶](assets/celadon/profile.png) | 原创设计 | [截面](assets/celadon/design.json) · [重开](assets/celadon/reopen.json) |
+
+## 文件结构与验证
+
+[collection.js](collection.js) 列出展品与文件路径。通过 HTTP 浏览时直接读取 GLB。双击打开时按需加载同目录 `model.js` 中的同一份 GLB 数据，这样无需额外服务器或网络访问。[Three.js](https://github.com/mrdoob/three.js/tree/r180) r180 和所用组件的 MIT 许可保留在 [浏览器脚本](vendor/three-viewer.js) 头部。外部链接仅用于主动查阅馆藏来源。
+
+维护者可在仓库根运行 `python3 -B -m unittest -v gallery.test_assets`，验证下载文件、贴图、离线副本和报告的对应关系。此项检查用到命令行 `zstd` 解压检查 Blender 文件。全套测试用 `python3 -B -m unittest discover -v`，还需 Blender、NumPy 和 Pillow。单独浏览图录无需这些依赖。
