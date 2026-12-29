@@ -1,0 +1,38 @@
+{
+  "vase": {
+    "met_id": "52916",
+    "title": "Kangxi light-blue-glazed meiping vase",
+    "images": [
+      "DP-46472-001.jpg",
+      "DP-46472-002.jpg",
+      "DP-46472-003.jpg"
+    ],
+    "height_mm": 211.0,
+    "diameter_mm": 106.0,
+    "foot_mm": null,
+    "url": "https://www.metmuseum.org/art/collection/search/52916"
+  },
+  "bowl": {
+    "met_id": "48112",
+    "title": "Song Jian ware hare-fur teabowl",
+    "images": [
+      "DP-15452-025.jpg"
+    ],
+    "height_mm": 75.0,
+    "diameter_mm": 124.0,
+    "foot_mm": 41.0,
+    "url": "https://www.metmuseum.org/art/collection/search/48112"
+  },
+  "gu": {
+    "met_id": "42173",
+    "title": "Western Zhou bronze ritual wine beaker (gu)",
+    "images": [
+      "DP-16137-001.jpg",
+      "DP-16137-002.jpg"
+    ],
+    "height_mm": 210.0,
+    "diameter_mm": 127.0,
+    "foot_mm": 71.0,
+    "url": "https://www.metmuseum.org/art/collection/search/42173"
+  }
+}
