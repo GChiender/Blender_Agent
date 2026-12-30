@@ -1,4 +1,75 @@
-# 截面回转建模
+# Blender 建模检查与截面回转建模
+
+## 先确定检查范围
+
+从仓库根运行。Python 3.10 及以上的标准库可以生成计划、核对不含媒体的记录，并运行合成测试。安装 LangGraph 和 typing_extensions 后，入口使用同一套规则构建可接入工作流的图。直接调用 `graph.invoke(request)` 时只处理传入的观测，文件绑定和媒体解码需要走 `load_case` 或命令行。
+
+```bash
+python3 -IB modeling/quality_graph.py --asset vessel --json
+python3 -IB modeling/quality_graph.py --asset car --motion
+python3 -B -m unittest -v modeling.test_quality modeling.test_touring
+```
+
+[检查规则](lessons.json)覆盖车辆、器物、硬币、机器人、人物、普通物件和动物。`--motion` 加入运动检查。`--focus wear chemistry mechanics effects` 选择专项提醒。每条规则列出要观察的现象和返工办法。只给资产类别时不会读取场景或图片。
+
+[决策脚本](quality_graph.py)按参照、几何、装配、材质、光照、运动和出图的顺序处理适用工序。
+
+| 返回值 | 下一步 |
+| --- | --- |
+| `plan` | 按清单确定对象、机位、测站和对照基准。 |
+| `repair` | 从首个有缺陷的工序开始返工。`failed` 保留后续问题，`actions` 分开列出缺陷和漏测对象。 |
+| `collect` | 按 `missing` 补测。未找到对象、计数为零或未覆盖的局部都需要补证。 |
+| `review` | 已交记录未显示缺陷，仍需对照参考图和原尺寸局部作目视复核。 |
+
+使用 `--check` 时，待目视复核返回 0，计划、缺证或返工返回 1，参数错误、文件缺失或记录冲突返回 2。检查结果仅适用于指定的数字模型、机位和样本，不能据此推断加工公差、真实材料性能、承载能力或运动安全。
+
+## 从现有场景复核
+
+[场景读取器](inspect_blend.py)和[媒体读取器](media_probe.py)需要命令行可找到 Blender 及其随附的 NumPy。仅使用自己信任且有权读取的本地输入。场景检查在后台禁用自动脚本，不另存模型。检查输出目录必须是新目录。
+
+可以用下文回转示例已经生成的 `profile.blend`。其中 `Profile` 是可编辑截面，控制网格没有四边面时会检查修改器生成的表面。
+
+```bash
+work="$(mktemp -d)"
+printf '%s\n' '{"asset":"vessel","motion":false,"surfaces":["Profile"]}' > "$work/profile.json"
+python3 -IB modeling/quality_graph.py --inspect ../celadon-study/profile.blend \
+  --profile "$work/profile.json" --out "$work/scan" --json
+python3 -IB modeling/quality_graph.py --case "$work/scan/case.json" --check
+```
+
+先看 `inspection.json` 中的测量明细。以上配置只查表面和离线重开条件，仍缺轮廓、材质、机位等记录，复核会返回非零。若已有缺陷，先修缺陷，再补测。
+
+- `case.json` 的 `files` 按角色登记文件，每项含相对案例目录的 `path` 与 `sha256`。`reports` 列出同格式的报告条目。更换模型、检查配置或图像后须重新核对摘要。
+- 每份报告的 `inputs` 绑定模型及用到的原件。`checks` 按规则记录实际检查数 `tested`、缺陷数 `bad` 和说明 `note`。提供 `objects` 时，分件计数必须与汇总相符。指定 `details` 的局部检查还要提交对应的分件与机位。
+- 可用 `--rag` 显式指定只读 SQLite 文件。表 `cards(id, record)` 的 `record` 为含 `title` 和 `method` 的 JSON 字符串，键可用规则名、`规则名.资产名` 或 `detail.近景名`。例如 `surface.car` 在车辆检查中提供提示，在其他资产中只作背景。知识卡不参与计数。
+
+## 如何判断需要返工
+
+**曲面与反射**　四边面检查两种对角线剖分，分别报告法线翻折和塌缩短边。车辆的 `specular_patches` 可按固定相机和命中掩码对照反射向量，也可沿规则控制网格比较坡角回摆。首次省略 `prior` 可取测量值，只有已确认的缺陷样件才适合作为返工对照。机位、测站或命中范围变更时重新采集基准。
+
+**脊线**　仅在设计明确要求单调的区段检查。对 `ridge` 指定行列数、左闭右开的行列范围、前进方向和高度轴。逐根累加相邻高度的正向回落量。缺面、零面积或测站顺序错误时保留待查。不要跨设计折线套用这一判断。
+
+**装配与通孔**　用求值后的三角面核对指定零件对。网格孔数正确也可能堵塞，射线没有命中也可能从外侧绕过。下面是一个合成方孔示例，沿 X 轴检查，坐标对依次为世界 Y、Z 毫米值。
+
+```json
+{
+  "asset": "car", "motion": false,
+  "perforated_inserts": {"web": []},
+  "bore_probes": {
+    "web": {"axis": "X", "rays_mm": [[0,0, 0,1, 0,-1, 1,0, -1,0, 6,0]]}
+  }
+}
+```
+
+在 `checks.vent_fit.objects` 中，每孔前五条射线应当穿过同一个有边环包围的孔，最后一条应当击中肋条，对应 `bore_hits` 为 `000001`。还要核对 `bore_groups`，不同孔不能共用通道。这里只检查声明的格网与离散测点，不推断后方净空或流量。
+
+**材质与光照**　从实际赋给面的材质槽追到活动输出，分开核对底漆与清漆的法线，复杂混合需另查。固定曝光后逐项改变光源与曲面。在同一局部窗口分别比较亮度中位数和高百分位，防止暗部改善掩盖亮边丢失。RGB 中位数、亮度百分位和高亮面积占比按各自单位比较。
+
+**多机位复核**　`reference` 可用 PNG 或 JPEG。实渲 `main`、`alternate` 用 PNG，并各附 `_job` 记录。媒体检查核对来源摘要、画幅和不同机位，拒绝重复像素。配置 `prior_model`、`prior`、`prior_job` 和 `swatches` 可查看 `comparison.attention`。开启 `track_regressions` 时再绑定上版模型、画面、作业和案例，沿用原窗口，分别列出尚未恢复和新增的退步。合成案例见 [test_touring.py](test_touring.py)。
+
+[机位辅助函数](touring/cameras.py)在 Blender 中按调用方提供的 `views` 添加相机，不保存文件。每个机位需给出 `name`、`position`、`aim`、`sensor_mm`、`lens_mm`、`near_m`、`far_m`、`focus_m` 与 `f_stop`，场景单位为米。用 [optics](touring/measure.py) 回读投影、变换及手动焦点，避免相机改位后沿用旧记录。可选的 Blender 解码测试需显式设置 `BLENDER_MEDIA_TESTS=1`，使用合成图样。LangGraph 检查点与双入口对照测试只在安装相应依赖时运行。
+
+## 截面回转建模
 
 从一条毫米截面生成可编辑的 Blender 器物、网页三维模型和渲染图。示例 [青瓷双弦纹小瓶](celadon.json) 是原创练习，设计高度 164 mm，最大直径 116 mm。器身、足、内腔、颈部两道弦纹和口沿都来自截面，釉面开片、色差和露胎位置为程序化外观。
 

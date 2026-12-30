@@ -1,0 +1,81 @@
+"""Read pixels from explicit local images in a factory Blender background process."""
+import hashlib
+import json
+from pathlib import Path
+import sys
+import bpy
+import numpy as np
+
+
+def picture(path, *, reference=False, swatches=None):
+    with path.open("rb") as f:
+        sig = f.read(8)
+    if not (sig == b"\x89PNG\r\n\x1a\n" or reference and sig.startswith(b"\xff\xd8\xff")):
+        raise ValueError("Unexpected picture format for this role: " + path.name)
+    image = bpy.data.images.load(str(path), check_existing=False)
+    try:
+        # One convention for *all* roles, including alternate shots without swatches.
+        # Hashing a mixture of decoded linear and display-code pixels would hide duplicates.
+        image.colorspace_settings.name = "Non-Color"
+        w, h = image.size
+        if image.source != "FILE" or min(w, h) <= 0:
+            raise ValueError(path.name)
+        pixels = np.empty(len(image.pixels), dtype=np.float32)
+        image.pixels.foreach_get(pixels)
+        rgb = pixels.reshape(h, w, -1)[:, :, :3]
+        if not np.isfinite(rgb).all() or not (rgb != rgb[0, 0]).any():
+            raise ValueError("Blank frame " + path.name)
+        # Ignore PNG compression and metadata. Keep RGB at 16-bit precision.
+        code = hashlib.sha256()
+        for lo in range(0, h, 128):
+            code.update(np.rint(rgb[lo:lo+128].clip(0., 1.)*65535).astype("<u2").tobytes())
+        meta = dict(pixels=[w, h], rgb=code.hexdigest())
+        if swatches:
+            if swatches["pixels"] != [w, h]:
+                raise ValueError("Unregistered image dimensions.")
+            stats = {}
+            for label, row in swatches["regions"].items():
+                x, y, r, d = row["box"]
+                # Blender's image buffer begins at the bottom left.
+                patch = np.clip(rgb[h-d:h-y, x:r], 0., 1.).reshape(-1, 3)
+                # 8-bit code k maps exactly to 257*k on the 16-bit grid.
+                # Recover the integer before the strict comparison at the boundary.
+                code16 = np.rint(patch * 65535.).astype(np.int32)
+                if "above" in row or "percentile" in row:
+                    # Work in display codes. Percentiles use linear interpolation
+                    # before conversion, so dark residue and specular rims stay separate.
+                    yprime = code16 @ np.array([213, 715, 72], dtype=np.int32)
+                    if "above" in row:
+                        stats[label] = float(np.mean(yprime > row["above"] * 257000))
+                    else:
+                        stats[label] = float(np.percentile(yprime, row["percentile"]) / 257000)
+                else:
+                    stats[label] = (np.median(code16, axis=0) / 257.).tolist()
+            meta["stats"] = stats
+        return meta
+    finally:
+        bpy.data.images.remove(image)
+
+
+def movie(path):
+    with path.open("rb") as f:
+        if f.read(8)[4:] != b"ftyp":
+            raise ValueError("Expected an MP4")
+    clip = bpy.data.movieclips.load(str(path))
+    try:
+        if clip.source != "MOVIE" or clip.frame_duration <= 1 or min(clip.size) <= 0:
+            raise ValueError(path.name)
+        return dict(pixels=list(clip.size), frames=clip.frame_duration, fps=clip.fps)
+    finally:
+        bpy.data.movieclips.remove(clip)
+
+
+if __name__ == "__main__":
+    if not bpy.app.background or bpy.data.filepath:
+        raise ValueError("Factory session required.")
+    roles = json.loads(sys.argv[sys.argv.index("--")+1])
+    spec = json.load(sys.stdin) if "--samples" in sys.argv[sys.argv.index("--")+2:] else {}
+    info = {k: movie(Path(path)) if k == "movie" else picture(
+        Path(path), reference=k == "reference", swatches=spec if k in {"main","reference","prior","anchor"} else None)
+        for k, path in roles.items()}
+    print("DECODED " + json.dumps(info), flush=True)
