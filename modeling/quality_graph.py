@@ -58,6 +58,8 @@ class Request(TypedDict, total=False):
     wheel_samples: dict
     wheel_pixels_checked: bool
     details: list[str]
+    followup: bool
+    retention: dict
 
 
 if StateGraph is not None:
@@ -93,6 +95,7 @@ class Result(TypedDict, total=False):
     unavailable: list[str]
     comparison: dict
     wheel_comparison: dict
+    retention_review: dict
     fieldwork: dict[str, dict]
 
 
@@ -144,10 +147,19 @@ def closeups(state: State) -> dict:
 
 def catalogue(state: State) -> dict:
     asset = state["asset"]
+    followup = state.get("followup", False)
+    if type(followup) is not bool or (followup and asset != "car"):
+        raise ValueError("followup 仅接受汽车复验的布尔开关。")
+    if not followup and "retention" in state:
+        raise ValueError("跨版保留检查需要 followup。")
     if "wheel_samples" in state and asset != "car":
         raise ValueError("轮区实拍对照仅适用于汽车。")
     # Readings alone request a comparison but supply no physical checks.
-    defaults = {"observations": {}} if "wheel_samples" in state and "observations" not in state else {}
+    defaults = {}
+    if followup and "wheel_samples" not in state:
+        defaults["wheel_samples"] = {}
+    if (followup or "wheel_samples" in state) and "observations" not in state:
+        defaults["observations"] = {}
     state = {**defaults, **state}
     if asset not in ASSETS or type(state.get("motion", False)) is not bool:
         raise ValueError("未知资产或动作类型。")
@@ -174,11 +186,15 @@ def catalogue(state: State) -> dict:
         for k, rows in state["observations"].items():
             if not isinstance(rows, list) or not all(isinstance(r, dict) for r in rows):
                 raise ValueError(f"{k} 需要一组观测。")
+            if followup:
+                for row in rows:
+                    helper("followup").require_static(row)
             if not wanted and any("detail" in r for r in rows):
                 raise ValueError("近景记录缺少验收范围。")
     craft = BOOK["fieldwork"] if asset == "car" else {}
     return dict(rules=rules, fieldwork=craft, pipeline=stages, unrequested=unrequested, route=["catalogue"], failed=[], missing=[],
-                findings={}, diagnosis=[], comparison={}, wheel_comparison={}, source=state.get("model_sha256", ""),
+                findings={}, diagnosis=[], comparison={}, wheel_comparison={}, retention_review={},
+                source=state.get("model_sha256", ""),
                 **defaults, **lookup(rules, state.get("cards"), asset))
 
 
@@ -250,11 +266,19 @@ def region_metric(row):
 
 
 ANCHOR = {"anchor", "anchor_job", "anchor_model", "anchor_case"}
+LEGACY_WHEEL = {"wheel_samples", "wheel_prior", "wheel_prior_job", "wheel_prior_model", "wheel_calibration"}
 
 
 def verify_lineage(case, bound, paths):
     """A follow-up keeps the old swatches. Do not open paths from the historical case."""
     active = case.get("track_regressions", False)
+    followup = case.get("followup", False)
+    if type(followup) is not bool or (followup and (case["asset"] != "car" or not active)):
+        raise ValueError("followup 需要汽车和 track_regressions。")
+    if not followup and {"retention", "retention_base", "retention_proof"}.intersection(paths):
+        raise ValueError("保留报告仅用于 followup。")
+    if followup and LEGACY_WHEEL.intersection(paths):
+        raise ValueError("跨版复验从四张对照图直接读取轮区，不接收旧轮区基准或读数报告。")
     if type(active) is not bool or active != bool(ANCHOR.intersection(paths)):
         raise ValueError("前次交付与 track_regressions 必须同时提供。")
     if not active:
@@ -262,11 +286,15 @@ def verify_lineage(case, bound, paths):
     required = ANCHOR | {"main", "main_job", "reference", "prior", "prior_model", "prior_job", "swatches"}
     if not required.issubset(paths):
         raise ValueError(f"跟踪对照缺少 {sorted(required-paths.keys())}")
+    if followup and bound["anchor_case"] != helper("followup").REGISTERED_CASE:
+        raise ValueError("轮区配准仅适用于已封存的 Parade 案例。")
     old = read_json(paths["anchor_case"])
     if case["asset"] != old["asset"] or not isinstance(old["files"], dict):
         raise ValueError("前次交付资产不匹配。")
     for name in ("reference", "prior", "prior_model", "prior_job", "swatches", "anchor", "anchor_model", "anchor_job"):
         prev = {"anchor": "main", "anchor_model": "model", "anchor_job": "main_job"}.get(name, name)
+        if followup and name.startswith("prior"):
+            prev = name.replace("prior", "anchor", 1)
         if old["files"].get(prev, {}).get("sha256") != bound[name]:
             raise ValueError(f"前次交付的 {name} 与本次复验不匹配。")
     if len({bound[k] for k in ("prior_model", "anchor_model", "model")}) != 3:
@@ -274,7 +302,7 @@ def verify_lineage(case, bound, paths):
     return old
 
 
-def photo_spec(bound, paths):
+def photo_spec(bound, paths, historical_prior=None):
     """Bind all comparison inputs to model, image, rendering and shot."""
     extra = {"prior", "prior_job", "prior_model", "swatches"}
     if not (extra & paths.keys()):
@@ -283,7 +311,9 @@ def photo_spec(bound, paths):
     if not needed.issubset(paths):
         raise ValueError(f"对照缺少 {sorted(needed - paths.keys())}")
     recipe = read_json(paths["swatches"])
-    if any(recipe[k] != bound[k] for k in ("reference", "prior")):
+    # The archived recipe still names its original baseline. Verify it against
+    # the sealed case while taking the new baseline from that case's anchor.
+    if recipe["reference"] != bound["reference"] or recipe["prior"] != (historical_prior or bound["prior"]):
         raise ValueError("对照框与参考图或原对照版不匹配。")
     size = recipe["pixels"]
     if not isinstance(size, list) or len(size) != 2 or not all(type(v) is int and v > 0 for v in size):
@@ -309,7 +339,7 @@ def photo_spec(bound, paths):
     for role, source in versions.items():
         stamp = read_json(paths[role+"_job"])
         job = stamp["job"]
-        if "wheel_prior" in versions and role != "prior":
+        if historical_prior is not None or ("wheel_prior" in versions and role != "prior"):
             wheel_tools().validate_shot(role, job)
         if (bound[role] != stamp["png_sha256"] or bound[source] != job["sha256_source"]
                 or job["pixels"] != size or job["camera"] != recipe["camera"]
@@ -321,8 +351,9 @@ def photo_spec(bound, paths):
         if any(j.get(key) != jobs["main"].get(key) for j in jobs.values()):
             raise ValueError(f"对照帧或姿态不同 {key}")
     if "anchor" in jobs:
+        peers = ("anchor", "prior") if historical_prior is not None else ("anchor", "wheel_prior")
         for key in ("exposure", "samples_limit", "threshold", "depth", "renderer_sha256"):
-            if any(jobs["main"].get(key) != jobs[k].get(key) for k in ("anchor", "wheel_prior") if k in jobs):
+            if any(jobs["main"].get(key) != jobs[k].get(key) for k in peers if k in jobs):
                 raise ValueError(f"复拍设置变化 {key}")
     return dict(recipe=recipe, **{k+"_ev": j["exposure"] for k,j in jobs.items() if k != "wheel_prior"})
 
@@ -330,9 +361,15 @@ def photo_spec(bound, paths):
 def compare_photos(state: State):
     """Rank actual regressions. Never turn lower pixel error into automatic approval."""
     samples = state["photo_samples"]
-    recipe = samples["recipe"]
+    strict = state.get("followup", False)
+    if strict:
+        recipe, missing, targets = helper("followup").body_scope(samples)
+    else:
+        recipe, missing = samples["recipe"], {}
     rows = {}
     for label, row in recipe["regions"].items():
+        if label in missing:
+            continue
         key = row["rule"]
         if key not in state["rules"]:
             raise ValueError(f"对照区域与检查类型不匹配 {key}")
@@ -357,9 +394,11 @@ def compare_photos(state: State):
     concern = [name for name, r in rows.items() if r["delta"] > 0]
     concern.sort(key=lambda name: (rows[name]["metric"], -rows[name]["delta"]))
     comparison = dict(regions=rows, attention=concern, camera=recipe["camera"], pixels=recipe["pixels"],
-                      main_ev=samples["main_ev"], prior_ev=samples["prior_ev"],
+                      main_ev=samples.get("main_ev"), prior_ev=samples.get("prior_ev"),
                       note="以左上为原点，右下不计入。显示 RGB 码值、亮度百分位数与高亮面积占比各自比较。"
                            "受曝光、位置、倒影和遮挡影响，须看原图。此对照不能证明材料精度。")
+    if strict:
+        comparison.update(missing=missing, targets=targets)
     return dict(comparison=comparison, route=state["route"]+["compare"])
 
 
@@ -372,14 +411,16 @@ def reconcile(state: State) -> dict:
     samples = state["photo_samples"]
     comp = dict(state["comparison"])
     rows = {name: dict(row) for name, row in comp["regions"].items()}
-    anchor = samples.get("anchor")
+    strict = state.get("followup", False)
+    anchor = samples.get("anchor", {})
     exposure = samples.get("anchor_ev")
-    if not isinstance(anchor, dict) or anchor.keys() != rows.keys():
-        raise ValueError("前次交付必须包含同一组取样区。")
-    if (any(type(samples.get(k)) not in (float, int) or not math.isfinite(samples[k])
-            for k in ("main_ev", "anchor_ev", "prior_ev")) or exposure != samples["main_ev"]):
-        raise ValueError("复拍与前次交付需要相同曝光。")
-    targets, unresolved, regressions = [], [], []
+    if not strict:
+        if not isinstance(anchor, dict) or anchor.keys() != rows.keys():
+            raise ValueError("前次交付必须包含同一组取样区。")
+        if (any(type(samples.get(k)) not in (float, int) or not math.isfinite(samples[k])
+                for k in ("main_ev", "anchor_ev", "prior_ev")) or exposure != samples["main_ev"]):
+            raise ValueError("复拍与前次交付需要相同曝光。")
+    targets, unresolved, regressions = comp.get("targets", []), [], []
     for label, row in rows.items():
         value = anchor[label]
         check = row["metric"]
@@ -392,23 +433,33 @@ def reconcile(state: State) -> dict:
         error = math.dist(vector, row["reference"] if rgb else [row["reference"]])
         row.update(anchor=value, anchor_error=error, change_from_anchor=row["main_error"]-error)
         if error > row["prior_error"]:
-            targets.append(label)
-            if row["delta"] > 0:
+            if not strict:
+                targets.append(label)
+            if row["delta"] > 0 or (strict and row["delta"] == 0):
                 unresolved.append(label)
         elif row["delta"] > 0:
             regressions.append(label)
     problems = unresolved + regressions
-    for label in problems:
+    # Keep the repair and verification method for each historical target, even after recovery.
+    for label in (targets + regressions if strict else problems):
+        if label not in rows:
+            continue
         row = rows[label]
         for name, item in state["fieldwork"].items():
             if item["rule"] == row["rule"] and label in item["labels"]:
                 row["fieldwork"] = name
                 row["method"] = item["repair"] + item["check"]
+                if strict:
+                    helper("followup").trace(label, row, item)
                 break
     failed = set(state["failed"]) | {rows[k]["rule"] for k in problems}
     comp.update(regions=rows, anchor_ev=exposure, targets=targets, unresolved=unresolved,
-                ties=[k for k in targets if rows[k]["delta"] == 0], new_regressions=regressions,
+                ties=[k for k in targets if k in rows and rows[k]["delta"] == 0], new_regressions=regressions,
                 weaker_than_anchor=[k for k,v in rows.items() if v["change_from_anchor"] > 0])
+    if strict:
+        comp.update(recovered=[k for k in targets if k in rows and rows[k]["delta"] < 0],
+                    pixels_checked=isinstance(samples, _DecodedSamples)
+                    and samples.matches(state.get("model_sha256"), "body"))
     return dict(comparison=comp, failed=ordered_rules(state, failed), route=state["route"]+["reconcile"])
 
 
@@ -418,44 +469,62 @@ def ordered_rules(state, keys):
 
 
 @cache
-def wheel_tools():
-    # Load by explicit path under python -I. Older cases need no wheel helper.
-    spec = importlib.util.spec_from_file_location("wheel_review", HERE / "wheel_review.py")
+def helper(name):
+    # Explicit sibling paths also work under python -I.
+    spec = importlib.util.spec_from_file_location(name, HERE / (name + ".py"))
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
 
 
-class _DecodedWheelSamples(dict):
+def wheel_tools():
+    return helper("wheel_review")
+
+
+class _DecodedSamples(dict):
     """Keep an in-process record of the sampled image values and their source.
 
     Plain JSON from a caller cannot carry this marker. Replacing observations
     after load_case, copying them as numbers alone or changing the model ID
     must not credit the new values with the original comparison.
     """
-    def __init__(self, samples, model):
+    def __init__(self, samples, model, kind):
         super().__init__(samples)
-        self.model = model
+        self.model, self.kind = model, kind
         self.snapshot = json.dumps(samples, sort_keys=True, allow_nan=False)
 
-    def matches(self, model):
-        return self.model == model and self.snapshot == json.dumps(self, sort_keys=True, allow_nan=False)
+    def matches(self, model, kind):
+        return (self.model == model and self.kind == kind
+                and self.snapshot == json.dumps(self, sort_keys=True, allow_nan=False))
 
 
 def wheel_review(state: State) -> dict:
-    result = wheel_tools().compare(state["wheel_samples"], state["fieldwork"])
+    result = wheel_tools().compare(state["wheel_samples"], state["fieldwork"], followup=state.get("followup", False))
     readings = state["wheel_samples"]
     result["pixels_checked"] = (
-        isinstance(readings, _DecodedWheelSamples) and readings.matches(state.get("model_sha256"))
-        and not result["missing"]
+        isinstance(readings, _DecodedSamples) and not result["missing"]
+        and readings.matches(state.get("model_sha256"), "shared" if state.get("followup") else "legacy")
     )
+    if state.get("followup"):
+        old = helper("followup").history("readings", readings, decoded=result["pixels_checked"])
+        wheel_tools().protect(result, old)
     failed, missing = set(state["failed"]), set(state["missing"])
-    if result["unresolved"] or result["new_regressions"]:
+    if wheel_tools().repair_sites(result):
         failed.add("wheel")
     if result["missing"]:
         missing.add("wheel")
     return dict(wheel_comparison=result, failed=ordered_rules(state, failed),
                 missing=ordered_rules(state, missing), route=state["route"] + ["wheel_review"])
+
+
+def retention_check(state: State) -> dict:
+    result = helper("followup").review(state.get("retention", {}), incomplete)
+    failed = set(state["failed"]) | set(result["failed"])
+    missing = set(state["missing"]) | set(result["missing"])
+    if not state["comparison"].get("regions") or state["comparison"].get("missing"):
+        missing.add("registration")
+    return dict(retention_review=result, failed=ordered_rules(state, failed),
+                missing=ordered_rules(state, missing), route=state["route"] + ["retention_check"])
 
 
 def dispatch(state: State) -> str:
@@ -469,10 +538,13 @@ def dispatch(state: State) -> str:
         return stages[pos]
     if state["route"][-1] == "render" and state.get("photo_samples"):
         return "compare"
-    if state["route"][-1] == "compare" and {"anchor", "anchor_ev"} & state["photo_samples"].keys():
+    if state["route"][-1] == "compare" and (state.get("followup")
+            or {"anchor", "anchor_ev"} & state["photo_samples"].keys()):
         return "reconcile"
-    if "wheel_samples" in state and state["route"][-1] != "wheel_review":
+    if "wheel_samples" in state and "wheel_review" not in state["route"]:
         return "wheel_review"
+    if state.get("followup") and "retention_check" not in state["route"]:
+        return "retention_check"
     if state["failed"]:
         return "repair_" + state["rules"][state["failed"][0]]["stage"]
     return "collect" if state["missing"] else "review"
@@ -507,7 +579,13 @@ def outcome(status: str):
                    "review": "已有记录未发现缺陷。请对照实物查看主图、第二机位与原寸局部，另做审美判断。"}
         attention = state.get("comparison", {}).get("attention", [])
         attention = attention + state["wheel_comparison"].get("weaker_than_anchor", [])
-        if attention:
+        if state.get("followup"):
+            groups = (("整车", state["comparison"]), ("轮组", state["wheel_comparison"]))
+            changes = [name + "（" + "、".join(table["weaker_than_anchor"]) + "）"
+                       for name, table in groups if table.get("weaker_than_anchor")]
+            if changes:
+                message["review"] = "较上版偏差增大，复看" + "和".join(changes) + "。" + message["review"]
+        elif attention:
             message["review"] = "先看对照偏差增大的区域（" + "、".join(attention[:3]) + "）。" + message["review"]
         actions = []
         pending = [(problem, True) for problem in state["failed"]]
@@ -521,6 +599,9 @@ def outcome(status: str):
                                 objects=labels, instruction=lesson["repair" if fix else "inspect"],
                                 sources=lesson["source"], reading=state["reading"][problem]))
             comp = state["comparison"]
+            if not fix and problem == "registration" and comp.get("missing"):
+                actions[-1].update(objects=sorted(set(labels) | comp["missing"].keys()),
+                                   regions=list(comp["missing"]))
             retry = comp.get("unresolved", []) + comp.get("new_regressions", [])
             regions = [k for k in retry if fix and comp["regions"][k]["rule"] == problem]
             if regions:
@@ -531,6 +612,9 @@ def outcome(status: str):
                 refs = list(lesson["source"])
                 for row in detail:
                     refs.extend(state["fieldwork"].get(row.get("fieldwork"), {}).get("source", []))
+                traces = {r: comp["regions"][r]["optics"] for r in regions if "optics" in comp["regions"][r]}
+                if traces:
+                    actions[-1]["optics"] = traces
                 actions[-1].update(objects=sorted(set(labels + regions)), regions=regions,
                                    instruction=" ".join(methods), sources=list(dict.fromkeys(refs)))
             details = [r["detail"] for r in rows if "detail" in r and
@@ -544,7 +628,10 @@ def outcome(status: str):
                     ref for d in details for ref in state["fieldwork"][d]["source"]]))
             if problem == "wheel" and state["wheel_comparison"]:
                 wheel_tools().add_action(actions[-1], state["wheel_comparison"], state["fieldwork"])
-        if status == "collect" and actions and (actions[0].get("details") or actions[0].get("wheel_regions")):
+            if state["retention_review"]:
+                helper("followup").add_action(actions[-1], state["retention_review"], state["fieldwork"])
+        if status == "collect" and actions and any(
+                actions[0].get(k) for k in ("details", "wheel_regions", "retention")):
             message[status] = "补证据。" + actions[0]["instruction"]
         if status == "repair" and actions:
             message[status] = actions[0]["instruction"]
@@ -574,7 +661,7 @@ class LocalReview:
                 state.update(inspect(step)(state))
             else:
                 visit = {"closeups": closeups, "compare": compare_photos, "reconcile": reconcile,
-                         "wheel_review": wheel_review}[step]
+                         "wheel_review": wheel_review, "retention_check": retention_check}[step]
                 state.update(visit(state))
         state.update(outcome(step)(state))
         return {k: state[k] for k in Result.__annotations__ if k in state}
@@ -593,10 +680,12 @@ def build_graph():
     g.add_node("compare", compare_photos)
     g.add_node("reconcile", reconcile)
     g.add_node("wheel_review", wheel_review)
+    g.add_node("retention_check", retention_check)
     ends = [*fixes, "collect", "review"]
     g.add_conditional_edges("compare", dispatch, ["reconcile", "wheel_review", *ends])
     g.add_conditional_edges("reconcile", dispatch, ["wheel_review", *ends])
-    g.add_conditional_edges("wheel_review", dispatch, ends)
+    g.add_conditional_edges("wheel_review", dispatch, ["retention_check", *ends])
+    g.add_conditional_edges("retention_check", dispatch, ends)
     for i, stage in enumerate(STAGES):
         g.add_node(fixes[i], repair_stage(stage))
         g.add_edge(fixes[i], "repair")
@@ -638,8 +727,8 @@ def read_json(path: Path) -> dict:
     return obj
 
 
-def verify_media(bound, paths, details=(), wheel_samples=None):
-    comparison = photo_spec(bound, paths)
+def verify_media(bound, paths, details=(), wheel_samples=None, historical_prior=None):
+    comparison = photo_spec(bound, paths, historical_prior)
     # details selects the inspections that must be present. Every supplied
     # shot still has to decode and belong to this model, even in older cases.
     shots = {role for lesson in BOOK["fieldwork"].values() for role in lesson["views"]}
@@ -663,7 +752,7 @@ def verify_media(bound, paths, details=(), wheel_samples=None):
         bound.get("anchor_model") == "6c93ca21dbe25b991b42ccc8f6b583582ad0d89d385439eb0dc69df1cd507413"
         or bound.get("wheel_calibration") == "c7f139bcc43ae83c6c0004e697f2b07b18ad8ab830a822d74fcb42106b8a7c58"
     )
-    flags = ["--registered-wheels"] if pinned else []
+    flags = ["--registered-wheels"] if pinned or historical_prior is not None else []
     result = subprocess.run([executable, "-b", "--factory-startup", "--offline-mode", "-Y", "-t", "3",
                              "--python-exit-code", "1", "-P", HERE/"media_probe.py", "--", json.dumps(roles), "--samples", *flags],
                             input=json.dumps(comparison.get("recipe", {})), capture_output=True, text=True, timeout=240)
@@ -673,7 +762,19 @@ def verify_media(bound, paths, details=(), wheel_samples=None):
     decoded = json.loads(lines[0])
     if set(decoded) != set(roles):
         raise ValueError("未解码全部输入。")
-    if pinned:
+    if historical_prior is not None:
+        wheels = wheel_tools()
+        if {k for k, v in decoded.items() if "wheel" in v} != set(wheels.ROLES):
+            raise ValueError("必须且只能解码实拍、基准、上版和当前四组轮区像素。")
+        values = {role: decoded[role]["wheel"] for role in wheels.ROLES}
+        wheels.validate(values)
+        for role, readings in values.items():
+            frame = decoded[role]
+            if (set(readings) != set(wheels.SITES) or frame["pixels"] != comparison["recipe"]["pixels"]
+                    or set(frame["stats"]) != set(comparison["recipe"]["regions"])):
+                raise ValueError(f"对照画幅或像素取样不完整 {role}")
+        comparison["wheel_samples"] = values
+    elif pinned:
         for role, label in (("reference", "reference"), ("wheel_prior", "prior"),
                             ("anchor", "anchor"), ("main", "main")):
             values = decoded[role].get("wheel", {})
@@ -884,6 +985,8 @@ def load_case(case_path: Path) -> Request:
     case = read_json(case_path)
     if "wheel_samples" in case:
         raise ValueError("命令行须通过 files.wheel_samples 提供路径和文件摘要。")
+    if "retention" in case:
+        raise ValueError("命令行须通过 files.retention 提供路径和文件摘要。")
     details = detail_scope(case)
     root = case_path.parent
     bound, paths = {}, {}
@@ -912,6 +1015,8 @@ def load_case(case_path: Path) -> Request:
         if inputs.get("model") != model or any(k not in bound or bound[k] != v for k, v in inputs.items()):
             raise ValueError(f"{record.name} 混用了其他模型或图像版本。")
         for key, row in report["checks"].items():
+            if case.get("followup"):
+                helper("followup").require_static(row)
             must = REQUIRES.get(key, ())
             if "detail" in row:
                 name = canonical_detail(row["detail"])
@@ -934,15 +1039,33 @@ def load_case(case_path: Path) -> Request:
                                               note=f"旧检测未覆盖 {required}，需要重新检查。"))
     old = verify_lineage(case, bound, paths)
     extra = {}
-    if {"wheel_samples", "wheel_prior", "wheel_prior_job", "wheel_prior_model", "wheel_calibration"} & paths.keys():
+    historical_prior = None
+    if case.get("followup"):
+        if bound.get("retention") in seen:
+            raise ValueError("跨版保留报告不能重复计为当前模型的检查。")
+        historical_prior = old["files"]["prior"]["sha256"]
+        attachments = set()
+        extra.update(followup=True, retention=helper("followup").load_retention(bound, paths, read_json, attachments))
+    elif LEGACY_WHEEL.intersection(paths):
         if case["asset"] != "car":
             raise ValueError("轮区实拍对照仅适用于汽车。")
         extra["wheel_samples"] = wheel_tools().load_samples(bound, paths, old, read_json)
-    samples = verify_media(bound, paths, details, extra.get("wheel_samples"))
-    if "wheel_samples" in extra:
+    samples = verify_media(bound, paths, details, extra.get("wheel_samples"), historical_prior)
+    if case.get("followup"):
+        # The frame digests were rechecked in verify_media. Recheck all comparison
+        # sources after decoding before giving the measurements in-process provenance.
+        attachments.update(("model", "anchor_model", "prior_model", "anchor_case", "swatches",
+                            "prior_job", "anchor_job", "main_job", "retention"))
+        for name in sorted(attachments):
+            if name in paths and digest(paths[name]) != bound[name]:
+                raise ValueError(f"{name} 在检查期间变化。")
+        extra["wheel_samples"] = _DecodedSamples(samples.pop("wheel_samples"), model, "shared")
+        extra["wheel_pixels_checked"] = True
+        samples = _DecodedSamples(samples, model, "body")
+    elif "wheel_samples" in extra:
         extra["wheel_pixels_checked"] = samples.pop("wheel_pixels_checked", False)
         if extra["wheel_pixels_checked"]:
-            extra["wheel_samples"] = _DecodedWheelSamples(extra["wheel_samples"], model)
+            extra["wheel_samples"] = _DecodedSamples(extra["wheel_samples"], model, "legacy")
         # The decoder rechecks the images. Recheck the remaining wheel evidence
         # as well, in case a model or its report changed during the decode.
         images = {"reference", "wheel_prior", "anchor", "main"}
@@ -1353,7 +1476,10 @@ def main() -> int:
             if history:
                 print(f'同机位对照，基准 → 上版 → 当前，曝光 {comp["prior_ev"]:+.3f} → '
                       f'{comp["anchor_ev"]:+.3f} → {comp["main_ev"]:+.3f} EV。' + comp["note"])
-                for name,title in (("targets","上版退步"),("unresolved","仍低于基准"),
+                if "recovered" in comp:
+                    print("严格改善", "、".join(comp["recovered"]) or "无")
+                unresolved_title = "待返工" if "recovered" in comp else "仍低于基准"
+                for name,title in (("targets","上版退步"),("unresolved",unresolved_title),
                                    ("ties","追平基准"),("new_regressions","新增退步"),
                                    ("weaker_than_anchor","较上版偏差增大")):
                     print(title,"、".join(comp[name]) or "无")
@@ -1366,11 +1492,28 @@ def main() -> int:
                 if row["metric"] == "luma_percentile":
                     unit = f'亮度 P{row["percentile"]:g}'
                 status = "优先看" if row["delta"] > 0 else "对照"
+                if "recovered" in comp:
+                    if label in comp["unresolved"] or label in comp["new_regressions"]:
+                        status = "返工"
+                    elif label in comp["recovered"]:
+                        status = "已改善"
+                    elif label in comp["weaker_than_anchor"]:
+                        status = "复看"
                 mid = f'{row["anchor_error"]:.4f} → ' if history else ""
                 print(f'[{status}] {label}  {unit} 偏差 {row["prior_error"]:.4f} → {mid}{row["main_error"]:.4f}  {row["inspect"]}')
+                if "optics" in row:
+                    optics = row["optics"]
+                    print(f'  {optics["control"]} · {optics["dominant"]} {optics["signed"]:+.3f} · '
+                          f'复拍 {optics["return_view"]} · 联查 {"、".join(optics["watch"])}')
         if result["wheel_comparison"]:
             for line in wheel_tools().summary(result["wheel_comparison"]):
                 print(line)
+        if result["retention_review"]:
+            review = result["retention_review"]
+            for key, title in (("wheel", "轮组"), ("seat_contact", "内饰")):
+                row = review["checks"].get(key)
+                status = "返工" if key in review["failed"] else "待查" if key in review["missing"] else "已查"
+                print(f'[{status}] 跨版保留 {title}', row["note"] if row else "缺少逐件对照记录")
         lib = result["library"]
         if lib["status"] == "loaded":
             print(f'本次关联 {lib["selected"]} 张知识卡，已归类 {lib["routed"]}/{lib["total"]} 张。')

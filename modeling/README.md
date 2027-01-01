@@ -1,5 +1,31 @@
 # Blender 建模检查与截面回转建模
 
+## Phantom VIII Series II · Heritage
+
+[图册与逐区对照](../studies/phantom-heritage/README.md) · [组装与重开](heritage_workshop.py) · [实拍复核](followup.py) · [工序与机位](heritage/) · [图回归](test_heritage_graph.py)
+
+### 在仓库根离线复算
+
+```bash
+python3 -IB studies/phantom-heritage/review.py --previous
+python3 -IB studies/phantom-heritage/review.py --detail
+python3 -IB studies/phantom-heritage/review.py --repeat
+python3 -IB studies/phantom-heritage/review.py --lighting
+```
+
+所有命令都支持 `--json`。可用 `--all` 展开 34 处车身和场地、16 个胎壁区及 4 组轮圈金属。`--previous` 是历史诊断，资料完整时可以成功返回并列出已知的 13 个问题。其余模式按 Touring 基准判定。历史退步项或五个保护区没有严格改善、其他区域比 Touring 更差、组件保留检查失败，任一情况都会返回 1。缺测或输入错误返回 2，统计复算正常返回 0。仅比 Parade 偏差增大时会列出复看项，仍可返回 0。这些退出状态只适用于复算命令。
+
+### 判断顺序
+
+1. **锁定基准。** `compare` 复用实拍的相机、分辨率、曝光和取样框。`reconcile` 根据 Parade 与 Touring 的实拍误差选取历史退步项。每项必须优于 Touring，追平仍需返工。原来较好的位置也查新增退步。颜色、亮部占比和亮度分位数分别比较。
+2. **查光路。** 每项记录首先要动的物理参数、主偏差的方向、一起复查的部位和复拍机位。先追踪天空、灯布、树线或邻车，再决定是否需要调玻璃、漆面或金属。一次试算只用于选择下一轮实渲。保留主图和第二次独立打开后的读数。
+3. **保留轮组与内饰。** `wheel_review` 对前后胎和轮圈逐区比较，保护上一次收复的 4 个胎壁区和轮心盖。单独列出所有比 Parade 偏差增大的位置。`retention_check` 对照上一版组件的几何、材质槽和节点记录。仅凭单版结构合格无法证明跨版保持。
+4. **处理异常。** 有缺测进入 `collect`，发现缺陷进入 `repair` 并定位到工序、零件及复拍机位。完整核对后进入 `review`，留给人看曲面、材质和动画。验证结果不会触发上传。
+
+车辆运动检查覆盖 24 组通用检查和 44 个可选专项。新增的 6 项分别核对活动灯光与贴图、反光板全程遮挡、格栅内折与亮边分材质、进气口贯通、重开复拍和固定车体换光对照。缺少专项对应的机位或原物件证据，不能用其他机位代替。
+
+[公开复算](../studies/phantom-heritage/review.py)只带数值与保留摘要，`pixels_checked` 为假。即使全部 54 区改善，也仍然返回 `collect`。完整案例另需实拍、原始 PNG、三版模型、渲染任务、逐帧证据和测量摘要。轻量与高清重建各自验证，不能互换照片读数。
+
 ## Phantom VIII Series II · Parade
 
 [新图册与摄影棚工程](../studies/phantom-parade/README.md) · [运行入口](parade_workshop.py) · [八个工序](touring/parade/) · [轮区算法](wheel_review.py) · [回归](test_parade.py)
@@ -18,7 +44,7 @@ python3 -B -m unittest -v modeling.test_quality modeling.test_touring modeling.t
 - **复核现有车**　默认重开本版摄影棚工程，检查 10 组测站、轮胎属性、轮心、座舱、26 个相机和 92 份材质记录。传 `--model` 可核对另存的编辑副本，源件应停在第 1 帧、D1、四门手动值为零。为保留记录，加 `--out 新目录`。若改了后门扬声器，会转回声网孔口、外圈与前后门顺序的检查，另列复拍机位。切面后的编号差异需先核对坐标映射、有向面环和材质，再判断是否改变外形。
 - **另存重建**　`--build` 默认读取已封存的 Touring 摄影棚版。核验原件及工序摘要，依次制作座椅、扶手、驾驶位、画廊、车门、轮组、镜头与灯光。重新打开新副本检查，保留输入。返回 `render_required` 时，实拍、材质近景和影片仍需另外验收。重建只比较可测对象，保存文件的字节序列可能不同。
 - **诊断轮区**　`wheel_review` 单列前轮 12 区、后轮 4 区和 4 类金属。使用 Contour、Touring 与当前值，缺值要求补测，退步列出涉及的零件。已恢复的区域无法抵消尚未修复的一项。初始 34 处车身比较仍使用 Daylight 作基准，旧例仍可单独运行。
-- **复核证据**　整车开运动检查时有 24 组规则和 38 个可选专项。出现缺件返回 `collect`，发现缺陷返回 `repair`，满足所选检查的证据要求后才到 `review`。在车门和座舱出现同名部件时，先看所在总成。T11 的 `tread` 和 `sidewall` 是同一个镜头的两种画幅，不能作为两个独立机位同时计数。本例用前者验收，后者作补充展示。
+- **复核证据**　Parade 的完整运动案例使用 24 组规则和当时的 38 个专项。出现缺件返回 `collect`，发现缺陷返回 `repair`，满足所选检查的证据要求后才到 `review`。在车门和座舱出现同名部件时，先看所在总成。T11 的 `tread` 和 `sidewall` 是同一个镜头的两种画幅，不能作为两个独立机位同时计数。本例用前者验收，后者作补充展示。
 - **像素和统计**　本例的完整资料包将 4 张轮组输入图、各版工程、渲染作业与旧的标定记录绑定。[采样表](wheel_sites.npz)只存两套画面位置的线性索引差分，起点为左上角。遇到适用的旧模型或标定版本，Blender 按这些位置重读 PNG 中的像素，核对分位数或中位数与报告逐项相符。其他车型应单独标定。用 `review.py` 调用图时只有脱敏统计量，`pixels_checked` 为假。
 
 ## Phantom VIII · Touring 实例

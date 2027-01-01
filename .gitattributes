@@ -28,3 +28,15 @@ studies/phantom-parade/*.mp4 -diff -text
 studies/phantom-parade/SHA256SUMS text eol=lf
 studies/phantom-parade/README.md text eol=lf
 studies/phantom-parade/images/*.jpg -diff -text
+
+# Heritage checks the recipe and input hashes before opening the car.
+modeling/heritage_workshop.py text eol=lf
+modeling/heritage/*.py text eol=lf
+modeling/heritage/*.json text eol=lf
+studies/phantom-heritage/*.py text eol=lf
+studies/phantom-heritage/*.json text eol=lf
+studies/phantom-heritage/README.md text eol=lf
+studies/phantom-heritage/SHA256SUMS text eol=lf
+studies/phantom-heritage/*.blend -diff -text
+studies/phantom-heritage/*.mp4 -diff -text
+studies/phantom-heritage/images/*.jpg -diff -text

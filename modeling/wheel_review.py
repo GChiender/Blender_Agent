@@ -164,7 +164,7 @@ def error(site, measured, reference):
     return (low + middle + high) / 3
 
 
-def compare(samples, fieldwork):
+def compare(samples, fieldwork, *, followup=False):
     validate(samples)
     rows, missing = {}, {}
     targets, unresolved = [], []
@@ -194,24 +194,57 @@ def compare(samples, fieldwork):
         rows[site] = row
         if main > anchor:
             weaker.append(site)
+        if main == prior and (followup or anchor > prior):
+            ties.append(site)
         if anchor > prior:
-            (recovered if main < prior else unresolved).append(site)
-            if main == prior:
-                ties.append(site)
+            if main < prior:
+                recovered.append(site)
+            elif not followup or main > prior:
+                unresolved.append(site)
         elif main > prior:
             regressions.append(site)
     note = ("轮区配准后，胎壁取 P10、P50、P90 对实拍的平均绝对差，轮圈取十二扇区亮度中位数对实拍"
             "的绝对差中位数。仅比较该视角的显示码值，另查几何和装配。")
-    return dict(note=note, regions=rows, missing=missing, targets=targets, unresolved=unresolved, recovered=recovered,
-                ties=ties, new_regressions=regressions, weaker_than_anchor=weaker)
+    result = dict(note=note, regions=rows, missing=missing, targets=targets, unresolved=unresolved,
+                  recovered=recovered, ties=ties, new_regressions=regressions, weaker_than_anchor=weaker)
+    if followup:
+        # The new wheel gate is preservation against prior. A tie is never an improvement.
+        result.update(no_worse_than_prior=[k for k, row in rows.items() if row["delta"] <= 0],
+                      weaker_than_prior=[k for k, row in rows.items() if row["delta"] > 0])
+    return result
+
+
+def protect(result, archive):
+    """Keep every wheel site that Parade rescued after Touring lost ground."""
+    targets = []
+    for site in SITES:
+        contour, touring, parade = (error(site, archive[k][site], archive["reference"][site])
+                                    for k in ("prior", "anchor", "main"))
+        if parade < contour < touring:
+            targets.append(site)
+    rows = result["regions"]
+    result.update(protected_targets=targets,
+                  protected_recovered=[s for s in targets if s in rows and rows[s]["delta"] < 0],
+                  protected_unresolved=[s for s in targets if s in rows and rows[s]["delta"] >= 0])
+
+
+def repair_sites(result):
+    return list(dict.fromkeys(result["unresolved"] + result["new_regressions"]
+                              + result.get("protected_unresolved", [])))
 
 
 def summary(result):
     yield result["note"]
+    if "no_worse_than_prior" in result:
+        yield f'轮区不劣于基准 {len(result["no_worse_than_prior"])}/{len(SITES)}，另列较上版偏差增大的分区。'
+    if "protected_targets" in result:
+        yield "上版收复后仍优于基准 " + ("、".join(result["protected_recovered"]) or "无")
+        yield "未保住的轮区 " + ("、".join(result["protected_unresolved"]) or "无")
     yield "轮区基准 → 上版 → 当前"
+    repairs = repair_sites(result)
     for site, row in result["regions"].items():
         status = "对照"
-        if site in result["unresolved"] or site in result["new_regressions"]:
+        if site in repairs:
             status = "返工"
         elif site in result["recovered"]:
             status = "已改善"
@@ -227,7 +260,7 @@ def summary(result):
 
 def add_action(action, result, fieldwork):
     fix = action["kind"] == "repair"
-    sites = result["unresolved"] + result["new_regressions"] if fix else list(result["missing"])
+    sites = repair_sites(result) if fix else list(result["missing"])
     if not sites:
         return
     methods = [action["instruction"]]

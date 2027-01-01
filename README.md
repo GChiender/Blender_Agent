@@ -1,5 +1,25 @@
 # Blender Agent
 
+## 幻影 VIII Series II · Heritage
+
+[![幻影停在草坪上，天空、树线和邻车沿车身形成连续反光](studies/phantom-heritage/images/daylight.jpg)](studies/phantom-heritage/images/daylight.jpg)
+
+[打开 28 个机位与测量表](studies/phantom-heritage/README.md) · [查看四门运动](studies/phantom-heritage/Phantom_VIII_daylight.mp4) · [重建可编辑场景](modeling/heritage_workshop.py) · [运行 LangGraph 检查](modeling/README.md)
+
+| 格栅内折面 | 进气口与下唇 | 翼子板与风挡 |
+| --- | --- | --- |
+| [![格栅](studies/phantom-heritage/images/brightwork.jpg)](studies/phantom-heritage/images/brightwork.jpg) | [![进气口](studies/phantom-heritage/images/intake.jpg)](studies/phantom-heritage/images/intake.jpg) | [![车身反射](studies/phantom-heritage/images/wing.jpg)](studies/phantom-heritage/images/wing.jpg) |
+
+在固定的 4810 × 2743 实拍机位，两次完整渲染都收复了前版回退的 13 处。轮胎、轮圈、座舱和门内饰保留 Parade 的几何与材质。**布光会改变轮圈上的倒影**，相对 Parade，首张有 11 个轮区偏差增大，复渲有 12 个。20 个轮区仍全部优于 Touring。
+
+下载[整库 ZIP](https://github.com/GChiender/Blender_Agent/archive/refs/heads/main.zip) 并解压，或从 Git 克隆。安装 Blender 4.5 LTS 和 Python 3.10 以上版本后，在仓库根运行以下命令。高清模式会向 Poly Haven 请求约 229 MB 的 CC0 贴图。高清重建复现了全部 13 处改善。去掉 `--download` 可离线组装轻量预览，这一版复现 8 处。两种方式都需要新的输出目录。
+
+```bash
+python3 -IB modeling/heritage_workshop.py --build --download --out ../phantom-heritage
+```
+
+打开输出中的 `Phantom_VIII.blend`。车门动画在第 1 至 192 帧。只想看同机位对比时，直接打开[当前版](studies/phantom-heritage/images/daylight.jpg)和[前版](studies/phantom-parade/images/daylight.jpg)。
+
 ## 幻影 VIII Series II · Parade
 
 [![标轴幻影后排，双道酒红皮革、星空顶与扶手控制](studies/phantom-parade/images/portrait.jpg)](studies/phantom-parade/README.md)
@@ -10,7 +30,7 @@
 | --- | --- | --- |
 | [![轮胎](studies/phantom-parade/images/wheel.jpg)](studies/phantom-parade/images/wheel.jpg) | [![轮心盖](studies/phantom-parade/images/hub-detail.jpg)](studies/phantom-parade/images/hub-detail.jpg) | [![驾驶位](studies/phantom-parade/images/cockpit.jpg)](studies/phantom-parade/images/cockpit.jpg) |
 
-[LangGraph 建模检查](modeling/README.md)现有 38 个车辆专项。用[轮区回放](studies/phantom-parade/review.py)比较同一实拍下的前后胎、轮心盖和轮圈。原来退步的五处都已回升，机位与材质推定见图册。上一版 [Touring](studies/phantom-touring/README.md) 仍可独立打开。
+[LangGraph 建模检查](modeling/README.md)在 Parade 版本中用了 38 个车辆专项。用[轮区回放](studies/phantom-parade/review.py)比较同一实拍下的前后胎、轮心盖和轮圈。原来退步的五处都已回升，机位与材质推定见图册。上一版 [Touring](studies/phantom-touring/README.md) 仍可独立打开。
 
 ## 馆藏器物图录
 

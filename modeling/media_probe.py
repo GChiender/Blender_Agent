@@ -145,10 +145,12 @@ if __name__ == "__main__":
     roles = json.loads(sys.argv[sys.argv.index("--")+1])
     spec = json.load(sys.stdin) if "--samples" in sys.argv[sys.argv.index("--")+2:] else {}
     grid = wheel_masks() if "--registered-wheels" in sys.argv[sys.argv.index("--")+2:] else None
+    # Earlier studies used a distinct wheel baseline. Never sample both prior frames.
+    wheel_roles = {"main", "reference", "wheel_prior" if "wheel_prior" in roles else "prior", "anchor"}
     info = {k: movie(Path(path)) if k == "movie" else picture(
         Path(path), reference=k == "reference",
         wheel=grid["ref" if k == "reference" else "frame"]
-            if grid is not None and k in {"main", "reference", "wheel_prior", "anchor"} else None,
+            if grid is not None and k in wheel_roles else None,
         swatches=spec if k in {"main","reference","prior","anchor"} else None)
         for k, path in roles.items()}
     print("DECODED " + json.dumps(info), flush=True)

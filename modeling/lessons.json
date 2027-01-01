@@ -430,7 +430,30 @@
       "views": [
         "main",
         "lamp"
-      ]
+      ],
+      "optics": {
+        "前灯截带 1": {
+          "control": "House / Blue window 上部檐口",
+          "method": "先确认射线命中灯上漆面，再调整棚檐高段环境反射。保留透镜、刻字和光源输出。",
+          "watch": [
+            "前灯截带 3",
+            "上折线",
+            "前灯"
+          ],
+          "return_view": "lamp"
+        },
+        "前灯截带 2": {
+          "control": "House / Blue window 中部窗带",
+          "method": "单独调整棚窗过渡的明暗和色温，核对相邻漆面与灯罩的亮带是否接续。",
+          "watch": [
+            "前灯截带 4",
+            "前灯截带 5",
+            "前灯",
+            "灯下曲面"
+          ],
+          "return_view": "lamp"
+        }
+      }
     },
     "windscreen": {
       "rule": "glass",
@@ -446,7 +469,28 @@
       "views": [
         "main",
         "alternate"
-      ]
+      ],
+      "optics": {
+        "风挡左上": {
+          "control": "树冠上方的高亮云边",
+          "method": "检查玻璃法线后调入射方向的云层亮度。中央和角部的天空权重不同，避免全车降曝光。",
+          "watch": [
+            "风挡中段",
+            "机盖"
+          ],
+          "return_view": "alternate"
+        },
+        "风挡中段": {
+          "control": "天空中部的云层过渡",
+          "method": "先沿玻璃表面的反射方向核对天空亮度与色温，再查仪表台透射。保留夹层、折射率和厚度。",
+          "watch": [
+            "风挡左上",
+            "机盖",
+            "前侧窗"
+          ],
+          "return_view": "alternate"
+        }
+      }
     },
     "front_side": {
       "rule": "glass",
@@ -461,7 +505,19 @@
       "views": [
         "main",
         "opened"
-      ]
+      ],
+      "optics": {
+        "前侧窗": {
+          "control": "前门玻璃映出的树线",
+          "method": "查看镜面反射与透过座舱的贡献，分别核对远树与近枝。前后窗的透光差异必须保留。",
+          "watch": [
+            "后侧窗",
+            "前门",
+            "门把手邻域"
+          ],
+          "return_view": "opened"
+        }
+      }
     },
     "rear_side": {
       "rule": "glass",
@@ -537,7 +593,7 @@
     "controls": {
       "rule": "small_parts",
       "labels": [],
-      "repair": "先找镜头到方向盘之间的遮挡，移出靠背或背屏。滚轮要有凹座和短轴，按键有止口，字标、仪表刻线和针轴贴合各自的承托面。轮辐先焊重复点再倒角。",
+      "repair": "先找镜头到方向盘之间的遮挡，移出靠背或背屏。滚轮要有凹座和短轴，按键有止口，字标、仪表刻线和针轴贴合各自的承托面。轮辐先焊重复点再倒角。仪表台全景的方向盘发白时，先锁定机位和皮革，分别检查驾驶侧门角、座椅轮廓灯与窗外柔光布，再复拍。",
       "check": "核对视线首个命中物体、左右亮条方向、轮辐退化面以及点火键和刻度的局部过曝。用斜视检查缝线中点。",
       "source": [
         "detail.controls"
@@ -574,7 +630,29 @@
       "views": [
         "main",
         "alternate"
-      ]
+      ],
+      "optics": {
+        "草坪": {
+          "control": "草尖和草皮的反照率",
+          "method": "手调两层反射率，保留草丝密度与根部投影。近地返光会进入车漆。",
+          "watch": [
+            "胎肩",
+            "下围",
+            "格栅整体"
+          ],
+          "return_view": "alternate"
+        },
+        "围栏": {
+          "control": "林绿色织物的明暗纱线",
+          "method": "保留金属网格、孔眼和粗糙度，调织物本色，复核它在机盖和车窗上的倒影。",
+          "watch": [
+            "草坪",
+            "机盖",
+            "前侧窗"
+          ],
+          "return_view": "alternate"
+        }
+      }
     },
     "shoulder": {
       "rule": "material",
@@ -595,7 +673,39 @@
         "main",
         "alternate",
         "lamp"
-      ]
+      ],
+      "optics": {
+        "上折线": {
+          "control": "灯上棱线映出的高空暖光",
+          "method": "用未裁切的反光带检查曲面连续性，再调高空光的红蓝比例，防止把反射误认成腰线漆。",
+          "watch": [
+            "翼子板",
+            "前灯截带 1",
+            "车顶"
+          ],
+          "return_view": "lamp"
+        },
+        "车顶": {
+          "control": "Above the hedge / Sky 反光板",
+          "method": "检查屋顶饰面各通道的高亮截断。用该板调过曝区域，并复核机盖。Glass roof / Daylight 在此角度主要照亮格栅冠部。",
+          "watch": [
+            "机盖",
+            "格栅冠部",
+            "风挡中段"
+          ],
+          "return_view": "alternate"
+        },
+        "轮拱": {
+          "control": "Sky silk 下段的草地反光",
+          "method": "比较同一块反光板上下段的入射色，用板的局部高度做连续过渡。检查拱面和翼子板，保护轮胎原有反射层。",
+          "watch": [
+            "翼子板",
+            "胎肩",
+            "前轮"
+          ],
+          "return_view": "wheel"
+        }
+      }
     },
     "lower_skin": {
       "rule": "material",
@@ -631,7 +741,19 @@
       "views": [
         "main",
         "alternate"
-      ]
+      ],
+      "optics": {
+        "中部网孔 P95": {
+          "control": "下进气口中段冲压折边",
+          "method": "独立调整折边与腔底反射。P95 反映窄亮边，P50 反映深腔，分别对照上、侧两处开孔，保留孔壁。",
+          "watch": [
+            "中部网孔 P50",
+            "上部网孔 P95",
+            "侧下网孔 P95"
+          ],
+          "return_view": "alternate"
+        }
+      }
     },
     "establishing": {
       "rule": "views",
@@ -647,7 +769,20 @@
         "main",
         "alternate",
         "opened"
-      ]
+      ],
+      "optics": {
+        "前侧全景": {
+          "control": "车身侧面的宽幅环境反射",
+          "method": "混合区域包含车漆、车轮和投影。先拆看侧面受光和近地回光，避免整车提亮或统一加蓝。",
+          "watch": [
+            "前门",
+            "下围",
+            "翼子板",
+            "轮拱"
+          ],
+          "return_view": "alternate"
+        }
+      }
     },
     "wiper": {
       "rule": "glass",
@@ -751,7 +886,19 @@
       "views": [
         "main",
         "alternate"
-      ]
+      ],
+      "optics": {
+        "格栅整体": {
+          "control": "直瀑叶片的缎面回折和抛光唇口",
+          "method": "分开控制纵向打磨和边缘粗糙度，保留导体光学常数。暗部中位色与上段高光面积分别复核。",
+          "watch": [
+            "格栅上段高亮",
+            "格栅冠部",
+            "草坪"
+          ],
+          "return_view": "alternate"
+        }
+      }
     },
     "upper_lands": {
       "rule": "wheel",
@@ -976,7 +1123,7 @@
       "rule": "views",
       "labels": [],
       "repair": "先以实拍中的锚点估计镜高、焦距与观察侧，再用实际曲面测距，核实相机没有穿过车窗、椅背或门。侧窗透色偏离时，先固定玻璃材质和曝光，将侧窗与后窗的柔光板分开调。对照窗子上下两处透色和座椅亮带，换机位后只作局部观察。",
-      "check": "移动零件后不能照搬旧近景。核对两侧门铰角、遮挡、焦平面和构图边界。报告未匹配的透视，不可将取景误差解释为实物公差。将座椅、门饰、仪表的同名旋钮按总成分开。机位变更时重拍原视角和该零件的交叉视角。",
+      "check": "移动零件后不能照搬旧近景。核对两侧门铰角、遮挡、焦平面和构图边界。报告未匹配的透视，不可将取景误差解释为实物公差。将座椅、门饰、仪表的同名旋钮按总成分开。机位变更时重拍原视角和该零件的交叉视角。同一方向盘区域复核高光截断，交叉检查针脚、刻度和木饰暗部。补拍条件与原片分列。",
       "source": [
         "detail.cabin_frame"
       ],
@@ -988,6 +1135,90 @@
       ],
       "examples": [
         "https://newsroom.rolls-roycemotorcars.com/asset/9cd363c0-e40d-4370-b297-ffe4acf3835a/P90462865_highRes_rolls-royce-phantom-"
+      ]
+    },
+    "light_readback": {
+      "rule": "light",
+      "labels": [],
+      "repair": "先比较各灯组对测区的贡献，再调世界环境、光源与漫反射板。只用估计值选择下一轮物理布光。换环境库后，先核对天空和地面贴图的分辨率、颜色编码与节点连接，再决定是否需要改清漆或金属粗糙度。",
+      "check": "保存后重开，逐层核对活动输出、光源能量、反光板颜色、打包贴图摘要、像素尺寸和色彩空间。核对生效节点的连接数，用同一机位完整复渲，分开记录轻量和高清外景的倒影。逐个检查进入反射的场外物件。核对邻车位置、光泽可见性与材质，车身测点一致时也要查场地。",
+      "source": [
+        "detail.light_readback"
+      ],
+      "views": [
+        "main",
+        "alternate",
+        "wing_reflection"
+      ]
+    },
+    "return_clearance": {
+      "rule": "views",
+      "labels": [],
+      "repair": "反光板进入侧面或车门画面时，先调整距离、朝向和宽高。保持同一物体参与照明与反射。",
+      "check": "在整条相机路径上检查反光板的投影，包括边界划过画幅而顶点全部在画幅外的情况。位置变化后再验开门与关闭两个方向。",
+      "source": [
+        "detail.return_clearance"
+      ],
+      "views": [
+        "main",
+        "opened",
+        "rear",
+        "seat"
+      ]
+    },
+    "vane_separation": {
+      "rule": "material",
+      "labels": [],
+      "repair": "分开调格栅回折面、纵向磨纹和抛光唇口。共享材质先分离，避免把亮度变化带给其余金属。",
+      "check": "同看格栅暗缝、整体色、亮边分位数与上段过亮占比。深色回折不应抹掉唇口的高光，改变前沿截面后需重查相交。",
+      "source": [
+        "detail.vane_separation"
+      ],
+      "views": [
+        "main",
+        "brightwork"
+      ]
+    },
+    "air_path": {
+      "rule": "inlet",
+      "labels": [],
+      "repair": "上、中央和侧下方进气口分开调。用实物高度区分腔底与翻边，保留孔壁连通和传感器后的空间。",
+      "check": "三个位置各查亮度 P50 和 P95。窄亮边对材质、布光与采样波动敏感，必须复渲，不能用腔底中位数抵消。",
+      "source": [
+        "detail.air_path"
+      ],
+      "views": [
+        "main",
+        "intake_detail",
+        "lamp"
+      ]
+    },
+    "repeat_frame": {
+      "rule": "registration",
+      "labels": [],
+      "repair": "先用原场景和固定种子复拍，再在新场景用同一作业复拍。禁止通过换曝光、换取样范围或择帧隐藏回退。核对像素滤波宽度和采样下限，用单变量对照区分反射变化与细边采样差。",
+      "check": "逐项保留两次读数、阈值方向和原始量纲。接近重复波动时报告差异，复测若越过基准就返回对应工序。",
+      "source": [
+        "detail.repeat_frame"
+      ],
+      "views": [
+        "main",
+        "alternate"
+      ]
+    },
+    "wheel_isolation": {
+      "rule": "wheel",
+      "labels": [],
+      "repair": "轮胎外观改变时比对侧壁、轮心盖几何与活动材质。锁定新车，用先前的环境做独立照明对照，另保留新光下的实测。",
+      "check": "分开查 16 处胎壁和 4 类轮圈金属。保护上次恢复的五处，同时报告相对上版增长的误差。照明对照不能取代当前场景的检查。",
+      "source": [
+        "detail.wheel_isolation"
+      ],
+      "views": [
+        "main",
+        "wheel",
+        "tread",
+        "rear_wheel"
       ]
     }
   }
