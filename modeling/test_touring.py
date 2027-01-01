@@ -396,6 +396,13 @@ class Readout(unittest.TestCase):
         )
         for term in ("tyre", "speaker", "门把手邻域", "upholstery"):
             self.assertIn(term, result.stdout)
+        # The detailed plan now exceeds the old tail window. Check the full
+        # interface and require every component with its own ordered views.
+        lines = result.stdout.splitlines()
+        for name, details in api["BOOK"]["fieldwork"].items():
+            label = "、".join(details["labels"]) or details["rule"]
+            header = f'[{name}] {label}  需核对 {"、".join(details["views"])}'
+            self.assertEqual(lines.count(header), 1, name)
 
 
 class WorkshopLessons(unittest.TestCase):

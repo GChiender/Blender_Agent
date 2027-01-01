@@ -3,11 +3,50 @@ import hashlib
 import json
 from pathlib import Path
 import sys
-import bpy
 import numpy as np
 
 
-def picture(path, *, reference=False, swatches=None):
+def measure_wheel(rgb, shape, masks):
+    """Measure caller-supplied RGB display codes, with rows in input order.
+
+    Bind indices to their own frame dimensions. A matching shape alone
+    cannot verify crop, camera pose or physical registration.
+    """
+    if rgb.ndim != 3 or rgb.shape[2] != 3 or tuple(shape) != rgb.shape[:2]:
+        raise ValueError("Mismatched sample grid")
+    if not isinstance(masks, dict) or not masks:
+        raise ValueError("No regions")
+    result = {}
+    for name, parts in masks.items():
+        if not isinstance(parts, (tuple, list)) or len(parts) not in (1, 12):
+            raise ValueError("Use one tyre region or twelve metal sectors")
+        values = []
+        for i in range(len(parts)):
+            site = parts[i]
+            if not isinstance(site, tuple) or len(site) != 2:
+                raise ValueError("Expected row and column indices")
+            yy, xx = map(np.asarray, site)
+            if (yy.ndim != 1 or not len(yy) or xx.shape != yy.shape
+                    or yy.dtype.kind not in "iu" or xx.dtype.kind not in "iu"
+                    or yy.min() < 0 or xx.min() < 0
+                    or yy.max() >= rgb.shape[0] or xx.max() >= rgb.shape[1]):
+                raise ValueError("Invalid or out-of-bounds sampling indices")
+            if not np.isfinite(rgb[yy, xx]).all():
+                raise ValueError("Non-finite sample")
+            # Keep the two display-code conventions separate.
+            code16 = np.rint(rgb[yy, xx].clip(0., 1.) * 65535.)
+            if len(parts) == 1:
+                y = (code16.astype(np.float32) / 257.) @ np.array([.2126, .7152, .0722])
+                values = np.percentile(y, (10, 50, 90)).tolist()
+            else:
+                y = (code16.astype(np.float64) / 257.) @ np.array([.213, .715, .072])
+                values.append(float(np.median(y)))
+        result[name] = values
+    return result
+
+
+def picture(path, *, reference=False, swatches=None, wheel=None):
+    import bpy
     with path.open("rb") as f:
         sig = f.read(8)
     if not (sig == b"\x89PNG\r\n\x1a\n" or reference and sig.startswith(b"\xff\xd8\xff")):
@@ -30,6 +69,8 @@ def picture(path, *, reference=False, swatches=None):
         for lo in range(0, h, 128):
             code.update(np.rint(rgb[lo:lo+128].clip(0., 1.)*65535).astype("<u2").tobytes())
         meta = dict(pixels=[w, h], rgb=code.hexdigest())
+        if wheel is not None:
+            meta["wheel"] = measure_wheel(rgb, wheel["shape"], wheel["masks"])
         if swatches:
             if swatches["pixels"] != [w, h]:
                 raise ValueError("Unregistered image dimensions.")
@@ -58,6 +99,7 @@ def picture(path, *, reference=False, swatches=None):
 
 
 def movie(path):
+    import bpy
     with path.open("rb") as f:
         if f.read(8)[4:] != b"ftyp":
             raise ValueError("Expected an MP4")
@@ -71,6 +113,7 @@ def movie(path):
 
 
 if __name__ == "__main__":
+    import bpy
     if not bpy.app.background or bpy.data.filepath:
         raise ValueError("Factory session required.")
     roles = json.loads(sys.argv[sys.argv.index("--")+1])

@@ -5,7 +5,9 @@ A local, stateless runner uses the same decision functions without extra package
 """
 from __future__ import annotations
 import argparse
+from functools import cache
 import hashlib
+import importlib.util
 import json
 import math
 from pathlib import Path
@@ -53,6 +55,7 @@ class Request(TypedDict, total=False):
     model_sha256: str
     cards: dict[str, str]
     photo_samples: dict
+    wheel_samples: dict
     details: list[str]
 
 
@@ -88,6 +91,7 @@ class Result(TypedDict, total=False):
     library: dict
     unavailable: list[str]
     comparison: dict
+    wheel_comparison: dict
     fieldwork: dict[str, dict]
 
 
@@ -139,6 +143,11 @@ def closeups(state: State) -> dict:
 
 def catalogue(state: State) -> dict:
     asset = state["asset"]
+    if "wheel_samples" in state and asset != "car":
+        raise ValueError("轮区实拍对照仅适用于汽车。")
+    # Readings alone request a comparison but supply no physical checks.
+    defaults = {"observations": {}} if "wheel_samples" in state and "observations" not in state else {}
+    state = {**defaults, **state}
     if asset not in ASSETS or type(state.get("motion", False)) is not bool:
         raise ValueError("未知资产或动作类型。")
     topics = state.get("focus", [])
@@ -168,8 +177,8 @@ def catalogue(state: State) -> dict:
                 raise ValueError("近景记录缺少验收范围。")
     craft = BOOK["fieldwork"] if asset == "car" else {}
     return dict(rules=rules, fieldwork=craft, pipeline=stages, unrequested=unrequested, route=["catalogue"], failed=[], missing=[],
-                findings={}, diagnosis=[], comparison={}, source=state.get("model_sha256", ""),
-                **lookup(rules, state.get("cards"), asset))
+                findings={}, diagnosis=[], comparison={}, wheel_comparison={}, source=state.get("model_sha256", ""),
+                **defaults, **lookup(rules, state.get("cards"), asset))
 
 
 def validate_counts(detail):
@@ -391,12 +400,36 @@ def reconcile(state: State) -> dict:
                 row["method"] = item["repair"] + item["check"]
                 break
     failed = set(state["failed"]) | {rows[k]["rule"] for k in problems}
-    ordered = [k for stage in state["pipeline"] for k, v in state["rules"].items()
-               if k in failed and v["stage"] == stage]
     comp.update(regions=rows, anchor_ev=exposure, targets=targets, unresolved=unresolved,
                 ties=[k for k in targets if rows[k]["delta"] == 0], new_regressions=regressions,
                 weaker_than_anchor=[k for k,v in rows.items() if v["change_from_anchor"] > 0])
-    return dict(comparison=comp, failed=ordered, route=state["route"]+["reconcile"])
+    return dict(comparison=comp, failed=ordered_rules(state, failed), route=state["route"]+["reconcile"])
+
+
+def ordered_rules(state, keys):
+    return [k for stage in state["pipeline"] for k, v in state["rules"].items()
+            if k in keys and v["stage"] == stage]
+
+
+@cache
+def wheel_tools():
+    # Load by explicit path under python -I. Older cases need no wheel helper.
+    spec = importlib.util.spec_from_file_location("wheel_review", HERE / "wheel_review.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def wheel_review(state: State) -> dict:
+    result = wheel_tools().compare(state["wheel_samples"], state["fieldwork"])
+    result["pixels_checked"] = False  # Numeric input alone does not verify any image.
+    failed, missing = set(state["failed"]), set(state["missing"])
+    if result["unresolved"] or result["new_regressions"]:
+        failed.add("wheel")
+    if result["missing"]:
+        missing.add("wheel")
+    return dict(wheel_comparison=result, failed=ordered_rules(state, failed),
+                missing=ordered_rules(state, missing), route=state["route"] + ["wheel_review"])
 
 
 def dispatch(state: State) -> str:
@@ -412,6 +445,8 @@ def dispatch(state: State) -> str:
         return "compare"
     if state["route"][-1] == "compare" and {"anchor", "anchor_ev"} & state["photo_samples"].keys():
         return "reconcile"
+    if "wheel_samples" in state and state["route"][-1] != "wheel_review":
+        return "wheel_review"
     if state["failed"]:
         return "repair_" + state["rules"][state["failed"][0]]["stage"]
     return "collect" if state["missing"] else "review"
@@ -445,6 +480,7 @@ def outcome(status: str):
                    "collect": "补证据。" + rule["inspect"],
                    "review": "已有记录未发现缺陷。请对照实物查看主图、第二机位与原寸局部，另做审美判断。"}
         attention = state.get("comparison", {}).get("attention", [])
+        attention = attention + state["wheel_comparison"].get("weaker_than_anchor", [])
         if attention:
             message["review"] = "先看对照偏差增大的区域（" + "、".join(attention[:3]) + "）。" + message["review"]
         actions = []
@@ -480,7 +516,9 @@ def outcome(status: str):
                 action["details"] = details
                 action["sources"] = list(dict.fromkeys(action["sources"] + [
                     ref for d in details for ref in state["fieldwork"][d]["source"]]))
-        if status == "collect" and actions and actions[0].get("details"):
+            if problem == "wheel" and state["wheel_comparison"]:
+                wheel_tools().add_action(actions[-1], state["wheel_comparison"], state["fieldwork"])
+        if status == "collect" and actions and (actions[0].get("details") or actions[0].get("wheel_regions")):
             message[status] = "补证据。" + actions[0]["instruction"]
         if status == "repair" and actions:
             message[status] = actions[0]["instruction"]
@@ -509,7 +547,8 @@ class LocalReview:
             if step in STAGES:
                 state.update(inspect(step)(state))
             else:
-                visit = {"closeups": closeups, "compare": compare_photos, "reconcile": reconcile}[step]
+                visit = {"closeups": closeups, "compare": compare_photos, "reconcile": reconcile,
+                         "wheel_review": wheel_review}[step]
                 state.update(visit(state))
         state.update(outcome(step)(state))
         return {k: state[k] for k in Result.__annotations__ if k in state}
@@ -527,13 +566,16 @@ def build_graph():
     fixes = ["repair_" + stage for stage in STAGES]
     g.add_node("compare", compare_photos)
     g.add_node("reconcile", reconcile)
-    g.add_conditional_edges("compare", dispatch, ["reconcile", *fixes, "collect", "review"])
-    g.add_conditional_edges("reconcile", dispatch, [*fixes, "collect", "review"])
+    g.add_node("wheel_review", wheel_review)
+    ends = [*fixes, "collect", "review"]
+    g.add_conditional_edges("compare", dispatch, ["reconcile", "wheel_review", *ends])
+    g.add_conditional_edges("reconcile", dispatch, ["wheel_review", *ends])
+    g.add_conditional_edges("wheel_review", dispatch, ends)
     for i, stage in enumerate(STAGES):
         g.add_node(fixes[i], repair_stage(stage))
         g.add_edge(fixes[i], "repair")
         g.add_node(stage, inspect(stage))
-        targets = [*fixes, "compare", "collect", "review"] if stage == "render" else [STAGES[i+1]]
+        targets = ["compare", "wheel_review", *ends] if stage == "render" else [STAGES[i+1]]
         if stage == "lighting":
             targets.append("render")
         g.add_conditional_edges(stage, dispatch, targets)
@@ -789,6 +831,9 @@ def verify_profile(report, bound, paths, case):
 def load_case(case_path: Path) -> Request:
     """Read data only. Refuse to combine reports across revisions or across different shots."""
     case = read_json(case_path)
+    if isinstance(case, dict) and (
+            "wheel_samples" in case or "wheel_samples" in (case.get("files") or {})):
+        raise ValueError("轮区样例仅用于内存对照，不能用来证明提交文件已核验。")
     details = detail_scope(case)
     root = case_path.parent
     bound, paths = {}, {}

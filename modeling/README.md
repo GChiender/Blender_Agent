@@ -138,3 +138,11 @@ python3 -B modeling/build.py modeling/celadon.json ../celadon-study --resolution
 本工具沿用 JARVIS 的回转截面建模思路，在这里独立完成轮廓检查、解析体积计算、参数网格生成和几何回读。所需代码都在本仓库内。[建模入口](build.py)负责规范化和输出保护，[Blender 驱动](revolve.py)生成器身、内腔、釉面与贴图，并在另一次 Blender 进程内复核工程。所有尺寸以毫米输入，Blender 场景使用米。
 
 运行 `python3 -B -m unittest -v modeling.test_profile` 复核数值、实际 Blender 构建、导出、贴图和旧文件保护。使用已安装 NumPy 和 Pillow 的 Python 加上 `modeling.test_photo` 可复核照片轮廓拟合。
+
+## 轮胎和轮圈怎样分开复核
+
+同一视角下，胎壁暗部和亮边可能同时变化。对橡胶区分别计算亮度的第 10、50、90 百分位与参考值之差，再取三个绝对值的平均。对金属区先按十二个扇区计算中位亮度，再取各扇区绝对误差的中位数。不要把两种误差合成一个分数。
+
+[合成用例](test_wheel_review.py)用四组输入演示怎样逐区比较。参考值放在 `reference`，较早版本、上次版本和当前版本分别对应 `prior`、`anchor`、`main`。如果上次误差大于较早版本，当前只有严格低于较早版本才算改善。另列追平、新增退步和缺失的读数。
+
+[取样函数](media_probe.py)按输入数组顺序接收行列下标，调用方应提供对应的图像尺寸和同一机位下的配准结果。核对尺寸无法排除裁切和视角变化。[轮区对照](wheel_review.py)可通过 `graph.invoke` 在内存中接收 `wheel_samples`。合成样例和数值对照不会证明图像来源、装配质量或几何尺寸。运行 `python3 -m unittest discover -s modeling -p 'test_wheel_review.py' -v` 可在安装 NumPy 的环境中复算，无需启动 Blender。
