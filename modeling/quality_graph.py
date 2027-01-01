@@ -56,6 +56,7 @@ class Request(TypedDict, total=False):
     cards: dict[str, str]
     photo_samples: dict
     wheel_samples: dict
+    wheel_pixels_checked: bool
     details: list[str]
 
 
@@ -270,6 +271,7 @@ def verify_lineage(case, bound, paths):
             raise ValueError(f"前次交付的 {name} 与本次复验不匹配。")
     if len({bound[k] for k in ("prior_model", "anchor_model", "model")}) != 3:
         raise ValueError("需要三个不同的模型版本。")
+    return old
 
 
 def photo_spec(bound, paths):
@@ -302,9 +304,13 @@ def photo_spec(bound, paths):
     versions = {"main": "model", "prior": "prior_model"}
     if "anchor" in paths:
         versions["anchor"] = "anchor_model"
+    if "wheel_prior" in paths:
+        versions["wheel_prior"] = "wheel_prior_model"
     for role, source in versions.items():
         stamp = read_json(paths[role+"_job"])
         job = stamp["job"]
+        if "wheel_prior" in versions and role != "prior":
+            wheel_tools().validate_shot(role, job)
         if (bound[role] != stamp["png_sha256"] or bound[source] != job["sha256_source"]
                 or job["pixels"] != size or job["camera"] != recipe["camera"]
                 or type(job["frame"]) is not int or type(job["exposure"]) not in (float, int)
@@ -316,9 +322,9 @@ def photo_spec(bound, paths):
             raise ValueError(f"对照帧或姿态不同 {key}")
     if "anchor" in jobs:
         for key in ("exposure", "samples_limit", "threshold", "depth", "renderer_sha256"):
-            if jobs["main"].get(key) != jobs["anchor"].get(key):
+            if any(jobs["main"].get(key) != jobs[k].get(key) for k in ("anchor", "wheel_prior") if k in jobs):
                 raise ValueError(f"复拍设置变化 {key}")
-    return dict(recipe=recipe, **{k+"_ev": j["exposure"] for k,j in jobs.items()})
+    return dict(recipe=recipe, **{k+"_ev": j["exposure"] for k,j in jobs.items() if k != "wheel_prior"})
 
 
 def compare_photos(state: State):
@@ -420,9 +426,29 @@ def wheel_tools():
     return module
 
 
+class _DecodedWheelSamples(dict):
+    """Keep an in-process record of the sampled image values and their source.
+
+    Plain JSON from a caller cannot carry this marker. Replacing observations
+    after load_case, copying them as numbers alone or changing the model ID
+    must not credit the new values with the original comparison.
+    """
+    def __init__(self, samples, model):
+        super().__init__(samples)
+        self.model = model
+        self.snapshot = json.dumps(samples, sort_keys=True, allow_nan=False)
+
+    def matches(self, model):
+        return self.model == model and self.snapshot == json.dumps(self, sort_keys=True, allow_nan=False)
+
+
 def wheel_review(state: State) -> dict:
     result = wheel_tools().compare(state["wheel_samples"], state["fieldwork"])
-    result["pixels_checked"] = False  # Numeric input alone does not verify any image.
+    readings = state["wheel_samples"]
+    result["pixels_checked"] = (
+        isinstance(readings, _DecodedWheelSamples) and readings.matches(state.get("model_sha256"))
+        and not result["missing"]
+    )
     failed, missing = set(state["failed"]), set(state["missing"])
     if result["unresolved"] or result["new_regressions"]:
         failed.add("wheel")
@@ -612,13 +638,13 @@ def read_json(path: Path) -> dict:
     return obj
 
 
-def verify_media(bound, paths, details=()):
+def verify_media(bound, paths, details=(), wheel_samples=None):
     comparison = photo_spec(bound, paths)
     # details selects the inspections that must be present. Every supplied
     # shot still has to decode and belong to this model, even in older cases.
     shots = {role for lesson in BOOK["fieldwork"].values() for role in lesson["views"]}
     shots.update(("main", "alternate", "movie", "prior", "anchor", "rear", "tread", "lounge", "cockpit",
-                  "belt", "armrest", "dash"))
+                  "belt", "armrest", "dash", "wheel_prior", "fascia", "folds", "sidewall"))
     for key in sorted(shots):
         if key + "_job" in paths and key not in paths:
             raise ValueError(f"缺少 {key} 对应的画面。")
@@ -631,8 +657,15 @@ def verify_media(bound, paths, details=()):
     executable = shutil.which("blender")
     if not executable:
         raise ValueError("核对实渲图和影片需安装 Blender。")
+    # Only this registered study has a bundled grid. Other vehicles need
+    # their own registration and must not inherit this one's pixel check.
+    pinned = wheel_samples is not None and (
+        bound.get("anchor_model") == "6c93ca21dbe25b991b42ccc8f6b583582ad0d89d385439eb0dc69df1cd507413"
+        or bound.get("wheel_calibration") == "c7f139bcc43ae83c6c0004e697f2b07b18ad8ab830a822d74fcb42106b8a7c58"
+    )
+    flags = ["--registered-wheels"] if pinned else []
     result = subprocess.run([executable, "-b", "--factory-startup", "--offline-mode", "-Y", "-t", "3",
-                             "--python-exit-code", "1", "-P", HERE/"media_probe.py", "--", json.dumps(roles), "--samples"],
+                             "--python-exit-code", "1", "-P", HERE/"media_probe.py", "--", json.dumps(roles), "--samples", *flags],
                             input=json.dumps(comparison.get("recipe", {})), capture_output=True, text=True, timeout=240)
     lines = [line[8:] for line in result.stdout.splitlines() if line.startswith("DECODED ")]
     if result.returncode or len(lines) != 1:
@@ -640,6 +673,20 @@ def verify_media(bound, paths, details=()):
     decoded = json.loads(lines[0])
     if set(decoded) != set(roles):
         raise ValueError("未解码全部输入。")
+    if pinned:
+        for role, label in (("reference", "reference"), ("wheel_prior", "prior"),
+                            ("anchor", "anchor"), ("main", "main")):
+            values = decoded[role].get("wheel", {})
+            expected = wheel_samples.get(label, {})
+            if set(values) != set(wheel_tools().SITES):
+                raise ValueError(f"轮区像素未完整解码 {role}")
+            for site, numbers in expected.items():
+                measured = values[site]
+                if len(measured) != len(numbers) or not all(
+                    abs(v - w) <= 1e-9 for v, w in zip(measured, numbers)
+                ):
+                    raise ValueError(f"轮区像素与报告不符 {role} {site}")
+        comparison["wheel_pixels_checked"] = True
     cameras, images = set(), set()
     for role, meta in decoded.items():
         if digest(paths[role]) != bound[role]:
@@ -658,6 +705,10 @@ def verify_media(bound, paths, details=()):
         if meta["rgb"] in images:
             raise ValueError("同一像素内容不能代替对照版本、另一机位或实拍。")
         images.add(meta["rgb"])
+        if role == "wheel_prior":
+            if meta["pixels"] != comparison["recipe"]["pixels"]:
+                raise ValueError("轮区基准图画幅不匹配。")
+            continue
         if role not in ("reference", "prior", "anchor"):
             record = read_json(paths[role+"_job"])
             job = record["job"]
@@ -831,9 +882,8 @@ def verify_profile(report, bound, paths, case):
 def load_case(case_path: Path) -> Request:
     """Read data only. Refuse to combine reports across revisions or across different shots."""
     case = read_json(case_path)
-    if isinstance(case, dict) and (
-            "wheel_samples" in case or "wheel_samples" in (case.get("files") or {})):
-        raise ValueError("轮区样例仅用于内存对照，不能用来证明提交文件已核验。")
+    if "wheel_samples" in case:
+        raise ValueError("命令行须通过 files.wheel_samples 提供路径和文件摘要。")
     details = detail_scope(case)
     root = case_path.parent
     bound, paths = {}, {}
@@ -882,8 +932,23 @@ def load_case(case_path: Path) -> Request:
                     and report.get("capabilities", {}).get(key) != required):
                 observations[key].append(dict(tested=0, bad=0, report=record.name,
                                               note=f"旧检测未覆盖 {required}，需要重新检查。"))
-    verify_lineage(case, bound, paths)
-    samples = verify_media(bound, paths, details)
+    old = verify_lineage(case, bound, paths)
+    extra = {}
+    if {"wheel_samples", "wheel_prior", "wheel_prior_job", "wheel_prior_model", "wheel_calibration"} & paths.keys():
+        if case["asset"] != "car":
+            raise ValueError("轮区实拍对照仅适用于汽车。")
+        extra["wheel_samples"] = wheel_tools().load_samples(bound, paths, old, read_json)
+    samples = verify_media(bound, paths, details, extra.get("wheel_samples"))
+    if "wheel_samples" in extra:
+        extra["wheel_pixels_checked"] = samples.pop("wheel_pixels_checked", False)
+        if extra["wheel_pixels_checked"]:
+            extra["wheel_samples"] = _DecodedWheelSamples(extra["wheel_samples"], model)
+        # The decoder rechecks the images. Recheck the remaining wheel evidence
+        # as well, in case a model or its report changed during the decode.
+        images = {"reference", "wheel_prior", "anchor", "main"}
+        for name in sorted((wheel_tools().INPUTS | {"wheel_samples"}) - images):
+            if digest(paths[name]) != bound[name]:
+                raise ValueError(f"{name} 在检查期间变化。")
     config = read_json(paths["profile"]) if "profile" in paths else {}
     if bore_plans(config) and not has_profile_report:
         observations.setdefault("vent_fit", []).append(dict(tested=0, bad=0, note="缺少对应测站的孔内及孔壁记录。"))
@@ -891,7 +956,7 @@ def load_case(case_path: Path) -> Request:
         # Absence of a report is missing evidence when the job requested a band.
         observations.setdefault("livery", [])
     return Request(photo_samples=samples, details=details, asset=case["asset"], motion=case["motion"], model_sha256=model,
-                   observations=observations, focus=case.get("focus", []))
+                   observations=observations, focus=case.get("focus", []), **extra)
 
 
 def read_cards(db: Path) -> dict[str, str]:
@@ -1303,6 +1368,9 @@ def main() -> int:
                 status = "优先看" if row["delta"] > 0 else "对照"
                 mid = f'{row["anchor_error"]:.4f} → ' if history else ""
                 print(f'[{status}] {label}  {unit} 偏差 {row["prior_error"]:.4f} → {mid}{row["main_error"]:.4f}  {row["inspect"]}')
+        if result["wheel_comparison"]:
+            for line in wheel_tools().summary(result["wheel_comparison"]):
+                print(line)
         lib = result["library"]
         if lib["status"] == "loaded":
             print(f'本次关联 {lib["selected"]} 张知识卡，已归类 {lib["routed"]}/{lib["total"]} 张。')

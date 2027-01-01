@@ -16,3 +16,15 @@ studies/phantom-touring/*.json text eol=lf
 studies/phantom-touring/*.blend -diff -text
 studies/phantom-touring/*.mp4 -diff -text
 studies/phantom-touring/images/*.jpg -diff -text
+
+# Keep the reviewed Parade recipe, measurement grid and studio payload portable.
+modeling/touring/parade/*.py text eol=lf
+modeling/touring/parade/*.json text eol=lf
+modeling/wheel_sites.npz -diff -text
+studies/phantom-parade/*.py text eol=lf
+studies/phantom-parade/*.json text eol=lf
+studies/phantom-parade/*.blend -diff -text
+studies/phantom-parade/*.mp4 -diff -text
+studies/phantom-parade/SHA256SUMS text eol=lf
+studies/phantom-parade/README.md text eol=lf
+studies/phantom-parade/images/*.jpg -diff -text

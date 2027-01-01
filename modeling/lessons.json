@@ -719,7 +719,7 @@
       "rule": "views",
       "labels": [],
       "repair": "复查镜头的投影模式、位置、传感器和近远裁剪距离。近景按实际工作距离对焦，必要时移动相机避开遮挡。拒收旧模型的图像、作业和不成对的附件。",
-      "check": "逐机位检查焦距、光圈、景深、最先命中、门角、样本上限与输出画幅。所有部件保持可渲染，核对另存重开后的实物读数和图片来源。",
+      "check": "逐机位检查焦距、光圈、景深、最先命中、门角、样本上限与输出画幅。所有部件保持可渲染，核对另存重开后的实物读数和图片来源。新增机位也要验证图像解码、作业来源与唯一性，副图和可选微距不能借用主图的记录。",
       "source": [
         "detail.optical_gate"
       ],
@@ -751,6 +751,243 @@
       "views": [
         "main",
         "alternate"
+      ]
+    },
+    "upper_lands": {
+      "rule": "wheel",
+      "labels": [
+        "upper"
+      ],
+      "repair": "先把胎圈配准与原画框分开。用曲面射线区分压字托底、外胎肩与胎冠。保护接地和胎圈，在沟底、沟壁、磨平的花纹块上分别还原反光。",
+      "check": "记录前轮上段 P10、P50、P90。避免只调平均亮度而丢失沟底和花纹块的对比，同时检查印字区与胎肩原画框。",
+      "source": [
+        "detail.upper_lands"
+      ],
+      "views": [
+        "main",
+        "tread",
+        "wheel"
+      ]
+    },
+    "tread_walls": {
+      "rule": "wheel",
+      "labels": [
+        "shoulder"
+      ],
+      "repair": "核对轮胎截面和每个花纹块的沟宽。先看弧面法线，再根据实际沟壁深度分配橡胶微表面，沿肩部圆角渐变，避开着地面。",
+      "check": "分别比较胎肩、上段和外周中段的分位误差，在近景看沟口遮蔽、形态延续、细碎亮边与压地变形。",
+      "source": [
+        "detail.tread_walls"
+      ],
+      "views": [
+        "main",
+        "wheel",
+        "tread"
+      ]
+    },
+    "side_mould": {
+      "rule": "wheel",
+      "labels": [
+        "front_panel"
+      ],
+      "repair": "沿字标两侧的不同模具嵌片检查肋向。把已有边界内的压纹表面与凹处区分开，反射切线绕轮轴，防止一整块侧壁高光发灰。",
+      "check": "联查前侧胎壁、上缘肋条、接地前缘。换成斜视近景验证肋条、字标和轮圈唇口。检查共享材质是否改变了后轮。检查切线的类型、输入与输出坐标系，固定在实物表面。使用相同标定复读像素，与分区报告逐个核对。",
+      "source": [
+        "detail.side_mould"
+      ],
+      "views": [
+        "wheel",
+        "tread"
+      ]
+    },
+    "rear_dressing": {
+      "rule": "wheel",
+      "labels": [
+        "rear_lower"
+      ],
+      "repair": "确认后胎的实际宽度、胎圈和整条胎壁的压纹相位。斜视下优先检查切线、面漆和环境倒影。按后轴两侧轮辋建立同一表面工艺。",
+      "check": "用后轮自身的标志点和四个分区复核。分别报告下段、底部、侧面与顶部。新视角下的掠射反光不能用前轮画面代替。",
+      "source": [
+        "detail.rear_dressing"
+      ],
+      "views": [
+        "main",
+        "rear_wheel"
+      ]
+    },
+    "floating_badge": {
+      "rule": "wheel",
+      "labels": [
+        "centre"
+      ],
+      "repair": "单独校验轮心盖抛光、暗色漆碗、亮边、嵌线和双 R 字面的反射。分离辐面和饰盖粗糙度。保留徽标方向和背后安装间隙。",
+      "check": "比较同一组十二扇区的亮度中位数相对实拍的绝对差中位数。再看嵌件、辐面与切削倒角，勿以较亮的一面补偿暗面。抛光方向按轮心局部径向与切向计算，用斜角和侧光复查黑釉、浮雕与镶边。",
+      "source": [
+        "detail.floating_badge"
+      ],
+      "views": [
+        "main",
+        "hub_detail",
+        "wheel"
+      ],
+      "examples": [
+        "https://newsroom.rolls-roycemotorcars.com/asset/62b09496-1741-44da-b560-d07f6bcd978f/P90462861_highRes_rolls-royce-phantom-"
+      ]
+    },
+    "reference_class": {
+      "rule": "registration",
+      "labels": [],
+      "repair": "先核车型发布版、轴距、左右舵、座位与选装。核对同车相册和车型标识，只迁移适用的局部特征。",
+      "check": "追踪来源和适用部位。区分右舵局部图、左舵全景与标轴后排，可收扶手不能证明核定座位数。",
+      "source": [
+        "detail.reference_class"
+      ],
+      "views": [
+        "seat",
+        "saloon_match",
+        "cockpit"
+      ],
+      "examples": [
+        "https://www.nicb.org/sites/default/files/2023-06/2023%20Passenger%20Vehicle%20Identification%20Manual.pdf#page=96",
+        "https://www.chicagomotorcars.com/2023-rolls-royce-phantom-bespoke-interior-audio-rear-theatre-shooting-star-headliner-msrp-688k-c-11597/"
+      ]
+    },
+    "cushion_form": {
+      "rule": "seat_contact",
+      "labels": [],
+      "repair": "对照两幅宽红靠背、小嵌片、连续前唇和分片头枕。核对中央嵌缝相对两侧的实际凹度，再投射压线。",
+      "check": "检查两侧头枕、软垫轮廓和滚边。核对点、段中点和针数，再排除线迹被邻面遮没。检查求值封口与反向面。",
+      "source": [
+        "detail.cushion_form"
+      ],
+      "views": [
+        "saloon_match",
+        "upholstery",
+        "lounge"
+      ],
+      "examples": [
+        "https://newsroom.rolls-roycemotorcars.com/asset/9cd363c0-e40d-4370-b297-ffe4acf3835a/P90462865_highRes_rolls-royce-phantom-"
+      ]
+    },
+    "fold_arm": {
+      "rule": "seat_contact",
+      "labels": [],
+      "repair": "先确定中央扶手的底部支承，再绕弧形端面收口。保留黑亮盖、下银边、座形分段按键。",
+      "check": "侧看五个控件及座形两件的相对倾角。前看黑盖、接缝和镀铬释放键。校验底垫支承与左右软包。切面后若顶点序号变化，先验证一一映射与有向面环，再按生成顺序复算原点和材料分配。缝线按新轮廓的弧长和针距核对。",
+      "source": [
+        "detail.fold_arm"
+      ],
+      "views": [
+        "saloon_match",
+        "armrest"
+      ],
+      "examples": [
+        "https://newsroom.rolls-roycemotorcars.com/asset/9cd363c0-e40d-4370-b297-ffe4acf3835a/P90462865_highRes_rolls-royce-phantom-",
+        "https://www.chicagomotorcars.com/2023-rolls-royce-phantom-bespoke-interior-audio-rear-theatre-shooting-star-headliner-msrp-688k-c-11597/"
+      ]
+    },
+    "coach_direction": {
+      "rule": "small_parts",
+      "labels": [],
+      "repair": "用 B 柱、C 柱和门铰链还原车身方向。打开的对开门须回到关门姿态再排声网、内拉手与开关台。",
+      "check": "按车头到车尾核对小高网、大低网、内拉手。前门开关靠前，后门开关靠后。量握柄背面净空并检查随门运动。",
+      "source": [
+        "detail.coach_direction"
+      ],
+      "views": [
+        "front_door",
+        "speaker",
+        "opened"
+      ],
+      "examples": [
+        "https://newsroom.rolls-roycemotorcars.com/asset/9cd363c0-e40d-4370-b297-ffe4acf3835a/P90462865_highRes_rolls-royce-phantom-",
+        "https://www.chicagomotorcars.com/2023-rolls-royce-phantom-bespoke-interior-audio-rear-theatre-shooting-star-headliner-msrp-688k-c-11597/"
+      ]
+    },
+    "speaker_fringe": {
+      "rule": "vent_fit",
+      "labels": [],
+      "repair": "保持孔位和实肋的相对坐标，随整片声网移动测站。把装饰圈及邻件并入射线检测，在内切孔喉范围内增加近边测点。",
+      "check": "除了每孔五次穿透和一次肋命中，还要查最外圈孔靠饰环方向。中心通光不能排除装车后的近边遮挡。",
+      "source": [
+        "detail.speaker_fringe"
+      ],
+      "views": [
+        "speaker",
+        "front_door"
+      ],
+      "examples": [
+        "https://www.chicagomotorcars.com/2023-rolls-royce-phantom-bespoke-interior-audio-rear-theatre-shooting-star-headliner-msrp-688k-c-11597/",
+        "https://newsroom.rolls-roycemotorcars.com/asset/9cd363c0-e40d-4370-b297-ffe4acf3835a/P90462865_highRes_rolls-royce-phantom-"
+      ]
+    },
+    "gauges": {
+      "rule": "small_parts",
+      "labels": [],
+      "repair": "先核左右舵和当地单位，再校三表、温度和油量双针、盘心标记与挡位显示。显示屏只复原单个时刻的内容。",
+      "check": "保持各轴线。量标记和指针最高点至表镜内侧的净距，斜视复查表镜、数字和指针的遮挡。",
+      "source": [
+        "detail.gauges"
+      ],
+      "views": [
+        "cockpit",
+        "dials"
+      ],
+      "examples": [
+        "https://www.chicagomotorcars.com/2023-rolls-royce-phantom-bespoke-interior-audio-rear-theatre-shooting-star-headliner-msrp-688k-c-11597/"
+      ]
+    },
+    "registers": {
+      "rule": "small_parts",
+      "labels": [],
+      "repair": "构造空心出风筒、叶片和后腔，核清内外圈、拉钮与轴座。木皮沿真实方向对花，表层清漆单独控制反光。",
+      "check": "从开口中央检查风筒通道。叶片两端必须贴座且不穿后壁。分层核对滚花旋钮的止口与承托。",
+      "source": [
+        "detail.registers"
+      ],
+      "views": [
+        "dash",
+        "climate"
+      ],
+      "examples": [
+        "https://www.chicagomotorcars.com/2023-rolls-royce-phantom-bespoke-interior-audio-rear-theatre-shooting-star-headliner-msrp-688k-c-11597/"
+      ]
+    },
+    "gallery_relief": {
+      "rule": "small_parts",
+      "labels": [],
+      "repair": "分层构造六边实片、阴刻描边、贯穿孔和孔后三向折面。按左舵对应位置安装矩形表座与圆表，玻璃为表座留出装配面。",
+      "check": "用正视、低角度高光和斜视检查玻璃、刻线、折面和表镜净空。红色内饰倒影不得吞没指针。",
+      "source": [
+        "detail.gallery_relief"
+      ],
+      "views": [
+        "gallery",
+        "clock",
+        "dash"
+      ],
+      "examples": [
+        "https://newsroom.rolls-roycemotorcars.com/asset/d19b429b-9893-4380-8a16-53f25ecd5b5f/P90462869_highRes_rolls-royce-phantom-",
+        "https://newsroom.rolls-roycemotorcars.com/asset/1f61d228-2c13-4d3b-8728-ec50c994b070/P90462870_highRes_rolls-royce-phantom-",
+        "https://www.chicagomotorcars.com/2023-rolls-royce-phantom-bespoke-interior-audio-rear-theatre-shooting-star-headliner-msrp-688k-c-11597/"
+      ]
+    },
+    "cabin_frame": {
+      "rule": "views",
+      "labels": [],
+      "repair": "先以实拍中的锚点估计镜高、焦距与观察侧，再用实际曲面测距，核实相机没有穿过车窗、椅背或门。侧窗透色偏离时，先固定玻璃材质和曝光，将侧窗与后窗的柔光板分开调。对照窗子上下两处透色和座椅亮带，换机位后只作局部观察。",
+      "check": "移动零件后不能照搬旧近景。核对两侧门铰角、遮挡、焦平面和构图边界。报告未匹配的透视，不可将取景误差解释为实物公差。将座椅、门饰、仪表的同名旋钮按总成分开。机位变更时重拍原视角和该零件的交叉视角。",
+      "source": [
+        "detail.cabin_frame"
+      ],
+      "views": [
+        "saloon_match",
+        "seat",
+        "front_door",
+        "hub_detail"
+      ],
+      "examples": [
+        "https://newsroom.rolls-roycemotorcars.com/asset/9cd363c0-e40d-4370-b297-ffe4acf3835a/P90462865_highRes_rolls-royce-phantom-"
       ]
     }
   }

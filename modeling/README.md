@@ -1,6 +1,27 @@
 # Blender 建模检查与截面回转建模
 
-## 幻影 VIII 实例
+## Phantom VIII Series II · Parade
+
+[新图册与摄影棚工程](../studies/phantom-parade/README.md) · [运行入口](parade_workshop.py) · [八个工序](touring/parade/) · [轮区算法](wheel_review.py) · [回归](test_parade.py)
+
+从仓库根执行。结构复核和从 Touring 另存需要命令行可以找到 Blender 4.5.18 LTS，Python 需安装 LangGraph 和 typing_extensions。只复算图册中的读数可用标准库。
+
+```bash
+python3 -IB modeling/parade_workshop.py
+python3 -IB modeling/parade_workshop.py --build --out ../parade-build
+python3 -IB studies/phantom-parade/review.py --previous
+python3 -IB studies/phantom-parade/review.py --all
+python3 -IB studies/phantom-parade/review.py --body
+python3 -B -m unittest -v modeling.test_quality modeling.test_touring modeling.test_phantom_study modeling.test_wheel_review modeling.test_parade
+```
+
+- **复核现有车**　默认重开本版摄影棚工程，检查 10 组测站、轮胎属性、轮心、座舱、26 个相机和 92 份材质记录。传 `--model` 可核对另存的编辑副本，源件应停在第 1 帧、D1、四门手动值为零。为保留记录，加 `--out 新目录`。若改了后门扬声器，会转回声网孔口、外圈与前后门顺序的检查，另列复拍机位。切面后的编号差异需先核对坐标映射、有向面环和材质，再判断是否改变外形。
+- **另存重建**　`--build` 默认读取已封存的 Touring 摄影棚版。核验原件及工序摘要，依次制作座椅、扶手、驾驶位、画廊、车门、轮组、镜头与灯光。重新打开新副本检查，保留输入。返回 `render_required` 时，实拍、材质近景和影片仍需另外验收。重建只比较可测对象，保存文件的字节序列可能不同。
+- **诊断轮区**　`wheel_review` 单列前轮 12 区、后轮 4 区和 4 类金属。使用 Contour、Touring 与当前值，缺值要求补测，退步列出涉及的零件。已恢复的区域无法抵消尚未修复的一项。初始 34 处车身比较仍使用 Daylight 作基准，旧例仍可单独运行。
+- **复核证据**　整车开运动检查时有 24 组规则和 38 个可选专项。出现缺件返回 `collect`，发现缺陷返回 `repair`，满足所选检查的证据要求后才到 `review`。在车门和座舱出现同名部件时，先看所在总成。T11 的 `tread` 和 `sidewall` 是同一个镜头的两种画幅，不能作为两个独立机位同时计数。本例用前者验收，后者作补充展示。
+- **像素和统计**　本例的完整资料包将 4 张轮组输入图、各版工程、渲染作业与旧的标定记录绑定。[采样表](wheel_sites.npz)只存两套画面位置的线性索引差分，起点为左上角。遇到适用的旧模型或标定版本，Blender 按这些位置重读 PNG 中的像素，核对分位数或中位数与报告逐项相符。其他车型应单独标定。用 `review.py` 调用图时只有脱敏统计量，`pixels_checked` 为假。
+
+## Phantom VIII · Touring 实例
 
 [车型工程、实渲与使用说明](../studies/phantom-touring/README.md) · [检查入口](touring_workshop.py) · [建模工序](touring/phantom/) · [独立测试](test_phantom_study.py)
 

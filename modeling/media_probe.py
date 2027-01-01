@@ -6,6 +6,32 @@ import sys
 import numpy as np
 
 
+def wheel_masks():
+    """Frozen D1 offsets only, no colours. Each sector has its own pixel list.
+
+    Indices run from the upper left. Duplicate sites from the photo's
+    registration transform carry the same weight as in the original probe.
+    """
+    import io
+
+    raw = Path(__file__).with_name("wheel_sites.npz").read_bytes()
+    if hashlib.sha256(raw).hexdigest() != "6499e318da7eab2dfa98885ddb765abba2e5dbe3c638b48d7fab7838beeece2f":
+        raise ValueError("Unrecognised D1 sampling grid")
+    out = {"ref": {}, "frame": {}}
+    with np.load(io.BytesIO(raw), allow_pickle=False) as grid:
+        for key in grid.files:
+            group, site = key.split("_", 1)
+            name, n = site.rsplit("_", 1)
+            yy, xx = np.divmod(np.cumsum(grid[key], dtype=np.int64), 4810)
+            out[group].setdefault(name, {})[int(n)] = (2742 - yy, xx)
+    return {
+        group: {
+            "shape": (2743, 4810),
+            "masks": {label: [items[i] for i in range(len(items))] for label, items in regions.items()},
+        } for group, regions in out.items()
+    }
+
+
 def measure_wheel(rgb, shape, masks):
     """Measure caller-supplied RGB display codes, with rows in input order.
 
@@ -118,7 +144,11 @@ if __name__ == "__main__":
         raise ValueError("Factory session required.")
     roles = json.loads(sys.argv[sys.argv.index("--")+1])
     spec = json.load(sys.stdin) if "--samples" in sys.argv[sys.argv.index("--")+2:] else {}
+    grid = wheel_masks() if "--registered-wheels" in sys.argv[sys.argv.index("--")+2:] else None
     info = {k: movie(Path(path)) if k == "movie" else picture(
-        Path(path), reference=k == "reference", swatches=spec if k in {"main","reference","prior","anchor"} else None)
+        Path(path), reference=k == "reference",
+        wheel=grid["ref" if k == "reference" else "frame"]
+            if grid is not None and k in {"main", "reference", "wheel_prior", "anchor"} else None,
+        swatches=spec if k in {"main","reference","prior","anchor"} else None)
         for k, path in roles.items()}
     print("DECODED " + json.dumps(info), flush=True)

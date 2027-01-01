@@ -4,6 +4,7 @@ The broad image swatches have their own baseline. Never pool them with these
 measurements or substitute a good wheel reading for physical assembly evidence.
 """
 import math
+import re
 from statistics import median
 
 
@@ -13,6 +14,10 @@ REAR = ("rear_top", "rear_side", "rear_bottom", "rear_lower")
 METAL = ("key", "spoke", "bevel", "centre")
 SITES = FRONT + REAR + METAL
 ROLES = ("reference", "prior", "anchor", "main")
+INPUTS = {"model", "reference", "main", "main_job", "swatches", "anchor", "anchor_job",
+          "anchor_model", "anchor_case", "wheel_prior", "wheel_prior_job", "wheel_prior_model",
+          "wheel_calibration"}
+
 # The shoulder and cap here are wheel regions, distinct from the body shoulder
 # and the planar end caps in the general close-up catalogue.
 GUIDE = {
@@ -60,6 +65,94 @@ def validate(samples):
 
 def deviations(values, reference):
     return [abs(v - r) for v, r in zip(values, reference)]
+
+
+def validate_shot(role, job):
+    """Do not accept an absent setting or JSON boolean as an equal capture value."""
+    def number(x):
+        return type(x) is int or (type(x) is float and math.isfinite(x))
+
+    pose, pixels = job.get("manual"), job.get("pixels")
+    threshold, renderer = job.get("threshold"), job.get("renderer_sha256")
+    if (not isinstance(pose, dict) or not pose or not all(number(v) for v in pose.values())
+            or not isinstance(pixels, list) or not all(type(v) is int for v in pixels)
+            or any(type(job.get(k)) is not int or job[k] <= 0 for k in ("samples_limit", "depth"))
+            or not number(threshold) or threshold < 0
+            or not isinstance(renderer, str) or not re.fullmatch("[0-9a-f]{64}", renderer)):
+        raise ValueError(f"轮区渲染姿态、画幅或渲染参数不完整 {role}")
+
+
+def verify_calibration(samples, recorded, bound):
+    """Replay the old readings, including all quantile errors, before scoring main.
+
+    The historical metal record stores only the median error per material.
+    The 1e-9 allowance is for reproducing archived floating point values only.
+    It never turns a tie into an improvement.
+    """
+    def agrees(actual, previous):
+        return (codes(previous, len(actual))
+                and all(abs(x - y) <= 1e-9 for x, y in zip(actual, previous)))
+
+    if recorded.get("model") != bound["anchor_model"] or recorded.get("reference") != bound["reference"]:
+        raise ValueError("轮区校准没有对应上次交付模型和实拍。")
+    tyre, metal = recorded.get("tyre"), recorded.get("wheel")
+    if (not isinstance(tyre, dict) or set(tyre) != {"front", "rear"}
+            or not isinstance(metal, dict) or set(metal) != set(METAL)):
+        raise ValueError("校准需要前后轮胎和四组轮圈数据。")
+    expected = {}
+    for axle, names in (("front", FRONT), ("rear", REAR)):
+        record = tyre[axle]
+        cells = record.get("sites") if isinstance(record, dict) else None
+        if not isinstance(cells, dict) or set(cells) != set(names):
+            raise ValueError(f"校准分区不匹配 {axle}")
+        weaker = []
+        for site in names:
+            row = cells[site]
+            if (not isinstance(row, dict) or set(row) != {"old", "new"}
+                    or not all(codes(v, 3) for v in row.values())):
+                raise ValueError(f"轮胎校准读数无效 {site}")
+            expected[site] = row["old"], row["new"]
+            if sum(row["new"]) > sum(row["old"]):
+                weaker.append(site)
+        if record.get("weaker") != weaker:
+            raise ValueError(f"轮胎校准退步记录不匹配 {axle}")
+        if "mean_abs" in record:
+            means = [math.fsum(v for k in names for v in cells[k][role]) / (3 * len(names))
+                     for role in ("old", "new")]
+            if not agrees(means, record["mean_abs"]):
+                raise ValueError(f"轮胎校准均值与分区不符 {axle}")
+    for site, pair in metal.items():
+        if not codes(pair, 2):
+            raise ValueError(f"轮圈校准读数无效 {site}")
+        expected[site] = [pair[0]], [pair[1]]
+    ref = samples.get("reference", {})
+    for site, pair in expected.items():
+        for role, previous in zip(("prior", "anchor"), pair):
+            if site not in ref or site not in samples.get(role, {}):
+                continue  # The decision node requests this missing evidence.
+            diff = deviations(samples[role][site], ref[site])
+            actual = [median(diff)] if site in METAL else diff
+            if not agrees(actual, previous):
+                raise ValueError(f"轮区复算与原始校准不一致 {role} {site}")
+
+
+def load_samples(bound, paths, old, read_json):
+    """The preceding broad-image anchor is this study's wheel prior."""
+    required = INPUTS | {"wheel_samples"}
+    if not old or not required.issubset(bound):
+        raise ValueError(f"轮区实拍对照需要前次交付和完整来源，缺少 {sorted(required - bound.keys())}")
+    for suffix in ("", "_model", "_job"):
+        key = "wheel_prior" + suffix
+        if old["files"].get("anchor" + suffix, {}).get("sha256") != bound[key]:
+            raise ValueError(f"前次交付的轮区基准不匹配 {key}")
+    if len({bound[k] for k in ("model", "anchor_model", "prior_model", "wheel_prior_model")}) != 4:
+        raise ValueError("车身基准、轮区基准、上版和当前模型必须分开。")
+    report = read_json(paths["wheel_samples"])
+    if set(report) != {"inputs", "samples"} or report["inputs"] != {k: bound[k] for k in INPUTS}:
+        raise ValueError("轮区读数与模型、图像、渲染记录或校准来源不匹配。")
+    validate(report["samples"])
+    verify_calibration(report["samples"], read_json(paths["wheel_calibration"]), bound)
+    return report["samples"]
 
 
 def error(site, measured, reference):
