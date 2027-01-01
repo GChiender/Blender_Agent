@@ -1,0 +1,50 @@
+{
+  "files": {
+    "assemble.py": "0fb94504c31e966f6bbfdab79436f831bf2d48769adb1bcd329861a280c8d23c",
+    "cabin_probes.json": "d4be49de69caa9255cfede49b3872ce1b2c4bac13e3101618326aab0a88d27ee",
+    "cameras.py": "ed84ece61f182af05e5a6452a079346a9f12f679480fdd4ff8f3f291252787ab",
+    "cockpit.py": "98e5346f858b915df472dad3652646bbb75711b49832350736093c35d76e1b1d",
+    "daylight.py": "514a119cbd59fd2f01f607f11eb7b969fc3441da7750a8ad3606f0c6770a6110",
+    "lens.py": "eebf87fc9e6f651a4c1b52d02fb12c07ee20793a15c82036dd200f5864f014b1",
+    "light.json": "d9aa25610ba8701fb6209b7f12a17eb4a750deea59308e4f1bd37ab3b83fcadf",
+    "measure.py": "7d7431b1925bec965e6d9d9a048b68b32f083364c189a1b939b61b4c20492015",
+    "mounts.py": "2fc59e9cf8e4c5e9611355b47253724fbee8de6d058d740747565681fb856e05",
+    "rims.py": "e5d1e93c65188cf14505c83e57cbb4631a01ea3971acaea72e9d2a751eda48ca",
+    "rubber.py": "289ea71795399fa1f88d546ea5bddf756b7dacbd1cafb4f71a8ff50814512602",
+    "salon.py": "2a8935bd4b1061e153ccb40ea7241158fea670cfcef7c9bc6b33d4dcc4ba2c44",
+    "views.json": "055e65f1aab86385fd934bcfbbf6b8e0cf1e235ce6a6c29777f36ef5e0517681",
+    "wiper.py": "45732fcaaf02cf0851d6de2c45a7399f4e1e675e5f59dfd027291bc5021f9d36"
+  },
+  "predecessor": {
+    "wipers": "2680aed42f558a8cd6e4acd7e3d7c9da5cf5d91ef4289932eae46f01b2792185",
+    "controls": "da856750ba44c79563431cff9ff8d08748aa0f06b2cd0f7db79d459f3ccb7a96",
+    "wheels": "06d756aa0e6606523ad3ae2a34f2d8afc02ed09bbab4188dd23cc0ffdb3a4c21",
+    "lamps": "4bc0fdd999661681a9a034466be767acb759fb8b1dfec0fc77c7d29032108b56",
+    "pile": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "hinge_degrees": "df89698d4dc1f18939918ccbbde8ed5046a4a65b6a04abb876adf13b48b764b0",
+    "plate_genus": "9cdc7abbaf08a44625bc78df9819b6f035835a8c879508293349ab58f77c4174",
+    "cameras": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+  },
+  "touring": {
+    "wipers": "0141c061904639e7eb457ac3e3a13f98d45a7f87853e5735b2289e2335893902",
+    "controls": "c9cb3bab5dc95ca43401ff1ac485fa60c322b07ff17852e473bf436cd5366069",
+    "wheels": "2bbc7f071ca32ac95a5588cb907a9c1afdd0b6a823d9c5f2d10a08e98b8ed782",
+    "lamps": "0f54b878f42dc2c24ca0eb99bdc9bd341381df2d3b8d4a544edcc94f68292158",
+    "pile": "e1be0b1a51a3d8fba3a44126651f40989715338310b57b8567c45cb12ae26e83",
+    "hinge_degrees": "df89698d4dc1f18939918ccbbde8ed5046a4a65b6a04abb876adf13b48b764b0",
+    "plate_genus": "6ee50ebe3e0264a0fc949a07788c6ed856416617d7884d1ce98ed4fdac8ba554",
+    "cameras": "a3d2f5e17486a94a38da0aa3ba8fd5851ec30d82475ed6056e7981a45e5c3836"
+  },
+  "stations": {
+    "surface": "3753f53a63472d817d0737f32045db881711b036f86242e73640e94eb5492fd7",
+    "reflection_flow": "295d267964062389138662871a3cbed72bcff85f89d7583f6dd9d48209c3b73f",
+    "specular": "9669beab92b6f5027db07aa570569cb4f747dfb8bf92ede3f48f3ca764b2e381",
+    "wheel_fit": "801ae5d21b1285a476eceb6b17c0fd696b477f9c231db9ad8e6e2387db8367b4",
+    "seat_contact": "913fba73e1728e12b600430f6a12ca69ee5a4e7e5c8f677fde41b66c0e9a39d4",
+    "vent_fit": "fd98f0a3a475a9916e2adc98a11dae01396898cfcf7a83af1aeb7c46b7ad4dc3",
+    "trim_fit": "a888c78d0ae35cb70ccc9ff8ebd7435afdb8447f2def537e571288aad3f55634",
+    "clearcoat": "a141524fff31788a2bf04c651b93da4df47ad34f2777a792c035216486aa3e27",
+    "livery": "6eb3f535f06866414faca3aa862cf9130d954b18e6d10236e794bc9b91d15d49",
+    "portable": "bfb1e6e85727cc05b782eebedd3e88ccda7d7bd89ee986c338dd72cdeada135e"
+  }
+}

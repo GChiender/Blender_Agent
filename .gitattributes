@@ -8,3 +8,11 @@ gallery/assets/*/*.glb -text
 gallery/assets/*/*.png -text
 gallery/assets/*/*.jpg -text
 photo_examples/rebuild.sh text eol=lf
+
+# The Touring build checks file hashes before opening the model.
+modeling/touring/phantom/*.py text eol=lf
+modeling/touring/phantom/*.json text eol=lf
+studies/phantom-touring/*.json text eol=lf
+studies/phantom-touring/*.blend -diff -text
+studies/phantom-touring/*.mp4 -diff -text
+studies/phantom-touring/images/*.jpg -diff -text

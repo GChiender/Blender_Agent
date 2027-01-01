@@ -1,5 +1,17 @@
 # Blender Agent
 
+## 幻影 VIII · 轮胎、内饰与对开门
+
+[![日光下的幻影 VIII 标准轴距车型，前侧视角](studies/phantom-touring/images/daylight.jpg)](studies/phantom-touring/)
+
+[查看实拍对照、用法和近景](studies/phantom-touring/README.md)　·　[可编辑的摄影棚工程](studies/phantom-touring/Phantom_Studio.blend)　·　[日光巡游 MP4](studies/phantom-touring/Phantom_VIII_daylight.mp4)
+
+| 胎侧浮字与轮圈 | 方向盘与仪表 | 座椅滚边和星光顶 |
+| --- | --- | --- |
+| [![胎侧细部](studies/phantom-touring/images/tyre.jpg)](studies/phantom-touring/images/wheel.jpg) | [![驾驶位置](studies/phantom-touring/images/cockpit.jpg)](studies/phantom-touring/images/dash.jpg) | [![后排](studies/phantom-touring/images/lounge.jpg)](studies/phantom-touring/images/leather.jpg) |
+
+[LangGraph 复核入口](modeling/README.md)包含 24 个车辆专项。依据前两版的固定测区识别退步，再回到对应零件和机位。可用 Python 直接[复算三版读数](studies/phantom-touring/review.py)。摄影棚副本和日光成片使用不同环境。
+
 ## 馆藏器物图录
 
 从馆藏照片和毫米尺寸重建九件器物，另附一件原创青釉瓶。每件都有可编辑的 Blender 场景、独立 GLB 模型和渲染图。图录把照片能支持的细节与建模时的推定分开列出。

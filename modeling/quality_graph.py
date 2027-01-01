@@ -95,8 +95,15 @@ class State(Request, Result, total=False):
     pass
 
 
+def canonical_detail(name):
+    """An early vehicle workbook called the same grille finish 'pantheon'."""
+    return "trim_finish" if name == "pantheon" else name
+
+
 def detail_scope(request):
     wanted = request.get("details", [])
+    if isinstance(wanted, list):
+        wanted = [canonical_detail(name) for name in wanted]
     library = BOOK["fieldwork"] if request["asset"] == "car" else {}
     if (not isinstance(wanted, list) or any(type(k) is not str or k not in library for k in wanted)
             or len(set(wanted)) != len(wanted)):
@@ -110,10 +117,11 @@ def closeups(state: State) -> dict:
     requested = detail_scope(state)
     covered = set()
     for key, rows in observations.items():
-        for row in rows:
+        for i, row in enumerate(rows):
             if "detail" not in row:
                 continue
-            name = row["detail"]
+            name = canonical_detail(row["detail"])
+            rows[i] = dict(row, detail=name)
             if name not in requested or state["fieldwork"][name]["rule"] != key or name in covered:
                 raise ValueError(f"近景记录与验收范围不匹配 {key}")
             if not row.get("objects"):
@@ -811,7 +819,7 @@ def load_case(case_path: Path) -> Request:
         for key, row in report["checks"].items():
             must = REQUIRES.get(key, ())
             if "detail" in row:
-                name = row["detail"]
+                name = canonical_detail(row["detail"])
                 if name not in details or BOOK["fieldwork"][name]["rule"] != key:
                     raise ValueError(f"{key} 与近景专项不对应。")
                 views = BOOK["fieldwork"][name]["views"]

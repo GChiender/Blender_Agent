@@ -1,0 +1,1225 @@
+{
+  "asset": "car",
+  "motion": true,
+  "surfaces": [
+    "Recessed light mask | L",
+    "Recessed light mask | R",
+    "Bonnet quarter return | L",
+    "Bonnet quarter return | R",
+    "Bow wing | L",
+    "Bow wing | R",
+    "Arch | FL",
+    "Arch | FR",
+    "Floating blade L",
+    "Floating blade R",
+    "Return of blade L",
+    "Return of blade R",
+    "Upper shadow line L",
+    "Upper shadow line R",
+    "Fluted hide FL",
+    "Fluted hide FL.001",
+    "Fluted hide FL.002",
+    "Fluted hide FR",
+    "Fluted hide FR.001",
+    "Fluted hide FR.002",
+    "Fluted hide RL",
+    "Fluted hide RL.001",
+    "Fluted hide RL.002",
+    "Fluted hide RR",
+    "Fluted hide RR.001",
+    "Fluted hide RR.002",
+    "Head pillow FL",
+    "Head pillow FR",
+    "Head pillow RL",
+    "Head pillow RR",
+    "Seat bolster FL",
+    "Seat bolster FL.001",
+    "Seat bolster FR",
+    "Seat bolster FR.001",
+    "Seat bolster RL",
+    "Seat bolster RL.001",
+    "Seat bolster RR",
+    "Seat bolster RR.001",
+    "Side wing FL",
+    "Side wing FL.001",
+    "Side wing FR",
+    "Side wing FR.001",
+    "Side wing RL",
+    "Side wing RL.001",
+    "Side wing RR",
+    "Side wing RR.001",
+    "Vertical flute FL",
+    "Vertical flute FL.001",
+    "Vertical flute FL.002",
+    "Vertical flute FR",
+    "Vertical flute FR.001",
+    "Vertical flute FR.002",
+    "Vertical flute RL",
+    "Vertical flute RL.001",
+    "Vertical flute RL.002",
+    "Vertical flute RR",
+    "Vertical flute RR.001",
+    "Vertical flute RR.002",
+    "Window return FL",
+    "Frame FL",
+    "Lacquer FL",
+    "Weatherstrip FL",
+    "Side glass FL",
+    "Window return FR",
+    "Frame FR",
+    "Lacquer FR",
+    "Weatherstrip FR",
+    "Side glass FR",
+    "Window return RL",
+    "Frame RL",
+    "Lacquer RL",
+    "Weatherstrip RL",
+    "Side glass RL",
+    "Window return RR",
+    "Frame RR",
+    "Lacquer RR",
+    "Weatherstrip RR",
+    "Side glass RR",
+    "Window return Quarter L",
+    "Frame Quarter L",
+    "Lacquer Quarter L",
+    "Weatherstrip Quarter L",
+    "Side glass Quarter L",
+    "Window return Quarter R",
+    "Frame Quarter R",
+    "Lacquer Quarter R",
+    "Weatherstrip Quarter R",
+    "Side glass Quarter R",
+    "B post  /  Inset moulding L",
+    "B post  /  Inset moulding R",
+    "Front wing | FL",
+    "Front wing | FL.001",
+    "Front wing | FR",
+    "Front wing | FR.001",
+    "Frit | Windscreen",
+    "Rain optics   /   Coupler",
+    "Rain optics   /   Port L",
+    "Rain optics   /   Port R",
+    "Proximity sensor",
+    "Proximity sensor.001",
+    "Proximity sensor.002",
+    "Proximity sensor.003",
+    "Proximity sensor.004",
+    "Proximity sensor.005"
+  ],
+  "contact_pairs": {
+    "Welt": "Seat bolster FL",
+    "Welt.001": "Seat bolster FL.001",
+    "Welt.002": "Seat bolster RL",
+    "Welt.003": "Seat bolster RL.001",
+    "Welt.004": "Seat bolster FR",
+    "Welt.005": "Seat bolster FR.001",
+    "Welt.006": "Seat bolster RR",
+    "Welt.007": "Seat bolster RR.001",
+    "Seat thread": "Seat bolster FL",
+    "Seat thread.001": "Seat bolster FL.001",
+    "Seat thread.002": "Seat bolster RL",
+    "Seat thread.003": "Seat bolster RL.001",
+    "Seat thread.004": "Seat bolster FR",
+    "Seat thread.005": "Seat bolster FR.001",
+    "Seat thread.006": "Seat bolster RR",
+    "Seat thread.007": "Seat bolster RR.001",
+    "Back piping": "Side wing FL",
+    "Back piping.001": "Side wing FL.001",
+    "Back piping.002": "Side wing RL",
+    "Back piping.003": "Side wing RL.001",
+    "Back piping.004": "Side wing FR",
+    "Back piping.005": "Side wing FR.001",
+    "Back piping.006": "Side wing RR",
+    "Back piping.007": "Side wing RR.001",
+    "Fell stitch": "Side wing FL",
+    "Fell stitch.001": "Side wing FL.001",
+    "Fell stitch.002": "Side wing RL",
+    "Fell stitch.003": "Side wing RL.001",
+    "Fell stitch.004": "Side wing FR",
+    "Fell stitch.005": "Side wing FR.001",
+    "Fell stitch.006": "Side wing RR",
+    "Fell stitch.007": "Side wing RR.001",
+    "Headrest stitch": "Head pillow FL",
+    "Headrest stitch.001": "Head pillow FL",
+    "Headrest stitch.002": "Head pillow RL",
+    "Headrest stitch.003": "Head pillow RL",
+    "Headrest stitch.004": "Head pillow FR",
+    "Headrest stitch.005": "Head pillow FR",
+    "Headrest stitch.006": "Head pillow RR",
+    "Headrest stitch.007": "Head pillow RR",
+    "French piping.002": "Seat bolster FL",
+    "French piping.003": "Seat bolster FL.001",
+    "French piping.006": "Side wing FL",
+    "French piping.007": "Side wing FL.001",
+    "French piping.008": "Head restraint FL",
+    "French piping.009": "Head pillow FL",
+    "Silk monogram FL | R": "Head pillow FL",
+    "Silk monogram FL | bowl": "Head pillow FL",
+    "Silk monogram FL | stem": "Head pillow FL",
+    "Silk monogram FL | serif": "Head pillow FL",
+    "Silk monogram FL | R.001": "Head pillow FL",
+    "Silk monogram FL | bowl.001": "Head pillow FL",
+    "Silk monogram FL | stem.001": "Head pillow FL",
+    "Silk monogram FL | serif.001": "Head pillow FL",
+    "French piping.012": "Seat bolster RL",
+    "French piping.013": "Seat bolster RL.001",
+    "French piping.016": "Side wing RL",
+    "French piping.017": "Side wing RL.001",
+    "French piping.018": "Head restraint RL",
+    "French piping.019": "Head pillow RL",
+    "Silk monogram RL | R": "Head pillow RL",
+    "Silk monogram RL | bowl": "Head pillow RL",
+    "Silk monogram RL | stem": "Head pillow RL",
+    "Silk monogram RL | serif": "Head pillow RL",
+    "Silk monogram RL | R.001": "Head pillow RL",
+    "Silk monogram RL | bowl.001": "Head pillow RL",
+    "Silk monogram RL | stem.001": "Head pillow RL",
+    "Silk monogram RL | serif.001": "Head pillow RL",
+    "French piping.024": "Seat bolster FR",
+    "French piping.025": "Seat bolster FR.001",
+    "French piping.028": "Side wing FR",
+    "French piping.029": "Side wing FR.001",
+    "French piping.030": "Head restraint FR",
+    "French piping.031": "Head pillow FR",
+    "Silk monogram FR | R": "Head pillow FR",
+    "Silk monogram FR | bowl": "Head pillow FR",
+    "Silk monogram FR | stem": "Head pillow FR",
+    "Silk monogram FR | serif": "Head pillow FR",
+    "Silk monogram FR | R.001": "Head pillow FR",
+    "Silk monogram FR | bowl.001": "Head pillow FR",
+    "Silk monogram FR | stem.001": "Head pillow FR",
+    "Silk monogram FR | serif.001": "Head pillow FR",
+    "French piping.034": "Seat bolster RR",
+    "French piping.035": "Seat bolster RR.001",
+    "French piping.038": "Side wing RR",
+    "French piping.039": "Side wing RR.001",
+    "French piping.040": "Head restraint RR",
+    "French piping.041": "Head pillow RR",
+    "Silk monogram RR | R": "Head pillow RR",
+    "Silk monogram RR | bowl": "Head pillow RR",
+    "Silk monogram RR | stem": "Head pillow RR",
+    "Silk monogram RR | serif": "Head pillow RR",
+    "Silk monogram RR | R.001": "Head pillow RR",
+    "Silk monogram RR | bowl.001": "Head pillow RR",
+    "Silk monogram RR | stem.001": "Head pillow RR",
+    "Silk monogram RR | serif.001": "Head pillow RR",
+    "Rear upholstery | join": "Vertical flute RL",
+    "Rear upholstery | join.001": "Vertical flute RL.002",
+    "Rear upholstery | join.002": "Vertical flute RR",
+    "Rear upholstery | join.003": "Vertical flute RR.002",
+    "Armrest saddle": "Armrest top",
+    "Armrest saddle.001": "Armrest top"
+  },
+  "coated_panels": [
+    "Outer skin FL",
+    "Bonnet | central spine",
+    "Outer skin FR",
+    "Arch | FL",
+    "Arch | FR",
+    "Recessed light mask | L",
+    "Recessed light mask | R",
+    "Bow wing | L",
+    "Bow wing | R"
+  ],
+  "wheel_pairs": [
+    [
+      "Rotor FL",
+      "Day • Pierced disc FL"
+    ],
+    [
+      "Rotor FL",
+      "Day • Centre keys FL"
+    ],
+    [
+      "Rotor FL",
+      "Day • Floating centre FL"
+    ],
+    [
+      "Rotor FL",
+      "Hub FL | vitreous enamel"
+    ],
+    [
+      "Hub FL",
+      "Day • Pierced disc FL"
+    ],
+    [
+      "Hub FL",
+      "Day • Centre keys FL"
+    ],
+    [
+      "Hub FL",
+      "Day • Floating centre FL"
+    ],
+    [
+      "Hub FL",
+      "Hub FL | vitreous enamel"
+    ],
+    [
+      "Caliper FL",
+      "Day • Pierced disc FL"
+    ],
+    [
+      "Caliper FL",
+      "Day • Centre keys FL"
+    ],
+    [
+      "Caliper FL",
+      "Day • Floating centre FL"
+    ],
+    [
+      "Caliper FL",
+      "Hub FL | vitreous enamel"
+    ],
+    [
+      "Day • Centre keys FL",
+      "Day • Floating centre FL"
+    ],
+    [
+      "Day • Pierced disc FL",
+      "Day • Centre keys FL"
+    ],
+    [
+      "Day • Pierced disc FL",
+      "Day • Floating centre FL"
+    ],
+    [
+      "Day • Pierced disc FL",
+      "Day • Recessed valve FL"
+    ],
+    [
+      "Rotor FR",
+      "Day • Pierced disc FR"
+    ],
+    [
+      "Rotor FR",
+      "Day • Centre keys FR"
+    ],
+    [
+      "Rotor FR",
+      "Day • Floating centre FR"
+    ],
+    [
+      "Rotor FR",
+      "Hub FR | vitreous enamel"
+    ],
+    [
+      "Hub FR",
+      "Day • Pierced disc FR"
+    ],
+    [
+      "Hub FR",
+      "Day • Centre keys FR"
+    ],
+    [
+      "Hub FR",
+      "Day • Floating centre FR"
+    ],
+    [
+      "Hub FR",
+      "Hub FR | vitreous enamel"
+    ],
+    [
+      "Caliper FR",
+      "Day • Pierced disc FR"
+    ],
+    [
+      "Caliper FR",
+      "Day • Centre keys FR"
+    ],
+    [
+      "Caliper FR",
+      "Day • Floating centre FR"
+    ],
+    [
+      "Caliper FR",
+      "Hub FR | vitreous enamel"
+    ],
+    [
+      "Day • Centre keys FR",
+      "Day • Floating centre FR"
+    ],
+    [
+      "Day • Pierced disc FR",
+      "Day • Centre keys FR"
+    ],
+    [
+      "Day • Pierced disc FR",
+      "Day • Floating centre FR"
+    ],
+    [
+      "Day • Pierced disc FR",
+      "Day • Recessed valve FR"
+    ],
+    [
+      "Rotor RL",
+      "Day • Pierced disc RL"
+    ],
+    [
+      "Rotor RL",
+      "Day • Centre keys RL"
+    ],
+    [
+      "Rotor RL",
+      "Day • Floating centre RL"
+    ],
+    [
+      "Rotor RL",
+      "Hub RL | vitreous enamel"
+    ],
+    [
+      "Hub RL",
+      "Day • Pierced disc RL"
+    ],
+    [
+      "Hub RL",
+      "Day • Centre keys RL"
+    ],
+    [
+      "Hub RL",
+      "Day • Floating centre RL"
+    ],
+    [
+      "Hub RL",
+      "Hub RL | vitreous enamel"
+    ],
+    [
+      "Caliper RL",
+      "Day • Pierced disc RL"
+    ],
+    [
+      "Caliper RL",
+      "Day • Centre keys RL"
+    ],
+    [
+      "Caliper RL",
+      "Day • Floating centre RL"
+    ],
+    [
+      "Caliper RL",
+      "Hub RL | vitreous enamel"
+    ],
+    [
+      "Day • Centre keys RL",
+      "Day • Floating centre RL"
+    ],
+    [
+      "Day • Pierced disc RL",
+      "Day • Centre keys RL"
+    ],
+    [
+      "Day • Pierced disc RL",
+      "Day • Floating centre RL"
+    ],
+    [
+      "Day • Pierced disc RL",
+      "Day • Recessed valve RL"
+    ],
+    [
+      "Rotor RR",
+      "Day • Pierced disc RR"
+    ],
+    [
+      "Rotor RR",
+      "Day • Centre keys RR"
+    ],
+    [
+      "Rotor RR",
+      "Day • Floating centre RR"
+    ],
+    [
+      "Rotor RR",
+      "Hub RR | vitreous enamel"
+    ],
+    [
+      "Hub RR",
+      "Day • Pierced disc RR"
+    ],
+    [
+      "Hub RR",
+      "Day • Centre keys RR"
+    ],
+    [
+      "Hub RR",
+      "Day • Floating centre RR"
+    ],
+    [
+      "Hub RR",
+      "Hub RR | vitreous enamel"
+    ],
+    [
+      "Caliper RR",
+      "Day • Pierced disc RR"
+    ],
+    [
+      "Caliper RR",
+      "Day • Centre keys RR"
+    ],
+    [
+      "Caliper RR",
+      "Day • Floating centre RR"
+    ],
+    [
+      "Caliper RR",
+      "Hub RR | vitreous enamel"
+    ],
+    [
+      "Day • Centre keys RR",
+      "Day • Floating centre RR"
+    ],
+    [
+      "Day • Pierced disc RR",
+      "Day • Centre keys RR"
+    ],
+    [
+      "Day • Pierced disc RR",
+      "Day • Floating centre RR"
+    ],
+    [
+      "Day • Pierced disc RR",
+      "Day • Recessed valve RR"
+    ]
+  ],
+  "stitch_curves": [
+    "Seat thread",
+    "Seat thread.001",
+    "Seat thread.002",
+    "Seat thread.003",
+    "Seat thread.004",
+    "Seat thread.005",
+    "Seat thread.006",
+    "Seat thread.007",
+    "Fell stitch",
+    "Fell stitch.001",
+    "Fell stitch.002",
+    "Fell stitch.003",
+    "Fell stitch.004",
+    "Fell stitch.005",
+    "Fell stitch.006",
+    "Fell stitch.007",
+    "Headrest stitch",
+    "Headrest stitch.001",
+    "Headrest stitch.002",
+    "Headrest stitch.003",
+    "Headrest stitch.004",
+    "Headrest stitch.005",
+    "Headrest stitch.006",
+    "Headrest stitch.007",
+    "Armrest saddle",
+    "Armrest saddle.001"
+  ],
+  "continuous_spans": {
+    "FL / Lamp end": {
+      "mesh": "Arch | FL",
+      "origin": [
+        -2.464,
+        -1.2,
+        0.42
+      ],
+      "ray": [
+        0,
+        0.49,
+        0
+      ],
+      "across": [
+        0.001,
+        0,
+        0
+      ],
+      "step": [
+        0,
+        0,
+        0.005
+      ],
+      "count": 117,
+      "epsilon_mm": 0.001
+    },
+    "FL / Door end": {
+      "mesh": "Arch | FL",
+      "origin": [
+        -1.568,
+        -1.2,
+        0.42
+      ],
+      "ray": [
+        0,
+        0.49,
+        0
+      ],
+      "across": [
+        0.001,
+        0,
+        0
+      ],
+      "step": [
+        0,
+        0,
+        0.005
+      ],
+      "count": 117,
+      "epsilon_mm": 0.001
+    },
+    "FR / Lamp end": {
+      "mesh": "Arch | FR",
+      "origin": [
+        -2.464,
+        1.2,
+        0.42
+      ],
+      "ray": [
+        0,
+        -0.49,
+        0
+      ],
+      "across": [
+        0.001,
+        0,
+        0
+      ],
+      "step": [
+        0,
+        0,
+        0.005
+      ],
+      "count": 117,
+      "epsilon_mm": 0.001
+    },
+    "FR / Door end": {
+      "mesh": "Arch | FR",
+      "origin": [
+        -1.568,
+        1.2,
+        0.42
+      ],
+      "ray": [
+        0,
+        -0.49,
+        0
+      ],
+      "across": [
+        0.001,
+        0,
+        0
+      ],
+      "step": [
+        0,
+        0,
+        0.005
+      ],
+      "count": 117,
+      "epsilon_mm": 0.001
+    }
+  },
+  "perforated_inserts": {
+    "Lower grille cells": [
+      "Pressed grille lattice L",
+      "Pressed grille lattice R",
+      "Radar"
+    ],
+    "Pressed grille lattice L": [
+      "Floating blade L",
+      "Bumper shoulder L",
+      "Air return L",
+      "Return of blade L",
+      "Splitter lip L",
+      "Blade slash L",
+      "Lower perimeter L",
+      "Intake plenum L",
+      "Return of blade L.001"
+    ],
+    "Inlet  /  rolled upper cells L": [
+      "Recessed light mask | L",
+      "Upper shadow line L",
+      "Bumper shoulder L",
+      "Floating blade L",
+      "Return of blade L",
+      "Intake plenum L"
+    ],
+    "Pressed grille lattice R": [
+      "Floating blade R",
+      "Bumper shoulder R",
+      "Air return R",
+      "Return of blade R",
+      "Splitter lip R",
+      "Blade slash R",
+      "Lower perimeter R",
+      "Intake plenum R",
+      "Return of blade R.001"
+    ],
+    "Inlet  /  rolled upper cells R": [
+      "Recessed light mask | R",
+      "Upper shadow line R",
+      "Bumper shoulder R",
+      "Floating blade R",
+      "Return of blade R",
+      "Intake plenum R"
+    ]
+  },
+  "trim_pairs": [
+    [
+      "Side glass FL",
+      "B post gloss | L"
+    ],
+    [
+      "Side glass FL",
+      "B pillar | L"
+    ],
+    [
+      "Side glass FL",
+      "B post weatherstrip | L"
+    ],
+    [
+      "Side glass FL",
+      "B post  /  Inset moulding L"
+    ],
+    [
+      "Side glass FL",
+      "Quarter post | L"
+    ],
+    [
+      "Side glass FL",
+      "Quarter pillar insert | L"
+    ],
+    [
+      "Side glass FL",
+      "Header weatherstrip | L"
+    ],
+    [
+      "Side glass FL",
+      "Inner header | L"
+    ],
+    [
+      "Frame FL",
+      "B post  /  Inset moulding L"
+    ],
+    [
+      "Lacquer FL",
+      "B post  /  Inset moulding L"
+    ],
+    [
+      "Weatherstrip FL",
+      "B post  /  Inset moulding L"
+    ],
+    [
+      "Window return FL",
+      "B post  /  Inset moulding L"
+    ],
+    [
+      "Swan shoulder FL",
+      "B post  /  Inset moulding L"
+    ],
+    [
+      "Side glass FR",
+      "B post gloss | R"
+    ],
+    [
+      "Side glass FR",
+      "B pillar | R"
+    ],
+    [
+      "Side glass FR",
+      "B post weatherstrip | R"
+    ],
+    [
+      "Side glass FR",
+      "B post  /  Inset moulding R"
+    ],
+    [
+      "Side glass FR",
+      "Quarter post | R"
+    ],
+    [
+      "Side glass FR",
+      "Quarter pillar insert | R"
+    ],
+    [
+      "Side glass FR",
+      "Header weatherstrip | R"
+    ],
+    [
+      "Side glass FR",
+      "Inner header | R"
+    ],
+    [
+      "Frame FR",
+      "B post  /  Inset moulding R"
+    ],
+    [
+      "Lacquer FR",
+      "B post  /  Inset moulding R"
+    ],
+    [
+      "Weatherstrip FR",
+      "B post  /  Inset moulding R"
+    ],
+    [
+      "Window return FR",
+      "B post  /  Inset moulding R"
+    ],
+    [
+      "Swan shoulder FR",
+      "B post  /  Inset moulding R"
+    ],
+    [
+      "Side glass RL",
+      "B post gloss | L"
+    ],
+    [
+      "Side glass RL",
+      "B pillar | L"
+    ],
+    [
+      "Side glass RL",
+      "B post weatherstrip | L"
+    ],
+    [
+      "Side glass RL",
+      "B post  /  Inset moulding L"
+    ],
+    [
+      "Side glass RL",
+      "Quarter post | L"
+    ],
+    [
+      "Side glass RL",
+      "Quarter pillar insert | L"
+    ],
+    [
+      "Side glass RL",
+      "Header weatherstrip | L"
+    ],
+    [
+      "Side glass RL",
+      "Inner header | L"
+    ],
+    [
+      "Frame RL",
+      "B post  /  Inset moulding L"
+    ],
+    [
+      "Lacquer RL",
+      "B post  /  Inset moulding L"
+    ],
+    [
+      "Weatherstrip RL",
+      "B post  /  Inset moulding L"
+    ],
+    [
+      "Window return RL",
+      "B post  /  Inset moulding L"
+    ],
+    [
+      "Swan shoulder RL",
+      "B post  /  Inset moulding L"
+    ],
+    [
+      "Side glass RR",
+      "B post gloss | R"
+    ],
+    [
+      "Side glass RR",
+      "B pillar | R"
+    ],
+    [
+      "Side glass RR",
+      "B post weatherstrip | R"
+    ],
+    [
+      "Side glass RR",
+      "B post  /  Inset moulding R"
+    ],
+    [
+      "Side glass RR",
+      "Quarter post | R"
+    ],
+    [
+      "Side glass RR",
+      "Quarter pillar insert | R"
+    ],
+    [
+      "Side glass RR",
+      "Header weatherstrip | R"
+    ],
+    [
+      "Side glass RR",
+      "Inner header | R"
+    ],
+    [
+      "Frame RR",
+      "B post  /  Inset moulding R"
+    ],
+    [
+      "Lacquer RR",
+      "B post  /  Inset moulding R"
+    ],
+    [
+      "Weatherstrip RR",
+      "B post  /  Inset moulding R"
+    ],
+    [
+      "Window return RR",
+      "B post  /  Inset moulding R"
+    ],
+    [
+      "Swan shoulder RR",
+      "B post  /  Inset moulding R"
+    ],
+    [
+      "Side glass Quarter L",
+      "Quarter post | L"
+    ],
+    [
+      "Side glass Quarter L",
+      "Quarter pillar insert | L"
+    ],
+    [
+      "Side glass Quarter L",
+      "Privacy pillar | L"
+    ],
+    [
+      "Side glass Quarter R",
+      "Quarter post | R"
+    ],
+    [
+      "Side glass Quarter R",
+      "Quarter pillar insert | R"
+    ],
+    [
+      "Side glass Quarter R",
+      "Privacy pillar | R"
+    ],
+    [
+      "Side glass Quarter L",
+      "C pillar fine line | L"
+    ],
+    [
+      "Side glass Quarter R",
+      "C pillar fine line | R"
+    ],
+    [
+      "Lacquer FL",
+      "Swan shoulder FL"
+    ],
+    [
+      "Window reveal FL",
+      "Swan shoulder FL"
+    ],
+    [
+      "Lacquer FR",
+      "Swan shoulder FR"
+    ],
+    [
+      "Window reveal FR",
+      "Swan shoulder FR"
+    ],
+    [
+      "Lacquer RL",
+      "Swan shoulder RL"
+    ],
+    [
+      "Window reveal RL",
+      "Swan shoulder RL"
+    ],
+    [
+      "Lacquer RR",
+      "Swan shoulder RR"
+    ],
+    [
+      "Window reveal RR",
+      "Swan shoulder RR"
+    ],
+    [
+      "Blade slash L",
+      "Bumper shoulder L"
+    ],
+    [
+      "Blade slash L",
+      "Air return L"
+    ],
+    [
+      "Blade slash R",
+      "Bumper shoulder R"
+    ],
+    [
+      "Blade slash R",
+      "Air return R"
+    ],
+    [
+      "Proximity sensor",
+      "Proximity sensor.001"
+    ],
+    [
+      "Proximity sensor.001",
+      "Proximity sensor.002"
+    ],
+    [
+      "Proximity sensor",
+      "Proximity sensor.002"
+    ],
+    [
+      "Proximity sensor.003",
+      "Proximity sensor.004"
+    ],
+    [
+      "Proximity sensor.004",
+      "Proximity sensor.005"
+    ],
+    [
+      "Proximity sensor.003",
+      "Proximity sensor.005"
+    ],
+    [
+      "Proximity sensor",
+      "Central cassette"
+    ],
+    [
+      "Proximity sensor",
+      "Plinth   /   Bezel   L"
+    ],
+    [
+      "Proximity sensor.001",
+      "Central cassette"
+    ],
+    [
+      "Proximity sensor.001",
+      "Plinth   /   Bezel   L"
+    ],
+    [
+      "Proximity sensor.002",
+      "Central cassette"
+    ],
+    [
+      "Proximity sensor.002",
+      "Plinth   /   Bezel   L"
+    ],
+    [
+      "Proximity sensor.003",
+      "Central cassette"
+    ],
+    [
+      "Proximity sensor.003",
+      "Plinth   /   Bezel   R"
+    ],
+    [
+      "Proximity sensor.004",
+      "Central cassette"
+    ],
+    [
+      "Proximity sensor.004",
+      "Plinth   /   Bezel   R"
+    ],
+    [
+      "Proximity sensor.005",
+      "Central cassette"
+    ],
+    [
+      "Proximity sensor.005",
+      "Plinth   /   Bezel   R"
+    ]
+  ],
+  "specular_patches": {
+    "D1 / 灯框上外角": {
+      "mesh": "Recessed light mask | L",
+      "box": [
+        1810,
+        1106,
+        2221,
+        1263
+      ],
+      "prior": {
+        "pose": "c397f57c6b6b24fe34cc32eff0b28a55ae7014e310608756d2cb887258211c41",
+        "mask": "8d0032d98dd230acd4056e6f2e3dc75275e6a458c24ae0fe3c0605f4d297cab5",
+        "pairs": 110507,
+        "triples": 109946,
+        "rms": 0.010168393537297867,
+        "peak_deg": 40.538104345251206
+      }
+    },
+    "翼板纵截 L": {
+      "mesh": "Bow wing | L",
+      "sweep": {
+        "shape": [
+          149,
+          153
+        ],
+        "rows": [
+          0,
+          26
+        ],
+        "cols": [
+          100,
+          113
+        ],
+        "slope": "decreasing"
+      },
+      "prior": {
+        "strips": 13,
+        "turns": 312,
+        "stations": "b7cd97012b269182961ce2943f31d0de5f2d6113561fbaf374fd2a0677e6abb7",
+        "mean_back_deg": 3.4713101328891054,
+        "worst_back_deg": 3.561141916009694,
+        "peak_deg": 1.0163934388876346,
+        "rms_deg": 0.5953686109868718
+      }
+    },
+    "翼板纵截 R": {
+      "mesh": "Bow wing | R",
+      "sweep": {
+        "shape": [
+          149,
+          153
+        ],
+        "rows": [
+          0,
+          26
+        ],
+        "cols": [
+          100,
+          113
+        ],
+        "slope": "decreasing"
+      },
+      "prior": {
+        "strips": 13,
+        "turns": 312,
+        "stations": "de1f740eab3b58dce301e30c858b03ee0fc7c0a44ca9758017ca74cf759784a0",
+        "mean_back_deg": 3.4713101328891054,
+        "worst_back_deg": 3.561141916009694,
+        "peak_deg": 1.0163934388876346,
+        "rms_deg": 0.5953686109868718
+      }
+    },
+    "保险杠开口 / L": {
+      "mesh": "Floating blade L",
+      "ridge": {
+        "shape": [
+          77,
+          106
+        ],
+        "rows": [
+          61,
+          64
+        ],
+        "cols": [
+          4,
+          30
+        ],
+        "walk": "cols",
+        "along": "-Y",
+        "rise": "+Z"
+      }
+    },
+    "保险杠开口 / R": {
+      "mesh": "Floating blade R",
+      "ridge": {
+        "shape": [
+          77,
+          106
+        ],
+        "rows": [
+          61,
+          64
+        ],
+        "cols": [
+          4,
+          30
+        ],
+        "walk": "cols",
+        "along": "+Y",
+        "rise": "+Z"
+      }
+    },
+    "D1 / 灯框内转角": {
+      "mesh": "Recessed light mask | L",
+      "box": [
+        1370,
+        1090,
+        1530,
+        1175
+      ],
+      "prior": {
+        "pose": "fa075b91c1bacdda1b2f0c51344fb83cb63576e708913aa598a24c6801bfaeb6",
+        "mask": "f9ccd99f4ff217e05f8e07d74c495f9c293ba00e83a8b0e61b0dd9f367d387bc",
+        "pairs": 20445,
+        "triples": 20204,
+        "rms": 0.011528472936303031,
+        "peak_deg": 28.399359026029003
+      }
+    },
+    "D1 / 彩绘起笔": {
+      "mesh": "Recessed light mask | L",
+      "box": [
+        1410,
+        1125,
+        1640,
+        1185
+      ],
+      "prior": {
+        "pose": "89c6ab48e5b2a2933ac2169689ec48c1215fed439d16ca9c7e71ee1059f897f6",
+        "mask": "d5cdb1e96a18cea4073bfec0b9f96fc66009945e2a082fb6ff0ec673ea08b1d6",
+        "pairs": 27310,
+        "triples": 27020,
+        "rms": 0.0008494291892586089,
+        "peak_deg": 4.725065800078139
+      }
+    }
+  },
+  "painted_bands": {
+    "Recessed light mask | L": {
+      "attribute": "Hand laid coachline | mm",
+      "width_mm": 3
+    },
+    "Bow wing | L": {
+      "attribute": "Hand laid coachline | mm",
+      "width_mm": 3
+    },
+    "Arch | FL": {
+      "attribute": "Hand laid coachline | mm",
+      "width_mm": 3
+    },
+    "Outer skin FL": {
+      "attribute": "Hand laid coachline | mm",
+      "width_mm": 3
+    },
+    "Outer skin RL": {
+      "attribute": "Hand laid coachline | mm",
+      "width_mm": 3
+    },
+    "Rear quarter | RL": {
+      "attribute": "Hand laid coachline | mm",
+      "width_mm": 3
+    },
+    "Cant rail | L": {
+      "attribute": "Hand laid coachline | mm",
+      "width_mm": 3
+    },
+    "Recessed light mask | R": {
+      "attribute": "Hand laid coachline | mm",
+      "width_mm": 3
+    },
+    "Bow wing | R": {
+      "attribute": "Hand laid coachline | mm",
+      "width_mm": 3
+    },
+    "Arch | FR": {
+      "attribute": "Hand laid coachline | mm",
+      "width_mm": 3
+    },
+    "Outer skin FR": {
+      "attribute": "Hand laid coachline | mm",
+      "width_mm": 3
+    },
+    "Outer skin RR": {
+      "attribute": "Hand laid coachline | mm",
+      "width_mm": 3
+    },
+    "Rear quarter | RR": {
+      "attribute": "Hand laid coachline | mm",
+      "width_mm": 3
+    },
+    "Cant rail | R": {
+      "attribute": "Hand laid coachline | mm",
+      "width_mm": 3
+    }
+  }
+}

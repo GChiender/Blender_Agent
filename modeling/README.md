@@ -1,5 +1,22 @@
 # Blender 建模检查与截面回转建模
 
+## 幻影 VIII 实例
+
+[车型工程、实渲与使用说明](../studies/phantom-touring/README.md) · [检查入口](touring_workshop.py) · [建模工序](touring/phantom/) · [独立测试](test_phantom_study.py)
+
+普通车用下方的通用入口。复算本例时，从仓库根运行下列命令。
+
+```bash
+python3 -IB studies/phantom-touring/review.py --previous
+python3 -IB studies/phantom-touring/review.py --all
+```
+
+`compare` 读取 34 处同框统计，`reconcile` 先从 Daylight 和 Contour 的比较中选出 6 处，再逐一检查 Touring。名称 `pantheon` 和 `trim_finish` 在此版本指同一项格栅表面复核，不可重复登记。通用规则与单件观察分开计数。只比较颜色无法通过整车检查。
+
+运行 `python3 -IB modeling/touring_workshop.py` 需要 Blender、LangGraph 和 typing_extensions。它核对摄影棚副本中的 104 处表面记录、142 处接触记录、13 个通孔组件和 128 个座舱对象。由实际对象名称选择复核机位，避免把后窗曲面问题发给方向盘。界面标记 `render_required` 时仍需继续做实渲。
+
+[摄影脚本](touring/phantom/stills.py)包含 D7 左侧开门座舱和 T8–T16 九个近景。`sidewall` 与 `tread` 共用 T11，前者为 4∶3 全标构图，后者保留 3∶2 局部构图。
+
 ## 先确定检查范围
 
 从仓库根运行。Python 3.10 及以上的标准库可以生成计划、核对不含媒体的记录，并运行合成测试。安装 LangGraph 和 typing_extensions 后，入口使用同一套规则构建可接入工作流的图。直接调用 `graph.invoke(request)` 时只处理传入的观测，文件绑定和媒体解码需要走 `load_case` 或命令行。
